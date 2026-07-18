@@ -71,3 +71,17 @@ placeholder.
 
 **Status:** Accepted.
 
+## Decision 006 - Treat the mast-shoe OBJ as a scene mesh
+
+**Decision:** Preserve the complete OBJ scene as raw evidence. Create any shoe-only
+mesh as a documented derivative, using the diffuse texture and geometric
+continuity to separate the casting from the green capture paper.
+
+**Reason:** The OBJ includes the background paper. Using its full bounding box or
+converting the whole mesh to a solid would introduce non-part geometry and false
+datums.
+
+**Alternatives considered:** Treat all OBJ faces as the shoe; crop only by a
+rectangular bounding box; delete the paper from the raw source file.
+
+**Status:** Accepted.

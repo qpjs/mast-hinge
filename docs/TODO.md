@@ -5,6 +5,8 @@
 - [x] Establish repository structure and evidence rules.
 - [x] Preserve original photographs, Live Photo videos, and prior concept files.
 - [x] Register the mast-shoe scan package as unverified source evidence.
+- [ ] Segment the shoe from the green-paper scene and document the method.
+- [ ] Visually inspect the shoe-only derivative against the diffuse texture.
 - [ ] Verify mast-shoe OBJ units and scale with SH-001, SH-004, and SH-005.
 - [ ] Obtain all `REQUIRED` mast-shoe measurements in `measurements.md`.
 - [ ] Build and verify `cad/Shoe.FCStd` as a parametric casting model.
@@ -31,4 +33,3 @@
 - [ ] Design bearing faces, alternating knuckles, removable hinge pin, forward
   locking pin, locating dowels, positive stop, and A-frame attachment wings.
 - [ ] Produce revision deliverables and professional fabrication drawings.
-

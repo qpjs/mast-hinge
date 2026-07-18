@@ -22,8 +22,11 @@ notes when an instrument reads inches.
 
 ## Mast shoe - cast part
 
-The OBJ scan is a geometric reference only until its units, uniform scale, and
-surface fidelity are verified against physical dimensions.
+The OBJ is a scene mesh containing the cast shoe and the green paper used during
+capture. It is not a pre-segmented shoe mesh. The shoe must be isolated from the
+paper before any surface fitting. The scan remains a geometric reference only
+until its units, uniform scale, and surface fidelity are verified against
+physical dimensions.
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
@@ -40,6 +43,7 @@ surface fidelity are verified against physical dimensions.
 | SH-011 | Opening/gap width and endpoint positions | REQUIRED | | | Caliper/CMM | X/Y relative to hole midpoint. |
 | SH-012 | Draft/taper and major casting radii | REQUIRED | | | CMM/scan cross-sections | Needed for parametric casting surfaces. |
 | SH-013 | OBJ scale check dimensions | REQUIRED | | | Compare mesh to SH-001, SH-004, SH-005 | At least three non-collinear checks. |
+| SH-014 | Shoe/background segmentation review | REQUIRED | | | Mesh + diffuse texture | Confirm no green-paper faces remain and no shoe faces were discarded. |
 
 ## Tabernacle - fabricated welded assembly
 
@@ -95,4 +99,3 @@ The detailed rig survey will be added after Phase 1 acceptance. Required items
 will include mast extrusion reference axis, masthead and stay tang coordinates,
 chainplate coordinates, forestay and backstay deck attachment coordinates,
 sailing rake, stay pin-to-pin lengths, and adjustment ranges.
-

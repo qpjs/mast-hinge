@@ -1,0 +1,282 @@
+
+# Tempest mast hinge concept v0.1
+# Run inside FreeCAD: Macro -> Macros... -> Execute
+#
+# IMPORTANT:
+# This is a dimensional concept model based on photographs and graph-paper
+# tracings. It is NOT yet suitable for fabrication. Replace the provisional
+# dimensions below with caliper measurements before relying on it.
+
+import FreeCAD as App
+import Part
+from FreeCAD import Vector
+
+doc = App.newDocument("Tempest_Mast_Hinge_v0_1")
+
+# ---------------------------------------------------------------------------
+# PARAMETERS — millimeters
+# Edit these values and rerun the macro.
+# ---------------------------------------------------------------------------
+
+inch = 25.4
+
+# Existing tabernacle (PROVISIONAL)
+TAB_BASE_W = 5.50 * inch          # port-starboard
+TAB_BASE_L = 6.75 * inch          # fore-aft
+TAB_BASE_T = 0.1875 * inch
+TAB_SIDE_T = 0.1875 * inch
+TAB_INSIDE_W = 3.75 * inch
+TAB_SIDE_H = 7.50 * inch
+TAB_SIDE_L = TAB_BASE_L
+TAB_CORNER_R = 0.25 * inch
+
+# Shoe/tabernacle fasteners
+SHOE_HOLE_SPACING = 2.50 * inch
+SHOE_HOLE_D = 0.34375 * inch      # clearance for 5/16 in
+SHOE_HOLE_X = 0.0                 # centered port-starboard
+SHOE_HOLE_Y0 = -SHOE_HOLE_SPACING / 2.0
+SHOE_HOLE_Y1 = +SHOE_HOLE_SPACING / 2.0
+
+# Slots in tabernacle side plates (PROVISIONAL)
+SLOT_W = 0.50 * inch
+SLOT_L = 4.00 * inch
+SLOT_CENTER_Z = 4.25 * inch
+SLOT_CENTER_Y = 0.0
+
+# New hinge plates (PROVISIONAL concept geometry)
+UPPER_W = 6.00 * inch
+UPPER_L = 7.25 * inch
+UPPER_T = 0.25 * inch
+
+LOWER_W = 8.00 * inch             # includes attachment wings
+LOWER_L = 8.00 * inch
+LOWER_T = 0.3125 * inch
+
+# Existing deck mount hole pattern (PROVISIONAL — replace from tracing/calipers)
+DECK_HOLE_X = 5.25 * inch         # port-starboard center spacing
+DECK_HOLE_Y = 6.25 * inch         # fore-aft center spacing
+DECK_HOLE_D = 0.50 * inch         # clearance for 7/16 in screws
+
+# Hinge axis: aft edge, port-starboard pin
+HINGE_PIN_D = 0.50 * inch
+HINGE_EAR_T = 0.25 * inch
+HINGE_EAR_H = 1.00 * inch
+HINGE_AXIS_Z = LOWER_T + 0.65 * inch
+HINGE_AXIS_Y = -LOWER_L/2 + 0.55 * inch
+
+# Closed-position retaining pin on forward edge
+LOCK_PIN_D = 0.375 * inch
+LOCK_AXIS_Y = LOWER_L/2 - 0.55 * inch
+LOCK_AXIS_Z = LOWER_T + 0.55 * inch
+
+# Vertical locating dowels
+DOWEL_D = 0.375 * inch
+DOWEL_H = 0.35 * inch
+DOWEL_X = 1.65 * inch
+DOWEL_Y = 1.65 * inch
+
+# ---------------------------------------------------------------------------
+# HELPERS
+# Coordinate convention:
+# X = port/starboard, Y = fore/aft, Z = up
+# ---------------------------------------------------------------------------
+
+def centered_box(w, l, h, z=0):
+    return Part.makeBox(w, l, h, Vector(-w/2, -l/2, z))
+
+def drill_vertical(shape, x, y, d, z0=-1, h=100):
+    tool = Part.makeCylinder(d/2, h, Vector(x, y, z0))
+    return shape.cut(tool)
+
+def horizontal_cylinder_x(d, length, x0, y, z):
+    return Part.makeCylinder(d/2, length, Vector(x0, y, z), Vector(1,0,0))
+
+def rounded_slot_xz(width, length, plate_thickness, x0, y0, z_center):
+    # Slot runs vertically in Z and cuts through a side plate in X.
+    straight = max(0.01, length - width)
+    box = Part.makeBox(plate_thickness + 2, width, straight,
+                       Vector(x0 - 1, y0 - width/2, z_center - straight/2))
+    c1 = Part.makeCylinder(width/2, plate_thickness + 2,
+                           Vector(x0 - 1, y0, z_center - straight/2),
+                           Vector(1,0,0))
+    c2 = Part.makeCylinder(width/2, plate_thickness + 2,
+                           Vector(x0 - 1, y0, z_center + straight/2),
+                           Vector(1,0,0))
+    return box.fuse(c1).fuse(c2)
+
+def add_feature(name, shape, color):
+    obj = doc.addObject("Part::Feature", name)
+    obj.Shape = shape
+    obj.ViewObject.ShapeColor = color
+    return obj
+
+# ---------------------------------------------------------------------------
+# LOWER HINGE PLATE
+# ---------------------------------------------------------------------------
+
+lower = centered_box(LOWER_W, LOWER_L, LOWER_T)
+
+for x in (-DECK_HOLE_X/2, DECK_HOLE_X/2):
+    for y in (-DECK_HOLE_Y/2, DECK_HOLE_Y/2):
+        lower = drill_vertical(lower, x, y, DECK_HOLE_D, -1, LOWER_T+2)
+
+# Two optional wing attachment holes
+WING_HOLE_D = 0.50 * inch
+lower = drill_vertical(lower, -LOWER_W/2 + 0.45*inch, 0, WING_HOLE_D, -1, LOWER_T+2)
+lower = drill_vertical(lower, +LOWER_W/2 - 0.45*inch, 0, WING_HOLE_D, -1, LOWER_T+2)
+
+lower_obj = add_feature("Lower_Hinge_Plate", lower, (0.70, 0.70, 0.75))
+
+# ---------------------------------------------------------------------------
+# UPPER HINGE PLATE
+# ---------------------------------------------------------------------------
+
+upper_z = LOWER_T
+upper = centered_box(UPPER_W, UPPER_L, UPPER_T, upper_z)
+
+for y in (SHOE_HOLE_Y0, SHOE_HOLE_Y1):
+    upper = drill_vertical(upper, SHOE_HOLE_X, y, SHOE_HOLE_D,
+                           upper_z-1, UPPER_T+2)
+
+# Dowel receiver holes: one round, one slightly elongated concept hole.
+for x, y in ((-DOWEL_X, -DOWEL_Y), (DOWEL_X, DOWEL_Y)):
+    upper = drill_vertical(upper, x, y, DOWEL_D + 0.02*inch,
+                           upper_z-1, UPPER_T+2)
+
+upper_obj = add_feature("Upper_Hinge_Plate", upper, (0.82, 0.82, 0.86))
+
+# Locating dowels fixed to lower plate
+for i, (x, y) in enumerate(((-DOWEL_X, -DOWEL_Y), (DOWEL_X, DOWEL_Y)), start=1):
+    dowel = Part.makeCylinder(DOWEL_D/2, DOWEL_H,
+                              Vector(x, y, LOWER_T))
+    add_feature("Locating_Dowel_%d" % i, dowel, (0.55, 0.55, 0.60))
+
+# ---------------------------------------------------------------------------
+# HINGE AND LOCKING EARS — simple concept geometry
+# ---------------------------------------------------------------------------
+
+ear_x_outer = UPPER_W/2
+ear_len_x = HINGE_EAR_T
+
+# Aft hinge ears, one on each side of the assembly
+for side, x0 in (("Port", -ear_x_outer-HINGE_EAR_T),
+                 ("Starboard", ear_x_outer)):
+    ear = Part.makeBox(HINGE_EAR_T, 1.10*inch, HINGE_EAR_H,
+                       Vector(x0, HINGE_AXIS_Y-0.55*inch, LOWER_T))
+    pin_cut = horizontal_cylinder_x(HINGE_PIN_D, HINGE_EAR_T+2,
+                                    x0-1, HINGE_AXIS_Y, HINGE_AXIS_Z)
+    ear = ear.cut(pin_cut)
+    add_feature("Hinge_Ear_"+side, ear, (0.65,0.65,0.70))
+
+hinge_pin = horizontal_cylinder_x(HINGE_PIN_D, UPPER_W+2*HINGE_EAR_T,
+                                 -UPPER_W/2-HINGE_EAR_T,
+                                 HINGE_AXIS_Y, HINGE_AXIS_Z)
+add_feature("Hinge_Pin", hinge_pin, (0.35,0.35,0.40))
+
+# Forward lock ears
+for side, x0 in (("Port", -ear_x_outer-HINGE_EAR_T),
+                 ("Starboard", ear_x_outer)):
+    ear = Part.makeBox(HINGE_EAR_T, 1.00*inch, 0.90*inch,
+                       Vector(x0, LOCK_AXIS_Y-0.50*inch, LOWER_T))
+    pin_cut = horizontal_cylinder_x(LOCK_PIN_D, HINGE_EAR_T+2,
+                                    x0-1, LOCK_AXIS_Y, LOCK_AXIS_Z)
+    ear = ear.cut(pin_cut)
+    add_feature("Lock_Ear_"+side, ear, (0.65,0.65,0.70))
+
+lock_pin = horizontal_cylinder_x(LOCK_PIN_D, UPPER_W+2*HINGE_EAR_T,
+                                -UPPER_W/2-HINGE_EAR_T,
+                                LOCK_AXIS_Y, LOCK_AXIS_Z)
+add_feature("Lock_Pin", lock_pin, (0.35,0.35,0.40))
+
+# ---------------------------------------------------------------------------
+# EXISTING TABERNACLE — one fabricated U assembly
+# ---------------------------------------------------------------------------
+
+tab_z = LOWER_T + UPPER_T
+tab_base = centered_box(TAB_BASE_W, TAB_BASE_L, TAB_BASE_T, tab_z)
+
+for y in (SHOE_HOLE_Y0, SHOE_HOLE_Y1):
+    tab_base = drill_vertical(tab_base, SHOE_HOLE_X, y, SHOE_HOLE_D,
+                              tab_z-1, TAB_BASE_T+2)
+
+# Side plates positioned to achieve the specified clear inside width.
+side_x = TAB_INSIDE_W/2 + TAB_SIDE_T/2
+left = Part.makeBox(TAB_SIDE_T, TAB_SIDE_L, TAB_SIDE_H,
+                    Vector(-side_x-TAB_SIDE_T/2, -TAB_SIDE_L/2,
+                           tab_z + TAB_BASE_T))
+right = Part.makeBox(TAB_SIDE_T, TAB_SIDE_L, TAB_SIDE_H,
+                     Vector(side_x-TAB_SIDE_T/2, -TAB_SIDE_L/2,
+                            tab_z + TAB_BASE_T))
+
+slot_left = rounded_slot_xz(SLOT_W, SLOT_L, TAB_SIDE_T,
+                           -side_x-TAB_SIDE_T/2, SLOT_CENTER_Y,
+                           tab_z + TAB_BASE_T + SLOT_CENTER_Z)
+slot_right = rounded_slot_xz(SLOT_W, SLOT_L, TAB_SIDE_T,
+                            side_x-TAB_SIDE_T/2, SLOT_CENTER_Y,
+                            tab_z + TAB_BASE_T + SLOT_CENTER_Z)
+
+left = left.cut(slot_left)
+right = right.cut(slot_right)
+
+tab = tab_base.fuse(left).fuse(right)
+tab_obj = add_feature("Existing_Tabernacle", tab, (0.80, 0.58, 0.30))
+
+# ---------------------------------------------------------------------------
+# Simple shoe placeholder for assembly context only
+# ---------------------------------------------------------------------------
+
+shoe_z = tab_z + TAB_BASE_T
+shoe_w = 3.65 * inch
+shoe_l = 5.20 * inch
+shoe_h = 0.70 * inch
+shoe = centered_box(shoe_w, shoe_l, shoe_h, shoe_z)
+
+for y in (SHOE_HOLE_Y0, SHOE_HOLE_Y1):
+    shoe = drill_vertical(shoe, SHOE_HOLE_X, y, SHOE_HOLE_D,
+                          shoe_z-1, shoe_h+2)
+
+shoe_obj = add_feature("Shoe_Placeholder", shoe, (0.45,0.45,0.48))
+shoe_obj.ViewObject.Transparency = 35
+
+# ---------------------------------------------------------------------------
+# Dimension reference spreadsheet
+# ---------------------------------------------------------------------------
+
+sheet = doc.addObject("Spreadsheet::Sheet", "Parameters")
+rows = [
+    ("Parameter", "Value_mm", "Status"),
+    ("TAB_BASE_W", TAB_BASE_W, "provisional"),
+    ("TAB_BASE_L", TAB_BASE_L, "provisional"),
+    ("TAB_BASE_T", TAB_BASE_T, "measure"),
+    ("TAB_SIDE_T", TAB_SIDE_T, "measure"),
+    ("TAB_INSIDE_W", TAB_INSIDE_W, "measure"),
+    ("TAB_SIDE_H", TAB_SIDE_H, "provisional"),
+    ("SLOT_W", SLOT_W, "measure"),
+    ("SLOT_L", SLOT_L, "measure"),
+    ("SHOE_HOLE_SPACING", SHOE_HOLE_SPACING, "known"),
+    ("LOWER_W", LOWER_W, "concept"),
+    ("LOWER_L", LOWER_L, "concept"),
+    ("LOWER_T", LOWER_T, "engineering TBD"),
+    ("UPPER_W", UPPER_W, "concept"),
+    ("UPPER_L", UPPER_L, "concept"),
+    ("UPPER_T", UPPER_T, "engineering TBD"),
+    ("DECK_HOLE_X", DECK_HOLE_X, "measure"),
+    ("DECK_HOLE_Y", DECK_HOLE_Y, "measure"),
+]
+for r, row in enumerate(rows, start=1):
+    for c, value in enumerate(row, start=1):
+        sheet.set(chr(64+c)+str(r), str(value))
+sheet.setColumnWidth("A", 26)
+sheet.setColumnWidth("B", 18)
+sheet.setColumnWidth("C", 20)
+
+doc.recompute()
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+
+# Save beside the macro if possible.
+try:
+    doc.recompute()
+    doc.saveAs(App.getUserAppDataDir() + "Tempest_Mast_Hinge_v0_1.FCStd")
+except Exception:
+    pass
