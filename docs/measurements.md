@@ -1,0 +1,98 @@
+# Measurement Register
+
+## Status vocabulary
+
+- `REQUIRED`: not supplied; blocks the corresponding model.
+- `REFERENCE_ONLY`: visible in a photo, tracing, scan, or old concept but not
+  verified for fabrication.
+- `MEASURED`: supplied with a stated method and usable uncertainty.
+- `VERIFIED`: confirmed by a second method or a second independent measurement.
+- `N/A`: intentionally not applicable.
+
+All dimensions are recorded in millimeters. Preserve the source reading in the
+notes when an instrument reads inches.
+
+## Coordinate datum measurements
+
+| ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
+|---|---|---:|---:|---:|---|---|
+| CS-001 | Fore/aft orientation of shoe opening | REQUIRED | | | Labeled photo | Mark bow and starboard in one image. |
+| CS-002 | Shoe mounting plane definition | REQUIRED | | | Surface inspection | Identify the intact datum surface used for `Z = 0`. |
+| CS-003 | Shoe-hole midpoint to tabernacle/deck pattern | REQUIRED | | | CMM/height gauge preferred | X/Y offsets, including signs. |
+
+## Mast shoe - cast part
+
+The OBJ scan is a geometric reference only until its units, uniform scale, and
+surface fidelity are verified against physical dimensions.
+
+| ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
+|---|---|---:|---:|---:|---|---|
+| SH-001 | Mounting-hole center spacing | REQUIRED | | | Caliper/CMM | Axis-to-axis, not edge-to-edge. |
+| SH-002 | Forward mounting-hole diameter | REQUIRED | | | Pin gauges/caliper | Record ovality if corroded. |
+| SH-003 | Aft mounting-hole diameter | REQUIRED | | | Pin gauges/caliper | Record ovality if corroded. |
+| SH-004 | Overall base length along Y | REQUIRED | | | Caliper/height gauge | Maximum footprint. |
+| SH-005 | Overall base width along X | REQUIRED | | | Caliper/height gauge | Maximum footprint. |
+| SH-006 | Overall height from mounting plane | REQUIRED | | | Height gauge | Maximum Z. |
+| SH-007 | Base thickness at each hole | REQUIRED | | | Depth micrometer | Report forward and aft separately. |
+| SH-008 | Mast-pocket inside width at defined stations | REQUIRED | | | Caliper/CMM | At Z = 5, 10, 15 mm or supplied stations. |
+| SH-009 | Mast-pocket inside length at defined stations | REQUIRED | | | Caliper/CMM | At same Z stations as SH-008. |
+| SH-010 | Wall thickness at port/starboard/forward arcs | REQUIRED | | | Ultrasonic or caliper where accessible | Multiple stations. |
+| SH-011 | Opening/gap width and endpoint positions | REQUIRED | | | Caliper/CMM | X/Y relative to hole midpoint. |
+| SH-012 | Draft/taper and major casting radii | REQUIRED | | | CMM/scan cross-sections | Needed for parametric casting surfaces. |
+| SH-013 | OBJ scale check dimensions | REQUIRED | | | Compare mesh to SH-001, SH-004, SH-005 | At least three non-collinear checks. |
+
+## Tabernacle - fabricated welded assembly
+
+Model as three structural plates: one bottom plate and two vertical side plates.
+Cosmetic weld beads are excluded from Revision A.
+
+| ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
+|---|---|---:|---:|---:|---|---|
+| TB-001 | Bottom plate overall X width | REQUIRED | | | Caliper/tape | Exclude weld protrusion. |
+| TB-002 | Bottom plate overall Y length | REQUIRED | | | Caliper/tape | Exclude weld protrusion. |
+| TB-003 | Bottom plate thickness | REQUIRED | | | Micrometer | Measure away from corrosion/weld. |
+| TB-004 | Side plate thickness, port | REQUIRED | | | Micrometer | |
+| TB-005 | Side plate thickness, starboard | REQUIRED | | | Micrometer | |
+| TB-006 | Clear inside width between side plates | REQUIRED | | | Inside caliper | Measure at bottom, mid, and top. |
+| TB-007 | Port side plate height/profile | REQUIRED | | | Height gauge + tracing/scan | Include top corner radii. |
+| TB-008 | Starboard side plate height/profile | REQUIRED | | | Height gauge + tracing/scan | Include top corner radii. |
+| TB-009 | Side plate Y length and placement | REQUIRED | | | Caliper/CMM | Relative to shoe-hole midpoint. |
+| TB-010 | Slot width, port/starboard | REQUIRED | | | Pin gauges/caliper | Report separately. |
+| TB-011 | Slot overall length, port/starboard | REQUIRED | | | Caliper | Report separately. |
+| TB-012 | Slot center X/Y/Z, port/starboard | REQUIRED | | | Height gauge/CMM | Relative to project origin. |
+| TB-013 | Shoe mounting-hole spacing and diameters | REQUIRED | | | Caliper/pin gauges | Include X/Y location. |
+| TB-014 | Plate perpendicularity/parallelism | REQUIRED | | | Square/CMM | As-built condition. |
+
+## Deck mounting plate
+
+| ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
+|---|---|---:|---:|---:|---|---|
+| DM-001 | Overall X width | REQUIRED | | | Caliper/tape | |
+| DM-002 | Overall Y length | REQUIRED | | | Caliper/tape | |
+| DM-003 | Thickness | REQUIRED | | | Micrometer | Multiple locations. |
+| DM-004 | Corner radii or corner profile | REQUIRED | | | Radius gauges/scan | All corners. |
+| DM-005 | Four deck-hole diameters | REQUIRED | | | Pin gauges/caliper | Report each if worn. |
+| DM-006 | Four deck-hole center coordinates | REQUIRED | | | CMM or edge distances | X/Y about project origin. |
+| DM-007 | Two shoe-hole diameters | REQUIRED | | | Pin gauges/caliper | If present in this plate. |
+| DM-008 | Two shoe-hole center coordinates | REQUIRED | | | CMM or edge distances | X/Y about project origin. |
+| DM-009 | Countersink/counterbore details | REQUIRED | | | Depth/angle gauges | Both faces; `N/A` if none. |
+
+## Mast heel
+
+No unambiguous mast-heel reference has been identified in the current image set.
+
+| ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
+|---|---|---:|---:|---:|---|---|
+| MH-001 | Heel part identification and labeled photos | REQUIRED | | | Photos | Top, bottom, four sides, bow/starboard labels. |
+| MH-002 | Mast extrusion section at heel | REQUIRED | | | Section tracing/scan | Include wall thickness and track geometry. |
+| MH-003 | Heel overall X/Y/Z envelope | REQUIRED | | | Caliper/height gauge | |
+| MH-004 | Heel-to-mast attachment geometry | REQUIRED | | | Caliper/CMM | Hole sizes, coordinates, fasteners. |
+| MH-005 | Heel-to-shoe contact surfaces/clearances | REQUIRED | | | Plastigage/feeler/CMM | With sailing load orientation stated. |
+
+## Rig geometry - deferred until Phase 2
+
+The detailed rig survey will be added after Phase 1 acceptance. Required items
+will include mast extrusion reference axis, masthead and stay tang coordinates,
+chainplate coordinates, forestay and backstay deck attachment coordinates,
+sailing rake, stay pin-to-pin lengths, and adjustment ranges.
+
