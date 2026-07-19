@@ -38,6 +38,12 @@ physical checks.
 | PR-005 | Shoe OBJ fitted uniform scale | REFERENCE_ONLY | 12.01843 in/raw unit | Trace uncertainty unknown | Two mounting holes; `analysis/register_planar_references.py` | Fitted scan plan envelope is 2.80830 x 4.59542 in. The scan perimeter visually follows the pencil outline. |
 | PR-006 | Base-plate OBJ fitted uniform scale | REFERENCE_ONLY | 39.01265 in/raw unit | Trace uncertainty unknown | Four outer holes; `analysis/register_planar_references.py` | Outer-hole residuals are 0.00921-0.01517 in. Fitted scan plan envelope is 5.32245 x 6.21657 in. |
 | PR-007 | Base-plate inner-hole registration | REFERENCE_ONLY | 0.05939 / 0.15134 in residual | Trace and local scan uncertainty unknown | Inner holes excluded from PR-006 scale fit | The disagreement is unresolved; do not use the small central scan holes as datums. |
+| PR-008 | Tabernacle OBJ inferred uniform scale | REFERENCE_ONLY | 40.25376 in/raw unit | 40.20727-40.30025 in/raw from trace disagreement; other errors additional | Shared two-hole spacing in tabernacle scan, PR-001, and PR-002; `analysis/infer_tabernacle_dimensions.py` | The two trace-derived scales differ by 0.23%. No nominal dimension was assumed. |
+| PR-009 | Tabernacle scan plan envelope, OBJ X / Z | REFERENCE_ONLY | 5.69900 / 4.41044 in | Scale-only ranges: 5.69242-5.70558 / 4.40534-4.41553 in | PR-008 scale applied to segmented mesh bounds | OBJ axes are not assigned to boat axes. Mesh extrema can include corrosion, weld, and reconstruction error. |
+| PR-010 | Tabernacle vertical scan dimensions | REFERENCE_ONLY | 8.60879 in mounting plane to highest point; 0.27137 in bottom-plate top; 8.33742 in plate rise | Scale-only ranges <= +/-0.00994 in; local scan and plane-fit errors additional | Fitted desk/mounting plane and horizontal scan faces | The desk contact plane is treated as the mounting plane for this inference only. |
+| PR-011 | Tabernacle side-plate thickness, OBJ -Z / +Z | REFERENCE_ONLY | 0.25132 / 0.24242 in | Trace-scale range < 0.00030 in each; local surface error dominates | Paired vertical face clusters in segmented scan | Keep sides separate; do not average into a nominal plate thickness. |
+| PR-012 | Tabernacle clear / outside side-plate width | REFERENCE_ONLY | 3.66661 / 4.16034 in | Trace-scale range +/-0.00424 / 0.00480 in; local surface error additional | Vertical face clusters in segmented scan | Consistent with PR-011 thicknesses within scan fitting error. |
+| PR-013 | Tabernacle slots, OBJ -Z / +Z | REFERENCE_ONLY | Width 0.41009 / 0.46705 in; length 3.79906 / 3.84463 in; center height 5.82402 / 5.64776 in | Trace-scale ranges < 0.014 in; local incomplete mesh error dominates | Side projection and enclosed-opening fit; QA image | The side-to-side disagreement is too large to infer one fabrication value. Direct slot measurements remain required. |
 
 ## Coordinate datum measurements
 
@@ -77,27 +83,29 @@ physical dimensions.
 Model as three structural plates: one bottom plate and two vertical side plates.
 Cosmetic weld beads are excluded from Revision A. `IMG_4198.JPEG` preserves a
 side-plate tracing, but the photographed ruler supplies scale in only one axis.
-The tracing cannot be converted to a fabrication profile without a second
-perpendicular scale or a dimensionally faithful flatbed scan.
+That photograph cannot by itself become a fabrication profile. PR-008 through
+PR-013 use the shared mounting holes to transfer the two graph-paper scales to
+the 3D scan, providing reference dimensions that still require direct checks.
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| TB-001 | Bottom plate overall X width | REQUIRED | | | Caliper/tape | Exclude weld protrusion. |
-| TB-002 | Bottom plate overall Y length | REQUIRED | | | Caliper/tape | Exclude weld protrusion. |
-| TB-003 | Bottom plate thickness | REQUIRED | | | Micrometer | Measure away from corrosion/weld. |
-| TB-004 | Side plate thickness, port | REQUIRED | | | Micrometer | |
-| TB-005 | Side plate thickness, starboard | REQUIRED | | | Micrometer | |
-| TB-006 | Clear inside width between side plates | REQUIRED | | | Inside caliper | Measure at bottom, mid, and top. |
-| TB-007 | Port side plate height/profile | REQUIRED | | | Height gauge + tracing/scan | Include top corner radii. |
-| TB-008 | Starboard side plate height/profile | REQUIRED | | | Height gauge + tracing/scan | Include top corner radii. |
+| TB-001 | Bottom plate overall X width | REQUIRED | PR-009 raw-axis refs: 5.69900 / 4.41044 in | | Caliper/tape | Assign boat axes and exclude weld protrusion. |
+| TB-002 | Bottom plate overall Y length | REQUIRED | PR-009 raw-axis refs: 5.69900 / 4.41044 in | | Caliper/tape | Assign boat axes and exclude weld protrusion. |
+| TB-003 | Bottom plate thickness | REQUIRED | PR-010 ref: 0.27137 in | | Micrometer | Measure away from corrosion/weld. |
+| TB-004 | Side plate thickness, port | REQUIRED | PR-011 unassigned refs: 0.25132 / 0.24242 in | | Micrometer | Assign port/starboard from labeled orientation. |
+| TB-005 | Side plate thickness, starboard | REQUIRED | PR-011 unassigned refs: 0.25132 / 0.24242 in | | Micrometer | Assign port/starboard from labeled orientation. |
+| TB-006 | Clear inside width between side plates | REQUIRED | PR-012 ref: 3.66661 in | | Inside caliper | Measure at bottom, mid, and top. |
+| TB-007 | Port side plate height/profile | REQUIRED | PR-010 unassigned height ref: 8.33742 in | | Height gauge + tracing/scan | Include top corner radii; assign side. |
+| TB-008 | Starboard side plate height/profile | REQUIRED | PR-010 unassigned height ref: 8.33742 in | | Height gauge + tracing/scan | Include top corner radii; assign side. |
 | TB-009 | Side plate Y length and placement | REQUIRED | | | Caliper/CMM | Relative to shoe-hole midpoint. |
-| TB-010 | Slot width, port/starboard | REQUIRED | | | Pin gauges/caliper | Report separately. |
-| TB-011 | Slot overall length, port/starboard | REQUIRED | | | Caliper | Report separately. |
-| TB-012 | Slot center X/Y/Z, port/starboard | REQUIRED | | | Height gauge/CMM | Relative to project origin. |
-| TB-013 | Shoe mounting-hole spacing and diameters | REQUIRED | | | Caliper/pin gauges | Include X/Y location. |
+| TB-010 | Slot width, port/starboard | REQUIRED | PR-013 unassigned refs: 0.41009 / 0.46705 in | | Pin gauges/caliper | Report separately and assign side. |
+| TB-011 | Slot overall length, port/starboard | REQUIRED | PR-013 unassigned refs: 3.79906 / 3.84463 in | | Caliper | Report separately and assign side. |
+| TB-012 | Slot center X/Y/Z, port/starboard | REQUIRED | PR-013 height refs: 5.82402 / 5.64776 in | | Height gauge/CMM | Relative to project origin; report separately and assign side. |
+| TB-013 | Shoe mounting-hole spacing and diameters | REQUIRED | Spacing refs: 2.02689 / 2.03158 in | | Caliper/pin gauges | Include X/Y location and diameters. |
 | TB-014 | Plate perpendicularity/parallelism | REQUIRED | | | Square/CMM | As-built condition. |
 | TB-015 | Side-plate tracing two-axis calibration | REQUIRED | | | Flatbed scan at stated DPI, or retrace on 5-square/in graph paper | Include the full outer profile and slot; keep the paper flat. |
 | TB-016 | Tabernacle/desk scene segmentation review | VERIFIED | Tabernacle isolated | N/A | `analysis/inspect_tabernacle_scan.py`; plan and oblique QA renders | Desk geometry excluded. Derivative is an open surface at the fitted desk plane. |
+| TB-017 | Tabernacle graph-trace scale transfer | REFERENCE_ONLY | PR-008 through PR-013 | See individual references | `analysis/infer_tabernacle_dimensions.py` | Reproducible and QA-reviewed; direct checks still block CAD release. |
 
 ## Deck mounting plate
 

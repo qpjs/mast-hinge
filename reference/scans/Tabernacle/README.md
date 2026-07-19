@@ -5,11 +5,13 @@ plus the original ZIP archive. The OBJ is a scene mesh containing the complete
 fabricated tabernacle and the wooden desk used during capture.
 
 Do not modify files under `raw/`. The tabernacle-only derivative, QA renders,
-and processing report are stored under `processed/`.
+and processing report are stored under `processed/`. Reproducible scale and
+dimension inferences are stored under `inferred/`.
 
-The OBJ format does not declare engineering units. No fabrication dimension may
-be taken from this scan until its uniform scale and local fidelity are checked
-against direct physical measurements.
+The OBJ format does not declare engineering units. Its uniform scale has been
+inferred from the mounting-hole pattern shared with two independently
+graph-calibrated tracings. Local fidelity still requires direct physical checks,
+so no inferred value is a released fabrication dimension.
 
 ## Processed derivative
 
@@ -40,3 +42,28 @@ Current output:
 - `segmentation_oblique.png` verifies both vertical plates and elongated slots.
 - `Tabernacle_segmented_open_surface.obj` is not watertight and has no verified
   engineering scale.
+
+## Graph-trace scale inference
+
+Run from the repository root after generating the registered shoe and base-plate
+references:
+
+```powershell
+py -3 analysis\infer_tabernacle_dimensions.py
+```
+
+The two tabernacle mounting holes are matched to the same two-hole pattern in
+the shoe and base-plate tracings. Their independently inferred scales are
+`40.20727` and `40.30025 in/raw unit`; the arithmetic mean is
+`40.25376 in/raw unit`. The 0.23% candidate spread is only the disagreement
+between those two traced references. Grid calibration residual, pencil-line
+fidelity, scan reconstruction, and local surface damage add uncertainty that is
+not included in that interval.
+
+Current output:
+
+- `inferred_dimensions_report.json` retains raw, inch, and millimeter values.
+- `inferred_dimensions_qa.png` verifies that the reported slot envelopes track
+  the two projected scan openings.
+- Values are `REFERENCE_ONLY`; dimensions that differ materially between the
+  two nominally matching sides are not averaged into invented nominal values.

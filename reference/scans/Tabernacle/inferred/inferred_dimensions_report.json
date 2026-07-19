@@ -1,0 +1,286 @@
+{
+  "status": "REFERENCE_ONLY_INFERRED_FROM_TRACED_HOLE_SCALE",
+  "source": {
+    "segmented_mesh": "reference\\scans\\Tabernacle\\processed\\Tabernacle_segmented_open_surface.obj",
+    "segmented_mesh_sha256": "79709e448bde55ca1bd8b7daedfaa199de812b64bbe031ecb53ea8562ee957a1",
+    "segmentation_report": "reference\\scans\\Tabernacle\\processed\\segmentation_report.json",
+    "shoe_trace_report": "reference\\scans\\Mast_Shoe\\registered\\planar_registration_report.json",
+    "base_plate_trace_report": "reference\\scans\\Base_Plate\\registered\\planar_registration_report.json"
+  },
+  "scale_inference": {
+    "tabernacle_mounting_hole_centers_OBJ_X_Z_raw": [
+      [
+        -0.02556737554647215,
+        -0.00040446153995515183
+      ],
+      [
+        0.024837466720989715,
+        0.0003835292542307134
+      ]
+    ],
+    "tabernacle_mounting_hole_spacing_raw": 0.05041100131419164,
+    "shoe_tracing_reference_spacing_in": 2.0268886939784774,
+    "base_plate_tracing_reference_spacing_in": 2.0315757431117354,
+    "implied_scale_candidates_in_per_raw_unit": [
+      40.20726907100475,
+      40.30024578265635
+    ],
+    "consensus_scale_in_per_raw_unit": 40.253757426830546,
+    "consensus_scale_mm_per_raw_unit": 1022.4454386414958,
+    "scale_range_in_per_raw_unit": [
+      40.20726907100475,
+      40.30024578265635
+    ],
+    "scale_range_mm_per_raw_unit": [
+      1021.2646344035206,
+      1023.6262428794712
+    ]
+  },
+  "inferred_dimensions": {
+    "overall_OBJ_X_envelope": {
+      "raw_scan_units": 0.1415768,
+      "inferred_in": 5.698998164466903,
+      "inferred_mm": 144.75455337745933,
+      "trace_scale_range_in": [
+        5.692416491811826,
+        5.705579837121981
+      ],
+      "trace_scale_range_mm": [
+        144.58737889202035,
+        144.9217278628983
+      ]
+    },
+    "overall_OBJ_Z_envelope": {
+      "raw_scan_units": 0.1095658,
+      "inferred_in": 4.4104351354766305,
+      "inferred_mm": 112.02505244110641,
+      "trace_scale_range_in": [
+        4.4053416015798925,
+        4.415528669373369
+      ],
+      "trace_scale_range_mm": [
+        111.89567668012927,
+        112.15442820208358
+      ]
+    },
+    "mounting_plane_to_highest_point": {
+      "raw_scan_units": 0.2138630291687818,
+      "inferred_in": 8.608790498727329,
+      "inferred_mm": 218.66327866767415,
+      "trace_scale_range_in": [
+        8.598848358129349,
+        8.61873263932531
+      ],
+      "trace_scale_range_mm": [
+        218.41074829648545,
+        218.91580903886288
+      ]
+    },
+    "bottom_plate_top_above_mounting_plane": {
+      "raw_scan_units": 0.006741563757836837,
+      "inferred_in": 0.2713732721854762,
+      "inferred_mm": 6.892881113511095,
+      "trace_scale_range_in": [
+        0.2710598679706796,
+        0.27168667640027283
+      ],
+      "trace_scale_range_mm": [
+        6.884920646455262,
+        6.900841580566929
+      ]
+    },
+    "vertical_plate_height_above_bottom_plate_top": {
+      "raw_scan_units": 0.20712146541094498,
+      "inferred_in": 8.337417226541852,
+      "inferred_mm": 211.77039755416303,
+      "trace_scale_range_in": [
+        8.32778849015867,
+        8.347045962925037
+      ],
+      "trace_scale_range_mm": [
+        211.52582765003018,
+        212.01496745829593
+      ]
+    },
+    "negative_Z_plate_thickness": {
+      "raw_scan_units": 0.006243299531849933,
+      "inferred_in": 0.2513162648981319,
+      "inferred_mm": 6.38343312841255,
+      "trace_scale_range_in": [
+        0.25102602416796826,
+        0.2516065056282956
+      ],
+      "trace_scale_range_mm": [
+        6.376061013866393,
+        6.3908052429587086
+      ]
+    },
+    "positive_Z_plate_thickness": {
+      "raw_scan_units": 0.006022282955001887,
+      "inferred_in": 0.24241951722638222,
+      "inferred_mm": 6.157455737550108,
+      "trace_scale_range_in": [
+        0.24213955119348649,
+        0.242699483259278
+      ],
+      "trace_scale_range_mm": [
+        6.150344600314557,
+        6.1645668747856615
+      ]
+    },
+    "clear_width_between_vertical_plates": {
+      "raw_scan_units": 0.09108734456643669,
+      "inferred_in": 3.6666078728314737,
+      "inferred_mm": 93.13183996991943,
+      "trace_scale_range_in": [
+        3.6623733719460425,
+        3.670842373716906
+      ],
+      "trace_scale_range_mm": [
+        93.02428364742947,
+        93.2393962924094
+      ]
+    },
+    "outside_width_across_vertical_plates": {
+      "raw_scan_units": 0.10335292705328851,
+      "inferred_in": 4.160343654955988,
+      "inferred_mm": 105.6727288358821,
+      "trace_scale_range_in": [
+        4.155538947307497,
+        4.165148362604479
+      ],
+      "trace_scale_range_mm": [
+        105.55068926161043,
+        105.79476841015376
+      ]
+    }
+  },
+  "inferred_slots": {
+    "negative_OBJ_Z_plate": {
+      "width": {
+        "raw_scan_units": 0.0101877072,
+        "inferred_in": 0.41009349436437503,
+        "inferred_mm": 10.416374756855125,
+        "trace_scale_range_in": [
+          0.40961988460701243,
+          0.4105671041217377
+        ],
+        "trace_scale_range_mm": [
+          10.404345069018115,
+          10.428404444692136
+        ]
+      },
+      "overall_length": {
+        "raw_scan_units": 0.09437778753333333,
+        "inferred_in": 3.7990605658477516,
+        "inferred_mm": 96.49613837253288,
+        "trace_scale_range_in": [
+          3.7946730976788507,
+          3.803448034016653
+        ],
+        "trace_scale_range_mm": [
+          96.3846966810428,
+          96.60758006402298
+        ]
+      },
+      "center_height_above_mounting_plane": {
+        "raw_scan_units": 0.14468271227129015,
+        "inferred_in": 5.824022803624433,
+        "inferred_mm": 147.93017921206058,
+        "trace_scale_range_in": [
+          5.817296742214524,
+          5.830748865034343
+        ],
+        "trace_scale_range_mm": [
+          147.7593372522489,
+          148.1010211718723
+        ]
+      },
+      "center_OBJ_X_from_mounting_hole_midpoint": {
+        "raw_scan_units": 0.0011306427830297117,
+        "inferred_in": 0.04551262032447461,
+        "inferred_mm": 1.156020556241655,
+        "trace_scale_range_in": [
+          0.045460058600465265,
+          0.04556518204848397
+        ],
+        "trace_scale_range_mm": [
+          1.1546854884518176,
+          1.1573556240314928
+        ]
+      }
+    },
+    "positive_OBJ_Z_plate": {
+      "width": {
+        "raw_scan_units": 0.011602666533333332,
+        "inferred_in": 0.46705092413720484,
+        "inferred_mm": 11.863093473085002,
+        "trace_scale_range_in": [
+          0.4665115352468752,
+          0.46759031302753457
+        ],
+        "trace_scale_range_mm": [
+          11.84939299527063,
+          11.876793950899378
+        ]
+      },
+      "overall_length": {
+        "raw_scan_units": 0.09550975499999999,
+        "inferred_in": 3.8446265096660155,
+        "inferred_mm": 97.65351334551679,
+        "trace_scale_range_in": [
+          3.840186418190741,
+          3.8490666011412906
+        ],
+        "trace_scale_range_mm": [
+          97.54073502204481,
+          97.76629166898877
+        ]
+      },
+      "center_height_above_mounting_plane": {
+        "raw_scan_units": 0.14030396091730418,
+        "inferred_in": 5.6477616087886755,
+        "inferred_mm": 143.45314486323235,
+        "trace_scale_range_in": [
+          5.641239108329784,
+          5.654284109247569
+        ],
+        "trace_scale_range_mm": [
+          143.2874733515765,
+          143.61881637488824
+        ]
+      },
+      "center_OBJ_X_from_mounting_hole_midpoint": {
+        "raw_scan_units": 0.00012746741166058673,
+        "inferred_in": 0.005131042268811209,
+        "inferred_mm": 0.1303284736278047,
+        "trace_scale_range_in": [
+          0.0051251165184217394,
+          0.0051369680192006805
+        ],
+        "trace_scale_range_mm": [
+          0.13017795956791217,
+          0.13047898768769728
+        ]
+      }
+    }
+  },
+  "raw_fitted_vertical_face_planes_OBJ_Z": {
+    "negative_plate": [
+      -0.051297283824152384,
+      -0.04505398429230245
+    ],
+    "positive_plate": [
+      0.04603336027413424,
+      0.052055643229136125
+    ]
+  },
+  "limitations": [
+    "Values are inferred references, not released fabrication dimensions.",
+    "The scale interval reflects only disagreement between two tracings.",
+    "Graph calibration, pencil fidelity, and local scan error are additional.",
+    "OBJ axes are not assigned to boat X/Y until orientation is confirmed.",
+    "Slot envelopes are projection fits to rough and locally incomplete mesh data.",
+    "Direct caliper, height-gauge, and CMM checks remain required for release."
+  ]
+}

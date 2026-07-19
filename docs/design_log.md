@@ -209,3 +209,25 @@ separate the three plates before scale verification; assume the OBJ uses meters.
 **Status:** Accepted for reference-surface extraction. Plan and oblique QA retain
 the bottom plate, both vertical plates, both slots, and the two mounting holes.
 The result remains unscaled, open, and prohibited as direct fabrication geometry.
+
+## Decision 014 - Transfer graph-paper scale through the shared hole pattern
+
+**Decision:** Infer the tabernacle scan's uniform scale from its two mounting
+holes and both independently calibrated graph-paper tracings of the same
+two-hole pattern. Record the arithmetic mean and the full range of the two
+candidate scales. Use that scale to extract reference-only envelopes, face
+spacing, thickness, height, and slot observations from the segmented mesh.
+
+**Reason:** A known corresponding feature transfers planar scale to the complete
+3D reconstruction without assuming OBJ units or rounding to a nominal hardware
+dimension. The two independent trace values also provide a useful consistency
+check: their inferred scale candidates differ by 0.23%.
+
+**Alternatives considered:** Leave the scan wholly unscaled; assume OBJ units;
+scale from an overall bounding box; choose one tracing and discard the other;
+round scan values to likely fractional-inch stock sizes.
+
+**Status:** Accepted for reverse-engineering reference only. The reported scale
+range does not include pencil fidelity, graph calibration, local reconstruction,
+surface damage, or desk-plane fitting error. Direct inspection remains required
+before any value becomes a named CAD or released fabrication dimension.

@@ -12,11 +12,12 @@ Phase 1 is active. No replacement hinge geometry is authorized yet.
 
 The current source package includes photographs, graph-paper tracings, and scene
 scans of the mast shoe, base plate, and fabricated tabernacle. All three scanned
-parts have been separated from their capture backgrounds as unscaled, open
-reference surfaces. The graph-paper photographs have been perspective-rectified at five
-squares per inch, with calibration reports and QA overlays preserved beside the
-derived images. The scan plan projections have also been registered to the
-tracings by corresponding holes. Those fitted scales remain reference-only;
+parts have been separated from their capture backgrounds as raw-coordinate,
+open reference surfaces. The graph-paper photographs have been
+perspective-rectified at five squares per inch, with calibration reports and QA
+overlays preserved beside the derived images. Corresponding mounting holes have
+transferred those planar scales to the scan projections and the complete
+tabernacle reconstruction. Those fitted scales remain reference-only;
 raw OBJ coordinates and dimensions from the earlier concept macro are not
 accepted as fabrication dimensions unless independently verified and entered
 in `docs/measurements.md`.
