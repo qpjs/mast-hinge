@@ -5,6 +5,9 @@
 - `REQUIRED`: not supplied; blocks the corresponding model.
 - `REFERENCE_ONLY`: visible in a photo, tracing, scan, or old concept but not
   verified for fabrication.
+- `REPORTED`: supplied as a physical measurement, but the instrument,
+  resolution, uncertainty, feature interpretation, or applicability still needs
+  confirmation before fabrication release.
 - `MEASURED`: supplied with a stated method and usable uncertainty.
 - `VERIFIED`: confirmed by a second method or a second independent measurement.
 - `N/A`: intentionally not applicable.
@@ -44,12 +47,16 @@ physical checks.
 | PR-011 | Tabernacle side-plate thickness, OBJ -Z / +Z | REFERENCE_ONLY | 0.25132 / 0.24242 in | Trace-scale range < 0.00030 in each; local surface error dominates | Paired vertical face clusters in segmented scan | Keep sides separate; do not average into a nominal plate thickness. |
 | PR-012 | Tabernacle clear / outside side-plate width | REFERENCE_ONLY | 3.66661 / 4.16034 in | Trace-scale range +/-0.00424 / 0.00480 in; local surface error additional | Vertical face clusters in segmented scan | Consistent with PR-011 thicknesses within scan fitting error. |
 | PR-013 | Tabernacle slots, OBJ -Z / +Z | REFERENCE_ONLY | Width 0.41009 / 0.46705 in; length 3.79906 / 3.84463 in; center height 5.82402 / 5.64776 in | Trace-scale ranges < 0.014 in; local incomplete mesh error dominates | Side projection and enclosed-opening fit; QA image | The side-to-side disagreement is too large to infer one fabrication value. Direct slot measurements remain required. |
+| PR-014 | Shoe physical-dimension scan cross-check | REFERENCE_ONLY | 11.76893-12.09580 in/raw unit | 2.78% candidate spread; physical measurement uncertainty unknown | Reported 2 in hole spacing, 4.625 in length, and 2.750 in width; `analysis/check_shoe_measurements.py` | No consensus scale selected. |
+| PR-015 | Base-plate planar physical-dimension scan cross-check | REFERENCE_ONLY | 37.56538-39.22706 in/raw unit | 4.42% candidate spread; physical measurement uncertainty unknown | Reported envelope and four outer-hole spans; `analysis/check_base_plate_measurements.py` | Four hole-span candidates alone are 38.63780-39.22706 in/raw and bracket the traced fit of 39.01265 in/raw. |
+| PR-016 | Base-plate thickness scan cross-check | REFERENCE_ONLY | 34.04650 in/raw unit from 0.250 in thickness | Desk-plane/top-face and physical measurement uncertainties unknown | Robust horizontal scan-face height; `analysis/check_base_plate_measurements.py` | Does not agree with the planar candidates; treat scan thickness as vertically distorted. |
+| PR-017 | Tabernacle physical-dimension scan cross-check | REFERENCE_ONLY | 37.08338-41.51250 in/raw unit | 11.94% all-feature spread; physical measurement uncertainty and feature applicability unknown | Reported envelope, side height, plate thickness, and shared 2 in hole spacing; `analysis/check_tabernacle_measurements.py` | Side height implies 39.22819 and the shared holes 39.67388 in/raw. Slot statements are excluded pending clarification. |
 
 ## Coordinate datum measurements
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| CS-001 | Fore/aft orientation of shoe opening | REQUIRED | | | Labeled photo | Mark bow and starboard in one image. |
+| CS-001 | Fore/aft orientation of shoe opening | REPORTED | Open side is back; closed side is front | Terminology confirmation pending | User statement and scan appearance | Provisionally maps OBJ -Z to aft and OBJ +Z to forward. Confirm that `front` means bow; starboard/X sign remains unassigned. |
 | CS-002 | Shoe mounting plane definition | REQUIRED | | | Surface inspection | Identify the intact datum surface used for `Z = 0`. |
 | CS-003 | Shoe-hole midpoint to tabernacle/deck pattern | REQUIRED | | | CMM/height gauge preferred | X/Y offsets, including signs. |
 
@@ -61,21 +68,37 @@ paper before any surface fitting. The scan remains a geometric reference only
 until its units, uniform scale, and surface fidelity are verified against
 physical dimensions.
 
+### User-reported shoe measurements - 2026-07-18
+
+The following values preserve the user's fractional-inch statements. The
+measurement instrument, resolution, and uncertainty were not supplied. The
+phrase `estruded wall` is retained verbatim pending feature clarification.
+
+| Report ID | User description | Status | Reported value | Decimal equivalent | Interpretation status |
+|---|---|---:|---:|---:|---|
+| UR-SH-001 | Between holes on shoe | REPORTED | 2 in | 2.0000 in | Treated as center-to-center for scan cross-check; confirm measurement method. |
+| UR-SH-002 | Hole size | REPORTED | 5/16 in | 0.3125 in | Confirm that this applies to both mounting holes and whether it is measured diameter or nominal fastener size. |
+| UR-SH-003 | Length | REPORTED | 4 5/8 in | 4.6250 in | Treated as maximum footprint for scan cross-check. |
+| UR-SH-004 | Width | REPORTED | 2 3/4 in | 2.7500 in | Treated as maximum footprint for scan cross-check. |
+| UR-SH-005 | Plate at back, open side | REPORTED | 3/16 in | 0.1875 in | Likely a local base thickness, but feature and measurement points require confirmation. |
+| UR-SH-006 | Plate at front, closed side | REPORTED | 5/16 in | 0.3125 in | Likely a local base thickness, but feature and measurement points require confirmation. |
+| UR-SH-007 | `estruded wall` | REPORTED | 3/4 in | 0.7500 in | Ambiguous: identify whether this is wall height, wall thickness, or another feature and state its endpoints. |
+
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| SH-001 | Mounting-hole center spacing | REQUIRED | Trace refs: 2.02689 / 2.03158 in | | Caliper/CMM | Axis-to-axis, not edge-to-edge. Direct measurement must resolve PR-001/PR-002. |
-| SH-002 | Forward mounting-hole diameter | REQUIRED | | | Pin gauges/caliper | Record ovality if corroded. |
-| SH-003 | Aft mounting-hole diameter | REQUIRED | | | Pin gauges/caliper | Record ovality if corroded. |
-| SH-004 | Overall base length along Y | REQUIRED | | | Caliper/height gauge | Maximum footprint. |
-| SH-005 | Overall base width along X | REQUIRED | | | Caliper/height gauge | Maximum footprint. |
+| SH-001 | Mounting-hole center spacing | REPORTED | 2.0000 in; trace refs: 2.02689 / 2.03158 in | Instrument and uncertainty not supplied | User statement; scan cross-check | Confirm center-to-center method. The reported value is 0.02689 / 0.03158 in below the two trace results. |
+| SH-002 | Forward mounting-hole diameter | REQUIRED | Common reported hole size: 0.3125 in | | Pin gauges/caliper | Confirm UR-SH-002 applies to this hole and record ovality if corroded. |
+| SH-003 | Aft mounting-hole diameter | REQUIRED | Common reported hole size: 0.3125 in | | Pin gauges/caliper | Confirm UR-SH-002 applies to this hole and record ovality if corroded. |
+| SH-004 | Overall base length along Y | REPORTED | 4.6250 in | Instrument and uncertainty not supplied | User statement; maximum interpretation pending | Confirm measurement endpoints and instrument. |
+| SH-005 | Overall base width along X | REPORTED | 2.7500 in | Instrument and uncertainty not supplied | User statement; maximum interpretation pending | Confirm measurement endpoints and instrument. |
 | SH-006 | Overall height from mounting plane | REQUIRED | | | Height gauge | Maximum Z. |
-| SH-007 | Base thickness at each hole | REQUIRED | | | Depth micrometer | Report forward and aft separately. |
+| SH-007 | Base thickness at each hole | REQUIRED | Aft/open plate ref: 0.1875 in; forward/closed plate ref: 0.3125 in | Feature interpretation pending | User statement | Confirm these are base thicknesses at the two hole axes and state measurement method. |
 | SH-008 | Mast-pocket inside width at defined stations | REQUIRED | | | Caliper/CMM | At Z = 0.1969, 0.3937, 0.5906 in (5, 10, 15 mm) or supplied stations. |
 | SH-009 | Mast-pocket inside length at defined stations | REQUIRED | | | Caliper/CMM | At same Z stations as SH-008. |
 | SH-010 | Wall thickness at port/starboard/forward arcs | REQUIRED | | | Ultrasonic or caliper where accessible | Multiple stations. |
 | SH-011 | Opening/gap width and endpoint positions | REQUIRED | | | Caliper/CMM | X/Y relative to hole midpoint. |
 | SH-012 | Draft/taper and major casting radii | REQUIRED | | | CMM/scan cross-sections | Needed for parametric casting surfaces. |
-| SH-013 | OBJ scale check dimensions | REQUIRED | | | Compare mesh to SH-001, SH-004, SH-005 | At least three non-collinear checks. |
+| SH-013 | OBJ scale check dimensions | REFERENCE_ONLY | Three reported checks received; implied scales 11.76893-12.09580 in/raw unit | 2.78% candidate-scale spread; measurement uncertainty unknown | `analysis/check_shoe_measurements.py` | No uniform scale selected. Resolve measurement method/endpoints and local scan fidelity. |
 | SH-014 | Shoe/background segmentation review | VERIFIED | Shoe isolated | N/A | `analysis/inspect_shoe_scan.py`; plan and oblique QA renders | Paper geometry excluded. Derivative is an open surface at the fitted paper plane. |
 
 ## Tabernacle - fabricated welded assembly
@@ -87,33 +110,66 @@ That photograph cannot by itself become a fabrication profile. PR-008 through
 PR-013 use the shared mounting holes to transfer the two graph-paper scales to
 the 3D scan, providing reference dimensions that still require direct checks.
 
+### User-reported tabernacle measurements - 2026-07-18
+
+These values preserve the user's fractional-inch statements. Instrument,
+resolution, uncertainty, boat-axis orientation, and some feature definitions
+were not supplied. The two vertical slot statements are not combined because
+one plausible interpretation is geometrically inconsistent with the reported
+side height.
+
+| Report ID | User description | Status | Reported value | Decimal equivalent | Interpretation status |
+|---|---|---:|---:|---:|---|
+| UR-TB-001 | Length | REPORTED | 5 1/2 in | 5.5000 in | Treated as maximum long base-plate envelope for scan cross-check; confirm endpoints and boat axis. |
+| UR-TB-002 | Width | REPORTED | 4 1/8 in | 4.1250 in | Treated as maximum short base-plate envelope for scan cross-check; confirm endpoints and boat axis. |
+| UR-TB-003 | Height of sides, not including thickness of plate | REPORTED | 8 1/8 in | 8.1250 in | Treated as vertical height above the top of the bottom plate. |
+| UR-TB-004 | Plates thickness | REPORTED | 1/4 in | 0.2500 in | Provisionally applied to the bottom and both side plates; confirm applicability. |
+| UR-TB-005 | Distance of side slots from front, on center | REPORTED | 2 3/8 in | 2.3750 in | Interpreted only as a longitudinal centerline offset from the front edge; front orientation remains to be assigned to the scan. |
+| UR-TB-006 | Height of side slots | REPORTED | 4 3/4 in | 4.7500 in | Ambiguous: clarify whether this is slot length or center/edge height above the base. |
+| UR-TB-007 | Lower part of slot from top of base | REPORTED | 4 3/8 in | 4.3750 in | Preserved without combining with UR-TB-006; confirm that this means the lower end of the opening. |
+
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| TB-001 | Bottom plate overall X width | REQUIRED | PR-009 raw-axis refs: 5.69900 / 4.41044 in | | Caliper/tape | Assign boat axes and exclude weld protrusion. |
-| TB-002 | Bottom plate overall Y length | REQUIRED | PR-009 raw-axis refs: 5.69900 / 4.41044 in | | Caliper/tape | Assign boat axes and exclude weld protrusion. |
-| TB-003 | Bottom plate thickness | REQUIRED | PR-010 ref: 0.27137 in | | Micrometer | Measure away from corrosion/weld. |
-| TB-004 | Side plate thickness, port | REQUIRED | PR-011 unassigned refs: 0.25132 / 0.24242 in | | Micrometer | Assign port/starboard from labeled orientation. |
-| TB-005 | Side plate thickness, starboard | REQUIRED | PR-011 unassigned refs: 0.25132 / 0.24242 in | | Micrometer | Assign port/starboard from labeled orientation. |
+| TB-001 | Bottom plate overall X width | REPORTED | 4.1250 in; PR-009 raw refs: 5.69900 / 4.41044 in | Instrument, endpoints, and axis assignment not supplied | User statement | Assign boat axes and exclude weld protrusion. |
+| TB-002 | Bottom plate overall Y length | REPORTED | 5.5000 in; PR-009 raw refs: 5.69900 / 4.41044 in | Instrument, endpoints, and axis assignment not supplied | User statement | Assign boat axes and exclude weld protrusion. |
+| TB-003 | Bottom plate thickness | REPORTED | 0.2500 in; PR-010 ref: 0.27137 in | Applicability and instrument not supplied | User statement | Confirm `plates thickness` includes bottom plate; measure away from corrosion/weld. |
+| TB-004 | Side plate thickness, port | REPORTED | 0.2500 in; PR-011 refs: 0.25132 / 0.24242 in | Side assignment and instrument not supplied | User statement | Confirm applicability and assign port/starboard. |
+| TB-005 | Side plate thickness, starboard | REPORTED | 0.2500 in; PR-011 refs: 0.25132 / 0.24242 in | Side assignment and instrument not supplied | User statement | Confirm applicability and assign port/starboard. |
 | TB-006 | Clear inside width between side plates | REQUIRED | PR-012 ref: 3.66661 in | | Inside caliper | Measure at bottom, mid, and top. |
-| TB-007 | Port side plate height/profile | REQUIRED | PR-010 unassigned height ref: 8.33742 in | | Height gauge + tracing/scan | Include top corner radii; assign side. |
-| TB-008 | Starboard side plate height/profile | REQUIRED | PR-010 unassigned height ref: 8.33742 in | | Height gauge + tracing/scan | Include top corner radii; assign side. |
+| TB-007 | Port side plate height/profile | REPORTED | 8.1250 in height ref; PR-010 scan ref: 8.33742 in | Profile and side assignment still required | User statement + scan | Reported height excludes bottom plate thickness. Include top corner radii and assign side. |
+| TB-008 | Starboard side plate height/profile | REPORTED | 8.1250 in height ref; PR-010 scan ref: 8.33742 in | Profile and side assignment still required | User statement + scan | Reported height excludes bottom plate thickness. Include top corner radii and assign side. |
 | TB-009 | Side plate Y length and placement | REQUIRED | | | Caliper/CMM | Relative to shoe-hole midpoint. |
 | TB-010 | Slot width, port/starboard | REQUIRED | PR-013 unassigned refs: 0.41009 / 0.46705 in | | Pin gauges/caliper | Report separately and assign side. |
 | TB-011 | Slot overall length, port/starboard | REQUIRED | PR-013 unassigned refs: 3.79906 / 3.84463 in | | Caliper | Report separately and assign side. |
-| TB-012 | Slot center X/Y/Z, port/starboard | REQUIRED | PR-013 height refs: 5.82402 / 5.64776 in | | Height gauge/CMM | Relative to project origin; report separately and assign side. |
+| TB-012 | Slot center X/Y/Z, port/starboard | REQUIRED | From front on center: 2.3750 in; vertical refs UR-TB-006/007 unresolved; PR-013 scan refs: 5.82402 / 5.64776 in | Feature definitions, origin conversion, and side assignment required | User statement + scan | Clarify vertical statements before deriving coordinates. |
 | TB-013 | Shoe mounting-hole spacing and diameters | REQUIRED | Spacing refs: 2.02689 / 2.03158 in | | Caliper/pin gauges | Include X/Y location and diameters. |
 | TB-014 | Plate perpendicularity/parallelism | REQUIRED | | | Square/CMM | As-built condition. |
 | TB-015 | Side-plate tracing two-axis calibration | REQUIRED | | | Flatbed scan at stated DPI, or retrace on 5-square/in graph paper | Include the full outer profile and slot; keep the paper flat. |
 | TB-016 | Tabernacle/desk scene segmentation review | VERIFIED | Tabernacle isolated | N/A | `analysis/inspect_tabernacle_scan.py`; plan and oblique QA renders | Desk geometry excluded. Derivative is an open surface at the fitted desk plane. |
 | TB-017 | Tabernacle graph-trace scale transfer | REFERENCE_ONLY | PR-008 through PR-013 | See individual references | `analysis/infer_tabernacle_dimensions.py` | Reproducible and QA-reviewed; direct checks still block CAD release. |
+| TB-018 | Tabernacle physical-dimension scale check | REFERENCE_ONLY | 37.08338-41.51250 in/raw unit | 11.94% all-feature spread; measurement uncertainty unknown | `analysis/check_tabernacle_measurements.py` | No consensus scale selected. Side-height and shared-hole candidates are 39.22819 / 39.67388 in/raw. |
 
 ## Deck mounting plate
 
+### User-reported base-plate measurements - 2026-07-18
+
+These values preserve the user's fractional-inch statements. Instrument,
+resolution, uncertainty, measurement endpoints, and boat-axis orientation were
+not supplied.
+
+| Report ID | User description | Status | Reported value | Decimal equivalent | Interpretation status |
+|---|---|---:|---:|---:|---|
+| UR-DM-001 | Length | REPORTED | 6 1/8 in | 6.1250 in | Treated as maximum long envelope for scan cross-check; confirm endpoints and boat axis. |
+| UR-DM-002 | Width | REPORTED | 5 1/8 in | 5.1250 in | Treated as maximum short envelope for scan cross-check; confirm endpoints and boat axis. |
+| UR-DM-003 | Thickness | REPORTED | 1/4 in | 0.2500 in | Treated as plate thickness; confirm instrument and measurement locations. |
+| UR-DM-004 | Corner holes, lengthwise | REPORTED | 5 in | 5.0000 in | Provisionally treated as center-to-center spacing on both long sides. |
+| UR-DM-005 | Corner holes, widthwise | REPORTED | 4 in | 4.0000 in | Provisionally treated as center-to-center spacing on both ends. |
+
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| DM-001 | Overall X width | REQUIRED | | | Caliper/tape | |
-| DM-002 | Overall Y length | REQUIRED | | | Caliper/tape | |
-| DM-003 | Thickness | REQUIRED | | | Micrometer | Multiple locations. |
+| DM-001 | Overall X width | REPORTED | 5.1250 in | Instrument and uncertainty not supplied | User statement | Confirm X assignment and maximum endpoints. |
+| DM-002 | Overall Y length | REPORTED | 6.1250 in | Instrument and uncertainty not supplied | User statement | Confirm Y assignment and maximum endpoints. |
+| DM-003 | Thickness | REPORTED | 0.2500 in | Instrument and uncertainty not supplied | User statement | Confirm with micrometer at multiple locations. |
 | DM-004 | Corner radii or corner profile | REQUIRED | | | Radius gauges/scan | All corners. |
 | DM-005 | Four deck-hole diameters | REQUIRED | | | Pin gauges/caliper | Report each if worn. |
 | DM-006 | Four deck-hole center coordinates | REQUIRED | | | CMM or edge distances | X/Y about project origin. |
@@ -121,6 +177,9 @@ the 3D scan, providing reference dimensions that still require direct checks.
 | DM-008 | Two shoe-hole center coordinates | REQUIRED | | | CMM or edge distances | X/Y about project origin. |
 | DM-009 | Countersink/counterbore details | REQUIRED | | | Depth/angle gauges | Both faces; `N/A` if none. |
 | DM-010 | Plate/wood scene segmentation review | VERIFIED | Plate isolated | N/A | `analysis/inspect_base_plate_scan.py`; plan and oblique QA renders | Desk geometry excluded. Derivative is an open surface at the fitted desk plane. |
+| DM-011 | Outer-hole lengthwise pair spacing | REPORTED | 5.0000 in | Instrument, endpoints, and side-to-side variation not supplied | User statement | Confirm center-to-center on each long side separately. |
+| DM-012 | Outer-hole widthwise pair spacing | REPORTED | 4.0000 in | Instrument, endpoints, and end-to-end variation not supplied | User statement | Confirm center-to-center on each end separately. |
+| DM-013 | OBJ physical-dimension scale check | REFERENCE_ONLY | Planar candidates 37.56538-39.22706 in/raw; thickness candidate 34.04650 in/raw | 4.42% planar / 15.22% all-feature spread; measurement uncertainty unknown | `analysis/check_base_plate_measurements.py` | No uniform scale selected. Four hole-span candidates cluster at 38.63780-39.22706 in/raw. |
 
 ## Mast heel
 

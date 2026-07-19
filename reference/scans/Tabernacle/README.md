@@ -67,3 +67,26 @@ Current output:
   the two projected scan openings.
 - Values are `REFERENCE_ONLY`; dimensions that differ materially between the
   two nominally matching sides are not averaged into invented nominal values.
+
+## Physical-dimension cross-check
+
+The reported tabernacle envelope is 5 1/2 x 4 1/8 in, with 8 1/8 in side
+height above the bottom plate and 1/4 in plate thickness. Reproduce the
+independent scan checks, including the shoe's reported shared 2 in hole spacing:
+
+```powershell
+py -3 analysis\check_tabernacle_measurements.py `
+  --overall-length-in 5.5 `
+  --overall-width-in 4.125 `
+  --side-height-in 8.125 `
+  --plate-thickness-in 0.25 `
+  --shared-hole-spacing-in 2
+```
+
+The 2 3/8 in slot center offset from the front edge is preserved but not fitted
+because scan fore/aft orientation is not assigned. The reported 4 3/4 in slot
+height and 4 3/8 in lower position are also excluded until their vertical
+meanings are clarified. The current non-slot candidates span
+`37.08338-41.51250 in/raw unit`. The side height implies `39.22819`, and the
+shared 2 in hole spacing implies `39.67388 in/raw unit`; no consensus scale is
+selected.

@@ -22,6 +22,11 @@ raw OBJ coordinates and dimensions from the earlier concept macro are not
 accepted as fabrication dimensions unless independently verified and entered
 in `docs/measurements.md`.
 
+Initial physical dimensions for the shoe, base plate, and tabernacle are now
+recorded as user-reported fractional-inch observations. Independent feature
+checks expose nonuniform scan error, so no single physical scan scale has been
+released and no Phase 1 CAD part has been authorized yet.
+
 ## Coordinate system
 
 All parts and assemblies use one boat-fixed coordinate system:

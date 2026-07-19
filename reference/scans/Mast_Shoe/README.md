@@ -53,3 +53,27 @@ the pencil-circle centers in calibrated `IMG_4199`. The fitted factor is
 `2.80830 x 4.59542 in`. The cyan scan perimeter visually follows the pencil
 outline. This is a reference-only scale assessment, not a verified OBJ unit or
 a released shoe dimension.
+
+## Physical-dimension cross-check
+
+The first user-reported physical dimensions are 2 in mounting-hole spacing,
+4 5/8 in overall length, and 2 3/4 in overall width. Reproduce their independent
+scan-scale checks from the repository root:
+
+```powershell
+py -3 analysis\check_shoe_measurements.py `
+  --hole-spacing-in 2 `
+  --overall-length-in 4.625 `
+  --overall-width-in 2.75
+```
+
+The resulting candidates are intentionally not averaged. Their spread measures
+2.78% of the minimum candidate scale, before accounting for the as-yet-unknown
+physical measurement uncertainty. See
+`measurement_checks/physical_dimension_crosscheck.json` for raw features,
+inch/millimeter results, and residual projections.
+
+The user described the closed side as front and the open side as back. The scan
+opening lies at negative OBJ Z, provisionally mapping OBJ +Z to project
+forward/+Y. Project X remains unsigned until starboard is identified, and the
+fore/aft mapping remains provisional until `front` is confirmed to mean bow.

@@ -231,3 +231,83 @@ round scan values to likely fractional-inch stock sizes.
 range does not include pencil fidelity, graph calibration, local reconstruction,
 surface damage, or desk-plane fitting error. Direct inspection remains required
 before any value becomes a named CAD or released fabrication dimension.
+
+## Decision 015 - Preserve reported shoe fractions and test scale independently
+
+**Decision:** Record the 2026-07-18 shoe measurements exactly as reported in
+fractional inches. Cross-check the clear hole-spacing, length, and width values
+against their separate raw-scan features and report three implied scales. Do not
+select or average a uniform scale while the measurement method, uncertainty,
+and feature endpoints remain unspecified.
+
+**Reason:** Independent scale checks reveal local scan distortion or ambiguous
+physical endpoints. Preserving the source fractions prevents false precision,
+while separate decimal equivalents support reproducible analysis.
+
+**Alternatives considered:** Force the scan to the 2 in hole spacing; fit one
+least-squares scale to all three values; assume common fractional dimensions are
+exact; interpret `estruded wall` without clarification.
+
+**Status:** Accepted for measurement intake and reference comparison. The shoe
+CAD remains blocked. Clarify the measuring instrument and uncertainty, confirm
+hole-size applicability and plate-thickness locations, and define the 3/4 in
+wall feature before promoting the affected values to `MEASURED`.
+
+## Decision 016 - Cross-check each reported base-plate feature independently
+
+**Decision:** Preserve the reported 6 1/8 x 5 1/8 x 1/4 in base-plate dimensions
+and 5 x 4 in corner-hole pattern as fractional-inch source observations. Compare
+the two long hole pairs and two short hole pairs separately against the scan.
+Treat the hole spacings as center-to-center only for this provisional comparison
+and do not infer symmetry or center coordinates.
+
+**Reason:** Independent side and end checks expose scan distortion and as-built
+asymmetry. Overall dimensions, hole-pair distances, and thickness constrain
+different parts and directions of the reconstruction.
+
+**Alternatives considered:** Assume a perfectly centered 5 x 4 in rectangular
+pattern; assign coordinates at +/-2.5 and +/-2 in; force the trace registration
+to the reported overall envelope; treat the desk-to-surface scan height as an
+exact thickness.
+
+**Status:** Accepted for measurement intake and reference comparison. Direct
+hole coordinates, hole diameters, measurement method, uncertainty, and axis
+orientation remain required before deck-plate CAD release.
+
+## Decision 017 - Record the shoe fore/aft mapping provisionally
+
+**Decision:** Use the user's `front (closed side)` and `back (open side)`
+description as a provisional longitudinal orientation. In the segmented shoe
+scan, the opening is at negative OBJ Z, so the provisional mapping is OBJ +Z to
+project forward/+Y and OBJ -Z to project aft/-Y. Leave the project X sign
+unassigned.
+
+**Reason:** The open and closed ends are unambiguous in the scan, allowing the
+verbal orientation to be transferred without using shape symmetry. Port versus
+starboard is not present in the supplied statement.
+
+**Alternatives considered:** Leave fore/aft wholly unassigned; assume the image
+top is forward without the user's description; also assign port/starboard from
+the camera view.
+
+**Status:** Provisional. Confirm that `front` means bow/forward and identify
+starboard before fixing the scan-to-project coordinate transform in CAD.
+
+## Decision 018 - Do not combine ambiguous tabernacle slot observations
+
+**Decision:** Record the reported 2 3/8 in front-edge center offset, 4 3/4 in
+`height of side slots`, and 4 3/8 in `lower part ... from top of base` as three
+separate observations. Exclude their vertical values from scale fitting and CAD
+parameters until their meanings are clarified.
+
+**Reason:** If 4 3/4 in is interpreted as overall slot length and 4 3/8 in as
+lower-edge height, the upper edge is 9 1/8 in above the base top, exceeding the
+reported 8 1/8 in side height. At least one interpretation would therefore be
+wrong.
+
+**Alternatives considered:** Treat 4 3/4 in as slot length; treat it as slot
+center height; silently replace it with the scan-inferred slot length; infer a
+slot width from the difference between the two vertical statements.
+
+**Status:** Awaiting clarification. The envelope, plate thickness, and side
+height remain usable as reported scale checks; slot CAD remains blocked.

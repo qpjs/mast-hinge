@@ -1,0 +1,92 @@
+{
+  "status": "REPORTED_PHYSICAL_MEASUREMENTS_METHOD_UNCERTAINTY_PENDING",
+  "source": {
+    "registration_report": "reference\\scans\\Base_Plate\\registered\\planar_registration_report.json",
+    "registration_report_sha256": "b094bb5619d111c7d72b86231c12e5d65d8c97ff17cafbe2d5ef9dedf7746264",
+    "segmentation_report": "reference\\scans\\Base_Plate\\processed\\segmentation_report.json",
+    "segmentation_report_sha256": "499ec0db01bb82c9bd54d03789c403225fc38d2ba2ae5f57369b481c626fc63b",
+    "segmented_mesh": "reference\\scans\\Base_Plate\\processed\\Base_Plate_segmented_open_surface.obj",
+    "segmented_mesh_sha256": "87a431eeebadba8ee09b6f9d6a79111827a88b115294f526574c68de8e75d301",
+    "measurement_source": "user statement dated 2026-07-18"
+  },
+  "reported_measurements": {
+    "overall_length": {
+      "in": 6.125,
+      "mm": 155.575
+    },
+    "overall_width": {
+      "in": 5.125,
+      "mm": 130.17499999999998
+    },
+    "plate_thickness": {
+      "in": 0.25,
+      "mm": 6.35
+    },
+    "outer_hole_lengthwise_spacing": {
+      "in": 5.0,
+      "mm": 127.0
+    },
+    "outer_hole_widthwise_spacing": {
+      "in": 4.0,
+      "mm": 101.6
+    }
+  },
+  "scan_features_raw": {
+    "overall_length": 0.1593475,
+    "overall_width": 0.13642880000000002,
+    "plate_thickness": 0.007342898956672163,
+    "outer_hole_lengthwise_spacing_side_1": 0.12891281122877585,
+    "outer_hole_lengthwise_spacing_side_2": 0.1284970380281556,
+    "outer_hole_widthwise_spacing_end_1": 0.10352555715083504,
+    "outer_hole_widthwise_spacing_end_2": 0.10197042386950472
+  },
+  "implied_uniform_scales": {
+    "overall_length": {
+      "in_per_raw_unit": 38.43800498909616,
+      "mm_per_raw_unit": 976.3253267230424
+    },
+    "overall_width": {
+      "in_per_raw_unit": 37.5653820894122,
+      "mm_per_raw_unit": 954.16070507107
+    },
+    "plate_thickness": {
+      "in_per_raw_unit": 34.0464987296109,
+      "mm_per_raw_unit": 864.7810677321169
+    },
+    "outer_hole_lengthwise_spacing_side_1": {
+      "in_per_raw_unit": 38.7859046152265,
+      "mm_per_raw_unit": 985.161977226753
+    },
+    "outer_hole_lengthwise_spacing_side_2": {
+      "in_per_raw_unit": 38.911402758594534,
+      "mm_per_raw_unit": 988.349630068301
+    },
+    "outer_hole_widthwise_spacing_end_1": {
+      "in_per_raw_unit": 38.63780220155749,
+      "mm_per_raw_unit": 981.4001759195602
+    },
+    "outer_hole_widthwise_spacing_end_2": {
+      "in_per_raw_unit": 39.2270606339633,
+      "mm_per_raw_unit": 996.3673401026678
+    }
+  },
+  "planar_candidate_scale_range_in_per_raw_unit": [
+    37.5653820894122,
+    39.2270606339633
+  ],
+  "planar_candidate_scale_spread_percent_of_minimum": 4.423430435489806,
+  "all_candidate_scale_range_in_per_raw_unit": [
+    34.0464987296109,
+    39.2270606339633
+  ],
+  "all_candidate_scale_spread_percent_of_minimum": 15.216137040977905,
+  "disposition": "NO_CONSENSUS_SCALE_SELECTED",
+  "limitations": [
+    "Measurement instrument, resolution, and uncertainty were not supplied.",
+    "Outer-hole spacings are provisionally interpreted as center-to-center.",
+    "Overall endpoints and boat-axis orientation require confirmation.",
+    "Scan envelopes include rough edges and reconstruction error.",
+    "Desk-plane-to-top-face height may include vertical scan distortion.",
+    "No candidate may be used as a fabrication scale until resolved."
+  ]
+}

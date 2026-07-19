@@ -1,0 +1,123 @@
+{
+  "status": "REPORTED_PHYSICAL_MEASUREMENTS_METHOD_UNCERTAINTY_PENDING",
+  "source": {
+    "registration_report": "reference\\scans\\Mast_Shoe\\registered\\planar_registration_report.json",
+    "registration_report_sha256": "24fc96a287fc437552cda8c328d1aacf86fdda7d4c4ac01342d0068311a30639",
+    "measurement_source": "user statement dated 2026-07-18"
+  },
+  "reported_measurements": {
+    "mounting_hole_center_spacing": {
+      "in": 2.0,
+      "mm": 50.8
+    },
+    "overall_length": {
+      "in": 4.625,
+      "mm": 117.475
+    },
+    "overall_width": {
+      "in": 2.75,
+      "mm": 69.85
+    }
+  },
+  "scan_features_raw": {
+    "mounting_hole_center_spacing": 0.16864831005682798,
+    "overall_length": 0.38236400000000004,
+    "overall_width": 0.2336661
+  },
+  "implied_uniform_scales": {
+    "mounting_hole_center_spacing": {
+      "in_per_raw_unit": 11.8589981679987,
+      "mm_per_raw_unit": 301.218553467167
+    },
+    "overall_length": {
+      "in_per_raw_unit": 12.095803998284357,
+      "mm_per_raw_unit": 307.2334215564226
+    },
+    "overall_width": {
+      "in_per_raw_unit": 11.768930110101552,
+      "mm_per_raw_unit": 298.93082479657943
+    }
+  },
+  "candidate_scale_spread_percent_of_minimum": 2.7774307870368053,
+  "projections_from_each_candidate_scale": {
+    "mounting_hole_center_spacing": {
+      "scale_in_per_raw_unit": 11.8589981679987,
+      "scale_mm_per_raw_unit": 301.218553467167,
+      "predicted_dimensions": {
+        "mounting_hole_center_spacing": {
+          "in": 2.0,
+          "mm": 50.8,
+          "residual_from_reported_in": 0.0,
+          "residual_from_reported_mm": 0.0
+        },
+        "overall_length": {
+          "in": 4.534453975508656,
+          "mm": 115.17513097791986,
+          "residual_from_reported_in": -0.09054602449134386,
+          "residual_from_reported_mm": -2.299869022080134
+        },
+        "overall_width": {
+          "in": 2.771045851823401,
+          "mm": 70.38456463631438,
+          "residual_from_reported_in": 0.02104585182340113,
+          "residual_from_reported_mm": 0.5345646363143887
+        }
+      }
+    },
+    "overall_length": {
+      "scale_in_per_raw_unit": 12.095803998284357,
+      "scale_mm_per_raw_unit": 307.2334215564226,
+      "predicted_dimensions": {
+        "mounting_hole_center_spacing": {
+          "in": 2.0399369030892798,
+          "mm": 51.81439733846771,
+          "residual_from_reported_in": 0.039936903089279774,
+          "residual_from_reported_mm": 1.0143973384677063
+        },
+        "overall_length": {
+          "in": 4.625,
+          "mm": 117.475,
+          "residual_from_reported_in": 0.0,
+          "residual_from_reported_mm": 0.0
+        },
+        "overall_width": {
+          "in": 2.8263793466435123,
+          "mm": 71.79003540474521,
+          "residual_from_reported_in": 0.07637934664351231,
+          "residual_from_reported_mm": 1.9400354047452126
+        }
+      }
+    },
+    "overall_width": {
+      "scale_in_per_raw_unit": 11.768930110101552,
+      "scale_mm_per_raw_unit": 298.93082479657943,
+      "predicted_dimensions": {
+        "mounting_hole_center_spacing": {
+          "in": 1.9848101742455453,
+          "mm": 50.414178425836845,
+          "residual_from_reported_in": -0.015189825754454711,
+          "residual_from_reported_mm": -0.38582157416314966
+        },
+        "overall_length": {
+          "in": 4.5000151926188705,
+          "mm": 114.3003858925193,
+          "residual_from_reported_in": -0.12498480738112949,
+          "residual_from_reported_mm": -3.174614107480689
+        },
+        "overall_width": {
+          "in": 2.75,
+          "mm": 69.85,
+          "residual_from_reported_in": 0.0,
+          "residual_from_reported_mm": 0.0
+        }
+      }
+    }
+  },
+  "disposition": "NO_CONSENSUS_SCALE_SELECTED",
+  "limitations": [
+    "Measurement instrument, resolution, and uncertainty were not supplied.",
+    "Scan envelopes include rough casting edges and reconstruction error.",
+    "The three scale candidates disagree beyond the graph-fit residual.",
+    "No candidate may be used as a fabrication scale until resolved."
+  ]
+}

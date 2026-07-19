@@ -1,0 +1,90 @@
+{
+  "status": "REPORTED_PHYSICAL_MEASUREMENTS_METHOD_UNCERTAINTY_PENDING",
+  "source": {
+    "inference_report": "reference\\scans\\Tabernacle\\inferred\\inferred_dimensions_report.json",
+    "inference_report_sha256": "8e787890b0874933788e243538f05d9dc3a2efef11b655d5c857108b0cf8bb1a",
+    "measurement_source": "user statements dated 2026-07-18",
+    "shared_hole_spacing_source": "reported mast-shoe measurement"
+  },
+  "reported_measurements": {
+    "overall_length": {
+      "in": 5.5,
+      "mm": 139.7
+    },
+    "overall_width": {
+      "in": 4.125,
+      "mm": 104.77499999999999
+    },
+    "side_height_above_base_top": {
+      "in": 8.125,
+      "mm": 206.375
+    },
+    "plate_thickness": {
+      "in": 0.25,
+      "mm": 6.35
+    },
+    "shared_mounting_hole_spacing": {
+      "in": 2.0,
+      "mm": 50.8
+    }
+  },
+  "scan_features_raw": {
+    "overall_length": 0.1415768,
+    "overall_width": 0.1095658,
+    "side_height_above_base_top": 0.20712146541094498,
+    "bottom_plate_thickness": 0.006741563757836837,
+    "negative_OBJ_Z_side_plate_thickness": 0.006243299531849933,
+    "positive_OBJ_Z_side_plate_thickness": 0.006022282955001887,
+    "shared_mounting_hole_spacing": 0.05041100131419164
+  },
+  "implied_uniform_scales": {
+    "overall_length": {
+      "in_per_raw_unit": 38.848172864480624,
+      "mm_per_raw_unit": 986.7435907578077
+    },
+    "overall_width": {
+      "in_per_raw_unit": 37.64860932882341,
+      "mm_per_raw_unit": 956.2746769521146
+    },
+    "side_height_above_base_top": {
+      "in_per_raw_unit": 39.22818904298197,
+      "mm_per_raw_unit": 996.396001691742
+    },
+    "bottom_plate_thickness": {
+      "in_per_raw_unit": 37.08338435713577,
+      "mm_per_raw_unit": 941.9179626712485
+    },
+    "negative_OBJ_Z_side_plate_thickness": {
+      "in_per_raw_unit": 40.04292901928466,
+      "mm_per_raw_unit": 1017.0903970898302
+    },
+    "positive_OBJ_Z_side_plate_thickness": {
+      "in_per_raw_unit": 41.51249648480219,
+      "mm_per_raw_unit": 1054.4174107139756
+    },
+    "shared_mounting_hole_spacing": {
+      "in_per_raw_unit": 39.67387966636089,
+      "mm_per_raw_unit": 1007.7165435255665
+    }
+  },
+  "candidate_scale_range_in_per_raw_unit": [
+    37.08338435713577,
+    41.51249648480219
+  ],
+  "candidate_scale_spread_percent_of_minimum": 11.943656719708628,
+  "disposition": "NO_CONSENSUS_SCALE_SELECTED",
+  "excluded_reported_slot_observations": {
+    "distance_from_front_on_center_in": 2.375,
+    "height_of_side_slots_in": 4.75,
+    "lower_part_from_top_of_base_in": 4.375,
+    "reason": "Vertical meanings are ambiguous; treating 4.75 in as slot length and 4.375 in as lower-edge height exceeds the 8.125 in side height."
+  },
+  "limitations": [
+    "Measurement instrument, resolution, and uncertainty were not supplied.",
+    "Plate thickness is provisionally applied to the base and both sides.",
+    "Shared hole spacing comes from the shoe, not a direct tabernacle reading.",
+    "Overall long/short axes are not yet assigned to boat coordinates.",
+    "Slot observations are excluded until their vertical meanings are clarified.",
+    "No candidate may be used as a fabrication scale until resolved."
+  ]
+}

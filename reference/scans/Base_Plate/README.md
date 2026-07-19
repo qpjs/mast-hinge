@@ -57,3 +57,29 @@ The two small central holes are deliberately excluded from the fit. Their
 registration residuals are `0.05939 in` and `0.15134 in`, which is too large to hide
 inside a combined best fit. The disagreement must be resolved by direct
 measurement. No registered value is a released fabrication dimension.
+
+## Physical-dimension cross-check
+
+The first user-reported physical dimensions are 6 1/8 x 5 1/8 x 1/4 in, with
+the four corner holes reported as 5 in lengthwise by 4 in widthwise. Reproduce
+the independent scan checks from the repository root:
+
+```powershell
+py -3 analysis\check_base_plate_measurements.py `
+  --overall-length-in 6.125 `
+  --overall-width-in 5.125 `
+  --thickness-in 0.25 `
+  --hole-length-spacing-in 5 `
+  --hole-width-spacing-in 4
+```
+
+The two pairs in each direction are retained separately. The analysis does not
+assume a symmetric pattern, assign coordinates about the project origin, or
+select a uniform scale. See
+`measurement_checks/physical_dimension_crosscheck.json` for the complete
+inch/millimeter comparison. The current planar candidates span
+`37.56538-39.22706 in/raw unit`. The four outer-hole candidates cluster more
+tightly at `38.63780-39.22706 in/raw unit` and contain the graph-trace fit of
+`39.01265 in/raw unit`. The 1/4 in reported thickness implies only
+`34.04650 in/raw unit`, so the scan's vertical dimension is not accepted as
+uniformly faithful.
