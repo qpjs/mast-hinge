@@ -420,3 +420,24 @@ mast-lower-end model without documenting the evidence gap.
 
 **Status:** Awaiting one direct view into the mast bottom and one lower exterior
 side view, both labeled bow and starboard.
+
+## Decision 025 - Defer mast-lower-end detail and retain the original fit
+
+**Decision:** Accept the user's functional description that the unavailable mast
+fits tightly over the shoe. Defer detailed mast-lower-end inspection for
+Revision A. Preserve the original shoe exterior as the controlling retained
+interface and prohibit new geometry from depending on an assumed mast interior.
+
+**Reason:** The mast is not locally available, and the user has directed that
+the known tight over-shoe fit is sufficient. Retaining the existing shoe/mast
+interface avoids inventing inaccessible geometry while allowing the deck plate,
+tabernacle, shoe, and later hinge support structure to proceed.
+
+**Alternatives considered:** Block all Phase 1 work until the mast is available;
+assume a bare extrusion; invent nominal clearance; replace or resize the shoe to
+match an inferred mast section.
+
+**Status:** Accepted for Revision A scope. `MastHeel.FCStd` may contain only a
+documented interface reference derived from the verified shoe exterior, not a
+fabrication-accurate mast solid. Any change to the shoe/mast fit reopens MH-001
+through MH-005 as `REQUIRED`.

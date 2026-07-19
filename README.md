@@ -27,6 +27,10 @@ recorded as user-reported fractional-inch observations. Independent feature
 checks expose nonuniform scan error, so no single physical scan scale has been
 released and no Phase 1 CAD part has been authorized yet.
 
+The unavailable mast lower end is deferred by user direction. Revision A will
+retain the original tight mast-over-shoe fit and will not assume or modify
+unobserved mast-interior geometry.
+
 ## Coordinate system
 
 All parts and assemblies use one boat-fixed coordinate system:

@@ -8,6 +8,9 @@
 - `REPORTED`: supplied as a physical measurement, but the instrument,
   resolution, uncertainty, feature interpretation, or applicability still needs
   confirmation before fabrication release.
+- `DEFERRED`: explicitly excluded from the current revision because it is
+  unavailable and the retained interface does not require its detailed geometry;
+  becomes `REQUIRED` if that interface changes.
 - `MEASURED`: supplied with a stated method and usable uncertainty.
 - `VERIFIED`: confirmed by a second method or a second independent measurement.
 - `N/A`: intentionally not applicable.
@@ -198,22 +201,22 @@ repeatability, and boat-axis orientation were not supplied.
 | DM-012 | Outer-hole widthwise pair spacing | REPORTED | 4.0000 in | 1/16 in ruler resolution; end-to-end variation unresolved | Ruler; confirmed center-to-center | Obtain each end reading separately for release. |
 | DM-013 | OBJ physical-dimension scale check | REFERENCE_ONLY | Planar candidates 37.56538-39.22706 in/raw; thickness candidate 34.04650 in/raw | 4.42% planar / 15.22% all-feature spread; 1/16 in ruler resolution | `analysis/check_base_plate_measurements.py` | No uniform scale selected. Four hole-span candidates cluster at 38.63780-39.22706 in/raw. |
 
-## Mast lower end / heel interface
+## Mast lower end / retained heel interface
 
-The user reports that the mast extrusion fits down over the cast shoe. No
-separate heel fitting has been identified. The available still photographs do
-not show the mast lower end: `IMG_4186`-`IMG_4190` show the shoe,
-`IMG_4191`-`IMG_4192` the deck plate, and `IMG_4194`-`IMG_4197` the tabernacle.
-One direct view into the mast bottom is still required before deciding the scope
-of `cad/MastHeel.FCStd`.
+The user reports that the mast extrusion fits tightly down over the cast shoe
+and has accepted that functional description as sufficient while the mast is
+unavailable. Revision A must retain the original shoe exterior unchanged and
+must not rely on unobserved mast-interior geometry. Detailed heel geometry is
+deferred and becomes required if a later revision modifies or replaces the
+shoe-to-mast fit.
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| MH-001 | Heel configuration and labeled photos | REPORTED | Mast extrusion slides over shoe; mast lower end is not visible in current references | Configuration confirmation required | User statement + photo-set inspection | Supply one direct view into the mast bottom and one exterior side view; label bow and starboard. |
-| MH-002 | Mast extrusion inside section at heel | REQUIRED | | | Inside caliper + section tracing/scan | Include inside width/length, wall thickness, sail-track geometry, corner radii, and any local deformation. |
-| MH-003 | Mast lower-end cut and shoe engagement depth | REQUIRED | | | Caliper/depth gauge | Record bottom-edge profile, distance from mast end to seated contact, and how far the shoe enters the mast. |
-| MH-004 | Mast-to-shoe retention or attachment geometry | REQUIRED | | | Inspection + caliper | State `N/A` if it is an unfastened slip fit; otherwise record every pin, bolt, hole, or clamp. |
-| MH-005 | Mast-inside to shoe-exterior contact and clearance | REQUIRED | Close slip fit reported; numeric clearance not supplied | | Feeler gauge/transfer medium/CMM | Report contact faces and clearance at bottom, middle, and top with sailing orientation stated. |
+| MH-001 | Heel configuration and labeled photos | DEFERRED | Mast extrusion fits tightly over original shoe; lower end not visible | Detail unavailable | User scope decision | No mast-interior geometry may be assumed. Reopen if the original shoe fit is changed. |
+| MH-002 | Mast extrusion inside section at heel | DEFERRED | | | Inside caliper + section tracing/scan | Required only if a design feature references or changes the mast interior. |
+| MH-003 | Mast lower-end cut and shoe engagement depth | DEFERRED | Existing engagement retained | | Caliper/depth gauge | Required if axial seating or engagement depth is changed. |
+| MH-004 | Mast-to-shoe retention or attachment geometry | DEFERRED | Existing arrangement retained, unobserved | | Inspection + caliper | Do not add, remove, or depend on retention features without reopening this survey. |
+| MH-005 | Mast-inside to shoe-exterior contact and clearance | DEFERRED | Tight fit reported; numeric clearance unavailable | | Feeler gauge/transfer medium/CMM | Original shoe exterior is the controlling retained envelope for Revision A. |
 
 ## Rig geometry - deferred until Phase 2
 

@@ -35,10 +35,8 @@
 - [x] Record and cross-check the first user-reported base-plate dimensions.
 - [x] Confirm the reported 5 x 4 in corner-hole pattern is center-to-center.
 - [ ] Build and verify `cad/DeckMount.FCStd`.
-- [ ] Confirm whether the mast heel is only the open extrusion or includes a separate fitting.
-- [ ] Obtain direct interior and exterior photographs of the mast lower end.
-- [ ] Survey the mast lower-end section, seating depth, and retention method.
-- [ ] Build and verify `cad/MastHeel.FCStd`.
+- [x] Defer unavailable mast-lower-end detail while retaining the original tight shoe fit.
+- [ ] Create an interface-only `cad/MastHeel.FCStd` reference after `cad/Shoe.FCStd`; do not represent unmeasured mast details.
 - [ ] Build `cad/Assembly.FCStd` using the common coordinate system.
 - [ ] Complete Phase 1 dimensional inspection and acceptance review.
 
