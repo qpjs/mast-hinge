@@ -38,6 +38,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--plate-thickness-in", type=float, required=True)
     parser.add_argument("--shared-hole-spacing-in", type=float, required=True)
     parser.add_argument("--slot-length-in", type=float, required=True)
+    parser.add_argument("--slot-lower-height-above-base-in", type=float, required=True)
     parser.add_argument("--inference-report", type=Path, default=INFERENCE_PATH)
     parser.add_argument("--output", type=Path, default=OUTPUT_PATH)
     return parser.parse_args()
@@ -52,6 +53,9 @@ def main() -> None:
         "plate_thickness": args.plate_thickness_in,
         "shared_mounting_hole_spacing": args.shared_hole_spacing_in,
         "side_slot_length": args.slot_length_in,
+        "side_slot_lower_height_above_base_top": (
+            args.slot_lower_height_above_base_in
+        ),
     }
     if any(value <= 0.0 for value in reported_groups.values()):
         raise ValueError("All supplied dimensions must be positive.")
@@ -89,7 +93,20 @@ def main() -> None:
         "positive_OBJ_Z_side_slot_length": inference["inferred_slots"][
             "positive_OBJ_Z_plate"
         ]["overall_length"]["raw_scan_units"],
+        "negative_OBJ_Z_side_slot_center_height_above_mounting_plane": (
+            inference["inferred_slots"]["negative_OBJ_Z_plate"]
+            ["center_height_above_mounting_plane"]["raw_scan_units"]
+        ),
+        "positive_OBJ_Z_side_slot_center_height_above_mounting_plane": (
+            inference["inferred_slots"]["positive_OBJ_Z_plate"]
+            ["center_height_above_mounting_plane"]["raw_scan_units"]
+        ),
     }
+    slot_center_above_mounting_plane = (
+        reported_groups["plate_thickness"]
+        + reported_groups["side_slot_lower_height_above_base_top"]
+        + reported_groups["side_slot_length"] / 2.0
+    )
     reported_feature_values = {
         "overall_length": reported_groups["overall_length"],
         "overall_width": reported_groups["overall_width"],
@@ -108,6 +125,12 @@ def main() -> None:
         ],
         "negative_OBJ_Z_side_slot_length": reported_groups["side_slot_length"],
         "positive_OBJ_Z_side_slot_length": reported_groups["side_slot_length"],
+        "negative_OBJ_Z_side_slot_center_height_above_mounting_plane": (
+            slot_center_above_mounting_plane
+        ),
+        "positive_OBJ_Z_side_slot_center_height_above_mounting_plane": (
+            slot_center_above_mounting_plane
+        ),
     }
     candidate_scales = {
         name: reported_feature_values[name] / raw_value
@@ -149,12 +172,24 @@ def main() -> None:
         "confirmed_reported_slot_observations": {
             "distance_from_front_on_center_in": 2.375,
             "overall_slot_length_in": 3.75,
-        },
-        "unresolved_reported_slot_observation": {
-            "lower_part_from_top_of_base_in": 4.375,
-            "reason": (
-                "Confirm that this is the lower end of the opening before deriving "
-                "slot center or upper-edge height."
+            "lower_end_above_base_top_in": reported_groups[
+                "side_slot_lower_height_above_base_top"
+            ],
+            "derived_center_above_base_top_in": (
+                reported_groups["side_slot_lower_height_above_base_top"]
+                + reported_groups["side_slot_length"] / 2.0
+            ),
+            "derived_upper_end_above_base_top_in": (
+                reported_groups["side_slot_lower_height_above_base_top"]
+                + reported_groups["side_slot_length"]
+            ),
+            "derived_clearance_to_side_top_in": (
+                reported_groups["side_height_above_base_top"]
+                - reported_groups["side_slot_lower_height_above_base_top"]
+                - reported_groups["side_slot_length"]
+            ),
+            "derived_center_above_mounting_plane_in": (
+                slot_center_above_mounting_plane
             ),
         },
         "limitations": [
@@ -163,7 +198,8 @@ def main() -> None:
             "Plate thickness is provisionally applied to the base and both sides.",
             "Shared hole spacing comes from the shoe, not a direct tabernacle reading.",
             "Overall long/short axes are not yet assigned to boat coordinates.",
-            "Slot length is fitted; slot vertical position remains excluded.",
+            "Slot center-height checks depend on the reported 1/4 in bottom plate thickness.",
+            "Slot front offset is not fitted until scan fore/aft orientation is assigned.",
             "No candidate may be used as a fabrication scale until resolved.",
         ],
     }

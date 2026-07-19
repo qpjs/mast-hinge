@@ -33,6 +33,10 @@
     "side_slot_length": {
       "in": 3.75,
       "mm": 95.25
+    },
+    "side_slot_lower_height_above_base_top": {
+      "in": 3.375,
+      "mm": 85.725
     }
   },
   "scan_features_raw": {
@@ -44,7 +48,9 @@
     "positive_OBJ_Z_side_plate_thickness": 0.006022282955001887,
     "shared_mounting_hole_spacing": 0.05041100131419164,
     "negative_OBJ_Z_side_slot_length": 0.09437778753333333,
-    "positive_OBJ_Z_side_slot_length": 0.09550975499999999
+    "positive_OBJ_Z_side_slot_length": 0.09550975499999999,
+    "negative_OBJ_Z_side_slot_center_height_above_mounting_plane": 0.14468271227129015,
+    "positive_OBJ_Z_side_slot_center_height_above_mounting_plane": 0.14030396091730418
   },
   "implied_uniform_scales": {
     "overall_length": {
@@ -82,6 +88,14 @@
     "positive_OBJ_Z_side_slot_length": {
       "in_per_raw_unit": 39.26300512445038,
       "mm_per_raw_unit": 997.2803301610396
+    },
+    "negative_OBJ_Z_side_slot_center_height_above_mounting_plane": {
+      "in_per_raw_unit": 38.014216858798704,
+      "mm_per_raw_unit": 965.561108213487
+    },
+    "positive_OBJ_Z_side_slot_center_height_above_mounting_plane": {
+      "in_per_raw_unit": 39.20060391767361,
+      "mm_per_raw_unit": 995.6953395089097
     }
   },
   "candidate_scale_range_in_per_raw_unit": [
@@ -92,11 +106,12 @@
   "disposition": "NO_CONSENSUS_SCALE_SELECTED",
   "confirmed_reported_slot_observations": {
     "distance_from_front_on_center_in": 2.375,
-    "overall_slot_length_in": 3.75
-  },
-  "unresolved_reported_slot_observation": {
-    "lower_part_from_top_of_base_in": 4.375,
-    "reason": "Confirm that this is the lower end of the opening before deriving slot center or upper-edge height."
+    "overall_slot_length_in": 3.75,
+    "lower_end_above_base_top_in": 3.375,
+    "derived_center_above_base_top_in": 5.25,
+    "derived_upper_end_above_base_top_in": 7.125,
+    "derived_clearance_to_side_top_in": 1.0,
+    "derived_center_above_mounting_plane_in": 5.5
   },
   "limitations": [
     "Measurements used a ruler with 1/16 in minimum graduation.",
@@ -104,7 +119,8 @@
     "Plate thickness is provisionally applied to the base and both sides.",
     "Shared hole spacing comes from the shoe, not a direct tabernacle reading.",
     "Overall long/short axes are not yet assigned to boat coordinates.",
-    "Slot length is fitted; slot vertical position remains excluded.",
+    "Slot center-height checks depend on the reported 1/4 in bottom plate thickness.",
+    "Slot front offset is not fitted until scan fore/aft orientation is assigned.",
     "No candidate may be used as a fabrication scale until resolved."
   ]
 }

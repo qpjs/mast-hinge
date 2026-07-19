@@ -348,3 +348,24 @@ promote ruler measurements to shop-release values without closer inspection.
 **Status:** Accepted for reported measurement intake. Precision hole diameters,
 absolute coordinates, and bearing-interface dimensions still require caliper,
 pin-gauge, height-gauge, or CMM measurements as listed in the register.
+
+## Decision 021 - Correct and derive the tabernacle slot vertical geometry
+
+**Decision:** Supersede the initial 4 3/8 in lower-position statement with the
+user-confirmed 3 3/8 in height from the bottom-plate top to the lower end of the
+slot. Combine it with the confirmed 3 3/4 in slot length to derive a center at
+5 1/4 in, an upper end at 7 1/8 in, and 1 in clearance below the reported
+8 1/8 in side-plate top.
+
+**Reason:** The correction was supplied in direct response to the endpoint
+clarification. The resulting geometry is internally consistent and its slot
+center produces independent scan-scale checks of `38.01422` and
+`39.20060 in/raw unit`.
+
+**Alternatives considered:** Retain 4 3/8 in as a competing reading; interpret
+3 3/8 in as center height; derive vertical coordinates without including the
+reported bottom-plate thickness.
+
+**Status:** Accepted as `REPORTED`. The center is 5 1/4 in above the base top and
+provisionally 5 1/2 in above the mounting plane when the reported 1/4 in bottom
+plate thickness applies. Precision verification and side assignment remain.

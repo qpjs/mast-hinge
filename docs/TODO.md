@@ -25,7 +25,7 @@
 - [ ] Obtain all `REQUIRED` tabernacle measurements.
 - [x] Record and cross-check the first user-reported tabernacle dimensions.
 - [x] Correct the reported tabernacle slot length to 3 3/4 in.
-- [ ] Confirm that the 4 3/8 in tabernacle value locates the slot's lower end.
+- [x] Correct the tabernacle slot lower-end height to 3 3/8 in above the base top.
 - [ ] Verify tabernacle OBJ scale against direct hole spacing and overall dimensions.
 - [ ] Obtain a two-axis calibrated side-plate profile to replace `IMG_4198`.
 - [ ] Build and verify `cad/Tabernacle.FCStd` as a fabricated assembly.

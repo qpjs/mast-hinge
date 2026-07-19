@@ -58,7 +58,7 @@ physical checks.
 | PR-014 | Shoe physical-dimension scan cross-check | REFERENCE_ONLY | 11.76893-12.09580 in/raw unit | 2.78% candidate spread; 1/16 in ruler resolution; endpoint uncertainty additional | Reported 2 in hole spacing, 4.625 in length, and 2.750 in width; `analysis/check_shoe_measurements.py` | No consensus scale selected. |
 | PR-015 | Base-plate planar physical-dimension scan cross-check | REFERENCE_ONLY | 37.56538-39.22706 in/raw unit | 4.42% candidate spread; 1/16 in ruler resolution; endpoint uncertainty additional | Reported envelope and four outer-hole spans; `analysis/check_base_plate_measurements.py` | Four hole-span candidates alone are 38.63780-39.22706 in/raw and bracket the traced fit of 39.01265 in/raw. |
 | PR-016 | Base-plate thickness scan cross-check | REFERENCE_ONLY | 34.04650 in/raw unit from 0.250 in thickness | 1/16 in ruler resolution; desk-plane/top-face and endpoint uncertainties additional | Robust horizontal scan-face height; `analysis/check_base_plate_measurements.py` | Does not agree with the planar candidates; treat scan thickness as vertically distorted. |
-| PR-017 | Tabernacle physical-dimension scan cross-check | REFERENCE_ONLY | 37.08338-41.51250 in/raw unit | 11.94% all-feature spread; 1/16 in ruler resolution; feature applicability uncertainty remains | Reported envelope, side height, plate thickness, shared 2 in hole spacing, and 3.750 in slots; `analysis/check_tabernacle_measurements.py` | Slot-length candidates are 39.73393 / 39.26301 in/raw, close to side height at 39.22819 and shared holes at 39.67388. |
+| PR-017 | Tabernacle physical-dimension scan cross-check | REFERENCE_ONLY | 37.08338-41.51250 in/raw unit | 11.94% all-feature spread; 1/16 in ruler resolution; feature applicability uncertainty remains | Reported envelope, side height, plate thickness, shared 2 in hole spacing, and slot geometry; `analysis/check_tabernacle_measurements.py` | Slot-length candidates are 39.73393 / 39.26301 and slot-center-height candidates are 38.01422 / 39.20060 in/raw. |
 
 ## Coordinate datum measurements
 
@@ -124,8 +124,9 @@ the 3D scan, providing reference dimensions that still require direct checks.
 These values preserve the user's fractional-inch statements. They were measured
 with a ruler having 1/16 in graduations. Reading uncertainty, endpoint
 repeatability, boat-axis orientation, and some feature definitions were not
-supplied. The slot length was corrected by the user after the initial report;
-its lower vertical position remains uncombined until the endpoint is confirmed.
+supplied. The slot length and lower-end height were corrected by the user after
+their initial reports; derived vertical values retain the reported 1/4 in bottom
+plate thickness as an explicit dependency.
 
 | Report ID | User description | Status | Reported value | Decimal equivalent | Interpretation status |
 |---|---|---:|---:|---:|---|
@@ -135,7 +136,7 @@ its lower vertical position remains uncombined until the endpoint is confirmed.
 | UR-TB-004 | Plates thickness | REPORTED | 1/4 in | 0.2500 in | Provisionally applied to the bottom and both side plates; confirm applicability. |
 | UR-TB-005 | Distance of side slots from front, on center | REPORTED | 2 3/8 in | 2.3750 in | Interpreted only as a longitudinal centerline offset from the front edge; front orientation remains to be assigned to the scan. |
 | UR-TB-006 | Side-slot overall length | REPORTED | 3 3/4 in | 3.7500 in | User-confirmed correction superseding the initial 4 3/4 in statement. Applied to both side slots pending any side-specific difference. |
-| UR-TB-007 | Lower part of slot from top of base | REPORTED | 4 3/8 in | 4.3750 in | Preserved without combining with UR-TB-006; confirm that this means the lower end of the opening. |
+| UR-TB-007 | Lower end of slot above top of base | REPORTED | 3 3/8 in | 3.3750 in | User-confirmed correction superseding the initial 4 3/8 in statement. With UR-TB-006, center is 5.2500 in and upper end is 7.1250 in above the base top. |
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
@@ -150,13 +151,13 @@ its lower vertical position remains uncombined until the endpoint is confirmed.
 | TB-009 | Side plate Y length and placement | REQUIRED | | | Caliper/CMM | Relative to shoe-hole midpoint. |
 | TB-010 | Slot width, port/starboard | REQUIRED | PR-013 unassigned refs: 0.41009 / 0.46705 in | | Pin gauges/caliper | Report separately and assign side. |
 | TB-011 | Slot overall length, port/starboard | REPORTED | Common reported length: 3.7500 in; PR-013 unassigned scan refs: 3.79906 / 3.84463 in | 1/16 in ruler resolution; side-specific variation unresolved | Ruler + scan | Confirm whether the common value applies identically to both sides and assign port/starboard. |
-| TB-012 | Slot center X/Y/Z, port/starboard | REQUIRED | From front on center: 2.3750 in; lower-position ref UR-TB-007 unresolved; PR-013 scan refs: 5.82402 / 5.64776 in | Endpoint definition, origin conversion, and side assignment required | User statement + scan | Confirm UR-TB-007 means lower end before deriving vertical coordinates. |
+| TB-012 | Slot center X/Y/Z, port/starboard | REPORTED | 2.3750 in from front; 5.2500 in above base top; provisionally 5.5000 in above mounting plane | Base-thickness dependency, origin conversion, and side assignment remain | Ruler + derived geometry + scan | Vertical center uses 3.3750 in lower end + half of 3.7500 in slot; mounting-plane value adds reported 0.2500 in base thickness. |
 | TB-013 | Shoe mounting-hole spacing and diameters | REQUIRED | Spacing refs: 2.02689 / 2.03158 in | | Caliper/pin gauges | Include X/Y location and diameters. |
 | TB-014 | Plate perpendicularity/parallelism | REQUIRED | | | Square/CMM | As-built condition. |
 | TB-015 | Side-plate tracing two-axis calibration | REQUIRED | | | Flatbed scan at stated DPI, or retrace on 5-square/in graph paper | Include the full outer profile and slot; keep the paper flat. |
 | TB-016 | Tabernacle/desk scene segmentation review | VERIFIED | Tabernacle isolated | N/A | `analysis/inspect_tabernacle_scan.py`; plan and oblique QA renders | Desk geometry excluded. Derivative is an open surface at the fitted desk plane. |
 | TB-017 | Tabernacle graph-trace scale transfer | REFERENCE_ONLY | PR-008 through PR-013 | See individual references | `analysis/infer_tabernacle_dimensions.py` | Reproducible and QA-reviewed; direct checks still block CAD release. |
-| TB-018 | Tabernacle physical-dimension scale check | REFERENCE_ONLY | 37.08338-41.51250 in/raw unit | 11.94% all-feature spread; 1/16 in ruler resolution | `analysis/check_tabernacle_measurements.py` | No consensus scale selected. Side height, shared holes, and two slot lengths imply 39.22819 / 39.67388 / 39.73393 / 39.26301 in/raw. |
+| TB-018 | Tabernacle physical-dimension scale check | REFERENCE_ONLY | 37.08338-41.51250 in/raw unit | 11.94% all-feature spread; 1/16 in ruler resolution | `analysis/check_tabernacle_measurements.py` | No consensus scale selected. Slot center-height candidates are 38.01422 / 39.20060 in/raw. |
 
 ## Deck mounting plate
 
