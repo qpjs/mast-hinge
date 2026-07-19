@@ -19,7 +19,7 @@
 - [x] Record and cross-check the first user-reported physical shoe dimensions.
 - [ ] Resolve the 2.78% spread among the three physical shoe scale checks.
 - [x] Record the 1/16 in ruler measurement method and center-to-center convention.
-- [ ] Clarify the reported shoe 3/4 in wall feature.
+- [x] Confirm the reported shoe 3/4 in value is raised-wall height.
 - [x] Confirm that the mast extrusion fits over the exterior of the shoe.
 - [ ] Measure mating shoe-exterior and mast-interior cross-sections.
 - [ ] Obtain all `REQUIRED` mast-shoe measurements in `measurements.md`.
@@ -36,6 +36,7 @@
 - [x] Confirm the reported 5 x 4 in corner-hole pattern is center-to-center.
 - [ ] Build and verify `cad/DeckMount.FCStd`.
 - [ ] Confirm whether the mast heel is only the open extrusion or includes a separate fitting.
+- [ ] Obtain direct interior and exterior photographs of the mast lower end.
 - [ ] Survey the mast lower-end section, seating depth, and retention method.
 - [ ] Build and verify `cad/MastHeel.FCStd`.
 - [ ] Build `cad/Assembly.FCStd` using the common coordinate system.

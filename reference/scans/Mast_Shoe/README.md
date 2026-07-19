@@ -83,3 +83,7 @@ The mast extrusion slides over the raised shoe exterior. Do not interpret the
 recessed casting cavity as the mast pocket or fit surface. The scan exterior
 remains reference-only until cross-checked against shoe outside measurements and
 the mast extrusion's inside section.
+
+The raised mast-engagement wall height is user-reported as 3/4 in above the
+adjacent base top, measured with a 1/16 in-graduation ruler. This is not the
+overall shoe height or casting-wall thickness.

@@ -388,3 +388,35 @@ alone without surveying the mast extrusion.
 **Status:** Interface direction accepted. Confirm whether the mast end contains
 any separate insert, cap, or retention hardware. Exterior shoe cross-sections,
 mast interior section, seating depth, and contact clearances remain required.
+
+## Decision 023 - Interpret the 3/4 in shoe value as raised-wall height
+
+**Decision:** Record 3/4 in as the height of the raised mast-engagement wall
+above the adjacent shoe base top, not wall thickness or overall shoe height.
+
+**Reason:** The user explicitly confirmed the feature definition after the
+male-shoe/female-mast interface was established.
+
+**Alternatives considered:** Treat 3/4 in as casting-wall thickness; treat it as
+overall height from the mounting plane; infer the endpoints from the scan.
+
+**Status:** Accepted as `REPORTED` with 1/16 in ruler resolution. Multiple local
+height checks remain required because the casting base thickness and wall top
+are not uniform precision datums.
+
+## Decision 024 - Do not infer unseen mast-lower-end hardware
+
+**Decision:** Do not assume a bare open extrusion or a separate heel fitting
+from the current photographs. Require a direct photograph of the mast lower end
+before defining `cad/MastHeel.FCStd` contents.
+
+**Reason:** The stored stills show the detached shoe, deck plate, tabernacle, and
+tracings, but not the mast extrusion. A photograph of the shoe establishes its
+shape, not what is attached inside the mast.
+
+**Alternatives considered:** Treat absence from the hardware layout as proof no
+heel fitting exists; infer the mast interior from the shoe exterior; omit the
+mast-lower-end model without documenting the evidence gap.
+
+**Status:** Awaiting one direct view into the mast bottom and one lower exterior
+side view, both labeled bow and starboard.
