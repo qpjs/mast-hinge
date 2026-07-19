@@ -6,12 +6,12 @@
     "lower": {
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 169642.83992221876
+      "volume_mm3": 231272.20282976143
     },
     "upper": {
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 114951.18482329666
+      "volume_mm3": 114951.18482329667
     },
     "raised_reference": {
       "valid": true,
@@ -123,29 +123,121 @@
     }
   ],
   "parameterization": {
-    "lower_primitive_count": 29,
+    "lower_primitive_count": 39,
     "upper_primitive_count": 15,
     "lower_missing_expressions": [],
     "upper_missing_expressions": []
+  },
+  "dowel_pattern": {
+    "expected_coordinates_in": [
+      [
+        1.55,
+        1.65
+      ],
+      [
+        -1.65,
+        1.55
+      ],
+      [
+        -1.55,
+        -1.65
+      ],
+      [
+        1.65,
+        -1.55
+      ]
+    ],
+    "actual_coordinates_in": [
+      [
+        1.55,
+        1.65
+      ],
+      [
+        -1.65,
+        1.55
+      ],
+      [
+        -1.55,
+        -1.65
+      ],
+      [
+        1.65,
+        -1.55
+      ]
+    ],
+    "position_error_in": 0.0,
+    "successive_rotation_error_in": 0.0,
+    "clearances": {
+      "upper_plate_edge_min_in": 0.2865000000000001,
+      "tabernacle_side_min_in": 0.03650000000000009,
+      "shoe_envelope_min_in": 0.04899999999999993
+    }
+  },
+  "formed_wing_geometry": {
+    "bend_allowance_in": 0.373064,
+    "calculated_bend_allowance_in": 0.37306412761378793,
+    "bend_allowance_error_in": 1.2761378792580658e-07,
+    "sides": {
+      "port": {
+        "outward_direction": [
+          -0.7071067811865475,
+          0.0,
+          0.7071067811865475
+        ],
+        "rise_angle_deg": 45.0,
+        "inside_bend_radius_in": 0.37499999999999994,
+        "radial_bend_thickness_in": 0.25000000000000006,
+        "bend_sector_angle_deg": 45.0,
+        "attachment_hole_count": 4,
+        "attachment_hole_y_coordinates_in": [
+          -1.4999999999999998,
+          -0.5,
+          0.5,
+          1.4999999999999998
+        ],
+        "max_hole_axis_orthogonality_error": 0.0,
+        "valid": true
+      },
+      "starboard": {
+        "outward_direction": [
+          0.7071067811865475,
+          0.0,
+          0.7071067811865477
+        ],
+        "rise_angle_deg": 45.000000000000014,
+        "inside_bend_radius_in": 0.37499999999999994,
+        "radial_bend_thickness_in": 0.25000000000000006,
+        "bend_sector_angle_deg": 45.0,
+        "attachment_hole_count": 4,
+        "attachment_hole_y_coordinates_in": [
+          -1.4999999999999998,
+          -0.5,
+          0.5,
+          1.4999999999999998
+        ],
+        "max_hole_axis_orthogonality_error": 0.0,
+        "valid": true
+      }
+    }
   },
   "step_round_trip": [
     {
       "path": "fabrication\\STEP\\LowerHinge_REV_A.step",
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 169642.83992221887
+      "volume_mm3": 231272.20282956254
     },
     {
       "path": "fabrication\\STEP\\UpperHinge_REV_A.step",
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 114951.18482329669
+      "volume_mm3": 114951.18482329667
     },
     {
       "path": "fabrication\\STEP\\Assembly_REV_A.step",
       "valid": true,
       "solid_count": 7,
-      "volume_mm3": 830672.6622275399
+      "volume_mm3": 892302.0247414904
     },
     {
       "path": "fabrication\\STEP\\HingeHardware_REV_A.step",
@@ -154,6 +246,22 @@
       "volume_mm3": 47111.05130453006
     }
   ],
+  "lower_flat_pattern_dxf": {
+    "layer_entity_counts": {
+      "LINE:PROFILE": 12,
+      "LINE:BEND_LINE": 4,
+      "CIRCLE:THRU_HOLES": 4,
+      "CIRCLE:FORMED_WING_HOLES": 8
+    },
+    "expected_layer_entity_counts": {
+      "LINE:PROFILE": 12,
+      "LINE:BEND_LINE": 4,
+      "CIRCLE:THRU_HOLES": 4,
+      "CIRCLE:FORMED_WING_HOLES": 8
+    },
+    "expected_half_width_in": 4.685563999999999,
+    "profile_half_width_error_in": 8.881784197001252e-16
+  },
   "engineering_hold_remains": [
     "Deck and shoe fastener diameters require direct verification.",
     "Standing-rig geometry and pivot optimization have not been validated.",

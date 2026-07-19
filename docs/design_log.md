@@ -526,8 +526,8 @@ A-frame geometry.
 **Alternatives considered:** Threaded clamps; toggle latches; locking through
 the hinge pin; omitting future raising-system interfaces.
 
-**Status:** Accepted as packaging geometry. The A-frame load direction, lug
-loads, pin materials, edge distances, and weld sizes remain on engineering hold.
+**Status:** Superseded for the wing geometry by Decision 033. The forward
+locking clevis remains accepted packaging geometry.
 
 ## Decision 031 - Release Revision A only as an engineering-hold package
 
@@ -544,7 +544,40 @@ being mistaken for fabrication authorization.
 fabrication-ready; export geometry without a reproducible build or validation
 record.
 
-**Status:** Accepted. Validation passes for single-solid native parts, zero
-closed interference, zero 0-95 degree sweep interference, complete Spreadsheet
-expression coverage on 44 Part primitives, and valid STEP round trips. See
+**Status:** Accepted. Current regenerated validation results are recorded in
 `analysis/results/hinge_rev_a_validation.json`.
+
+## Decision 032 - Clock the four locating dowels around the plate
+
+**Decision:** Replace the rectangular dowel array with four positions generated
+by successive 90 degree rotations of the seed coordinate X 1.550, Y 1.650 in.
+
+**Reason:** The clocked pattern offsets adjacent receiver locations and avoids
+placing both dowels on each side at matching positive or negative coordinates.
+It also creates an orientation-specific mating pattern.
+
+**Alternatives considered:** Retain the rectangular array; use three dowels;
+place four dowels on the plate centerlines; use an equal-radius square pattern.
+
+**Status:** Accepted for Revision A packaging. Receiver fit, transfer-reaming
+process, edge clearance, and bearing loads remain on engineering hold.
+
+## Decision 033 - Form the attachment wings from the lower plate
+
+**Decision:** Extend the lower plate blank to port and starboard and form each
+integral flange upward 45 degrees. Use a 1.750 in straight flange length, 4.500
+in fore/aft length, and four 0.375 in attachment holes per side on 1.000 in
+pitch. Eliminate the separate vertical welded wing lugs.
+
+**Reason:** An integral formed interface removes two structural weld joints,
+spreads future A-frame attachment loads into the lower plate, and provides a
+multi-position connection surface.
+
+**Alternatives considered:** Retain the welded 90 degree lugs; bolt separate
+clevis rails to the lower plate; use three holes per side; bend the flanges to
+90 degrees.
+
+**Status:** Accepted as Revision A packaging geometry. The CAD models the true
+0.375 in inside-radius bend. The DXF uses K 0.40 and 0.373 in bend allowance;
+shop tooling/deduction, material grain direction, attachment load cases, and
+local reinforcement remain on engineering hold.

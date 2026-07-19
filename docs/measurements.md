@@ -237,8 +237,8 @@ measurement entries above.
 | HA-007 | Hinge barrel / bushing bore | DESIGN | 1.000 OD / 0.750 bore in | Line-bore after welding. |
 | HA-008 | Removable hinge pin | DESIGN | 0.625 dia x 5.500 in | Alignment and raising rotation; not primary sailing compression. |
 | HA-009 | Forward locking pin | DESIGN | 0.500 dia x 2.250 in | Closed-state retention; not primary sailing compression. |
-| HA-010 | Vertical locating dowels | DESIGN | Four, 0.250 dia in | Coordinates X +/-1.625, Y +/-2.125 in. |
-| HA-011 | A-frame wing holes | DESIGN | 0.500 dia in | Interface reservation only; loads are unresolved. |
+| HA-010 | Vertical locating dowels | DESIGN | Four, 0.250 dia in | Clocked 90 deg from seed (X 1.550, Y 1.650): (1.550, 1.650), (-1.650, 1.550), (-1.550, -1.650), (1.650, -1.550) in. |
+| HA-011 | Formed A-frame attachment flanges | DESIGN | Two integral 1.750 straight x 4.500 x 0.250 in flanges, bent upward 45 deg on 0.375 inside radius | Four 0.375 dia holes per side at 1.000 in pitch and 0.875 in past the straight-flange tangent. Flat pattern uses K 0.40 and 0.373 bend allowance; tooling remains a shop-verification item. |
 | HA-012 | Tabernacle slot width | HOLD | 0.438 in | Midpoint packaging value from scan references; verify TB-010. |
 | HA-013 | Tabernacle slot length / lower height | REPORTED BASIS | 3.750 / 3.375 in | Preserves corrected physical statements separately. |
 | HA-014 | Material system | HOLD | Not released | Geometry notes contain provisional candidates only. |

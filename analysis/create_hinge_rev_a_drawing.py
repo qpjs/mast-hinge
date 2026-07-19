@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -25,6 +26,12 @@ LIGHT = colors.HexColor("#D9DEE2")
 PALE = colors.HexColor("#F3F5F6")
 HOLD = colors.HexColor("#A43A2F")
 ACCENT = colors.HexColor("#316C8C")
+
+
+def dowel_coordinates():
+    a = P["DowelPatternA"]
+    b = P["DowelPatternB"]
+    return ((a, b), (-b, a), (-a, -b), (b, -a))
 
 
 def label(c, x, y, text, size=7, bold=False, color=INK, align="left"):
@@ -157,9 +164,42 @@ def dim_v(c, y1, y2, x, object_x, text):
 def draw_lower_plan(c, x, y, scale):
     w = P["LowerWidth"] * scale
     h = P["LowerLength"] * scale
+    bend_angle = math.radians(P["WingBendAngle"])
+    flange_projection = (
+        (P["WingInsideBendRadius"] + P["WingThickness"]) * math.sin(bend_angle)
+        + P["WingFlangeWidth"] * math.cos(bend_angle)
+    ) * scale
+    flange_length = P["WingForeAftLength"] * scale
     c.setStrokeColor(INK)
     c.setFillColor(colors.HexColor("#DCE1E4"))
     c.rect(x - w / 2, y - h / 2, w, h, fill=1)
+    c.setFillColor(colors.HexColor("#C7D6DE"))
+    c.rect(x - w / 2 - flange_projection, y - flange_length / 2, flange_projection, flange_length, fill=1)
+    c.rect(x + w / 2, y - flange_length / 2, flange_projection, flange_length, fill=1)
+    c.saveState()
+    c.setDash(3, 2)
+    c.setStrokeColor(ACCENT)
+    c.line(x - w / 2, y - flange_length / 2, x - w / 2, y + flange_length / 2)
+    c.line(x + w / 2, y - flange_length / 2, x + w / 2, y + flange_length / 2)
+    c.restoreState()
+    hole_radius_y = P["WingHoleDiameter"] / 2 * scale
+    hole_radius_x = hole_radius_y * math.cos(bend_angle)
+    hole_x_offset = (
+        (P["WingInsideBendRadius"] + P["WingThickness"] / 2) * math.sin(bend_angle)
+        + P["WingHoleAcross"] * math.cos(bend_angle)
+    ) * scale
+    for side in (-1, 1):
+        hole_x = x + side * (w / 2 + hole_x_offset)
+        for hole_index in range(int(P["WingHoleCount"])):
+            hole_y = y + (hole_index - (P["WingHoleCount"] - 1) / 2) * P["WingHolePitch"] * scale
+            c.setFillColor(colors.white)
+            c.ellipse(
+                hole_x - hole_radius_x,
+                hole_y - hole_radius_y,
+                hole_x + hole_radius_x,
+                hole_y + hole_radius_y,
+                fill=1,
+            )
     for sx in (-1, 1):
         for sy in (-1, 1):
             hx = x + sx * P["DeckHoleSpanX"] / 2 * scale
@@ -195,10 +235,14 @@ def draw_upper_plan(c, x, y, scale):
     for sy in (-1, 1):
         c.setFillColor(INK)
         c.circle(x, y + sy * P["ShoeHoleSpacing"] / 2 * scale, P["ShoeHoleDiameter"] / 2 * scale, fill=1)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            c.setFillColor(colors.HexColor("#65717A"))
-            c.circle(x + sx * P["DowelX"] * scale, y + sy * P["DowelY"] * scale, P["DowelReceiverDiameter"] / 2 * scale, fill=1)
+    for dowel_x, dowel_y in dowel_coordinates():
+        c.setFillColor(colors.HexColor("#65717A"))
+        c.circle(
+            x + dowel_x * scale,
+            y + dowel_y * scale,
+            P["DowelReceiverDiameter"] / 2 * scale,
+            fill=1,
+        )
     segment = P["KnuckleWidth"] * scale
     gap = P["KnuckleGap"] * scale
     start = x - P["KnuckleSpan"] / 2 * scale
@@ -236,7 +280,7 @@ def page_one(c):
     label(c, 6.30 * inch, 4.35 * inch, "BILL OF MATERIALS", 8, True)
     rows = [
         ("ITEM", "DESCRIPTION", "QTY"),
-        ("1", "Lower hinge weldment", "1"),
+        ("1", "Lower formed hinge assembly", "1"),
         ("2", "Upper hinge / tabernacle base", "1"),
         ("3", "5/8 removable hinge pin", "1"),
         ("4", "1/2 forward locking pin", "1"),
@@ -250,8 +294,8 @@ def page_one(c):
         "Upper hinge plate replaces the original tabernacle bottom plate. The 0.250 + 0.250 inch mast-step stack is retained.",
         "Closed compression transfers through the machined upper/lower bearing faces. Pins provide alignment, rotation, and retention.",
         "Five alternating knuckles use replaceable 0.750 OD bushings around a removable 0.625 pin.",
-        "Four vertical dowels locate the closed plates. A separate 0.500 forward pin resists opening.",
-        "Port and starboard lower-plate wings are reserved for future A-frame/guy-pole attachment.",
+        "Four vertical dowels use a 90-degree clocked pattern. A separate 0.500 forward pin resists opening.",
+        "Integral port and starboard flanges bend upward 45 degrees and provide four attachment holes per side.",
     ]
     yy = 1.88 * inch
     for number, note in enumerate(notes, start=1):
@@ -262,7 +306,7 @@ def page_one(c):
 
 
 def page_two(c):
-    sheet_header(c, "LOWER HINGE WELDMENT", "Deck-mounted plate, three hinge knuckles, locking clevis, and A-frame wings")
+    sheet_header(c, "LOWER FORMED HINGE ASSEMBLY", "Deck plate with integral 45-degree side flanges, hinge knuckles, and locking clevis")
     draw_lower_plan(c, 3.15 * inch, 3.75 * inch, 0.68 * inch)
     label(c, 6.20 * inch, 6.75 * inch, "KEY DIMENSIONS", 8, True)
     rows = [
@@ -273,12 +317,16 @@ def page_two(c):
         ("Counterbore", "0.625 DIA x 0.125 DEEP", "DESIGN"),
         ("Hinge barrel", "1.000 OD / 0.750 BORE", "DESIGN"),
         ("Hinge axis", "Y -3.250 / Z +0.250", "DESIGN"),
-        ("A-frame holes", "0.500 DIA", "DESIGN"),
+        ("Formed flanges", "1.750 STRAIGHT x 4.500 / 45 DEG", "DESIGN"),
+        ("Flange holes", "4/SIDE; 0.375 DIA; 1.000 PITCH", "DESIGN"),
     ]
     table(c, 6.20 * inch, 6.58 * inch, [1.25 * inch, 2.05 * inch, 0.85 * inch], rows, row_h=0.285 * inch)
-    label(c, 6.20 * inch, 4.08 * inch, "FABRICATION NOTES", 8, True)
+    label(c, 6.20 * inch, 3.74 * inch, "FABRICATION NOTES", 8, True)
     notes = [
-        "Laser cut plate, barrel webs, locking webs, and wings. Machine barrels from tube or solid stock.",
+        "Laser cut the lower plate and both side tabs as one blank. Do not weld separate wing lugs to the plate.",
+        "Form both side flanges upward 45 degrees using matched tooling and a restrained, symmetric sequence.",
+        "The flat pattern uses a 0.375 inside radius, K 0.40, and 0.373 bend allowance. Shop must verify deduction, grain direction, and tooling before production.",
+        "Machine barrels from tube or solid stock and laser cut the barrel and locking webs.",
         "TIG weld in a restrained fixture. Use balanced weld sequence to control plate distortion.",
         "Stress relieve as appropriate for selected material, then machine the bearing face flat.",
         "Line-bore all five assembled hinge knuckles after welding. Target bore is 0.750 for replaceable bushings.",
@@ -286,11 +334,11 @@ def page_two(c):
         "Deburr all edges. Break exposed edges 0.015-0.030 unless otherwise specified.",
         "Final weld size, material, corrosion isolation, and deck fasteners remain on engineering hold.",
     ]
-    yy = 3.88 * inch
+    yy = 3.54 * inch
     for number, note in enumerate(notes, start=1):
         label(c, 6.24 * inch, yy, f"{number}.", 6.6, True, ACCENT)
         yy = wrapped(c, 6.47 * inch, yy, note, 3.98 * inch, 6.6, 8.2) - 2
-    title_block(c, 2, "LOWER HINGE WELDMENT")
+    title_block(c, 2, "LOWER FORMED HINGE ASSEMBLY")
     c.showPage()
 
 
@@ -304,10 +352,10 @@ def page_three(c):
         ("Upper plate", "4.125 x 5.500 x 0.250", "REPORTED"),
         ("Shoe holes", "0.344 / 2.000 C-C", "DESIGN"),
         ("Dowel holes", "0.252 REAM", "DESIGN"),
-        ("Dowel coordinates", "X +/-1.625 / Y +/-2.125", "DESIGN"),
+        ("Dowel clocking", "A 1.550 / B 1.650 / 90 DEG", "DESIGN"),
         ("Locking bore", "0.515", "DESIGN"),
         ("Side plates", "0.250 x 8.125 HIGH", "REPORTED"),
-        ("Side slot", "0.438 x 3.375", "HOLD"),
+        ("Side slot", "0.438 x 3.750", "HOLD"),
     ]
     table(c, 8.00 * inch, 6.55 * inch, [0.75 * inch, 1.25 * inch, 0.55 * inch], rows, row_h=0.285 * inch, font_size=5.2)
     label(c, 8.00 * inch, 4.04 * inch, "ASSEMBLY NOTES", 8, True)

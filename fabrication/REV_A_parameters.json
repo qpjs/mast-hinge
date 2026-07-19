@@ -129,18 +129,18 @@
       "description": "Dowel engagement in upper plate"
     },
     {
-      "name": "DowelX",
-      "value": 1.625,
+      "name": "DowelPatternA",
+      "value": 1.55,
       "kind": "length",
       "status": "DESIGN",
-      "description": "Dowel transverse coordinate magnitude"
+      "description": "First coordinate of 90-degree clocked dowel seed"
     },
     {
-      "name": "DowelY",
-      "value": 2.125,
+      "name": "DowelPatternB",
+      "value": 1.65,
       "kind": "length",
       "status": "DESIGN",
-      "description": "Dowel fore/aft coordinate magnitude"
+      "description": "Second coordinate of 90-degree clocked dowel seed"
     },
     {
       "name": "KnuckleSpan",
@@ -336,42 +336,77 @@
       "value": 0.25,
       "kind": "length",
       "status": "DESIGN",
-      "description": "A-frame attachment wing plate thickness"
+      "description": "Integral formed-wing thickness; matches lower plate"
     },
     {
-      "name": "WingLength",
-      "value": 1.25,
+      "name": "WingFlangeWidth",
+      "value": 1.75,
       "kind": "length",
       "status": "DESIGN",
-      "description": "A-frame wing fore/aft length"
+      "description": "Straight side-flange length beyond bend tangent"
     },
     {
-      "name": "WingHeight",
-      "value": 1.5,
+      "name": "WingForeAftLength",
+      "value": 4.5,
       "kind": "length",
       "status": "DESIGN",
-      "description": "A-frame wing height above deck plane"
+      "description": "Fore/aft length of each formed side flange"
+    },
+    {
+      "name": "WingBendAngle",
+      "value": 45.0,
+      "kind": "angle",
+      "status": "DESIGN",
+      "description": "Upward side-flange bend angle"
+    },
+    {
+      "name": "WingInsideBendRadius",
+      "value": 0.375,
+      "kind": "length",
+      "status": "DESIGN",
+      "description": "Provisional inside bend radius; tooling hold"
+    },
+    {
+      "name": "WingKFactor",
+      "value": 0.4,
+      "kind": "scalar",
+      "status": "DESIGN",
+      "description": "Provisional neutral-axis K-factor for flat pattern"
+    },
+    {
+      "name": "WingBendAllowance",
+      "value": 0.373064,
+      "kind": "length",
+      "status": "DERIVED",
+      "description": "45 deg x (inside radius + K x thickness)"
     },
     {
       "name": "WingHoleDiameter",
-      "value": 0.5,
+      "value": 0.375,
       "kind": "length",
       "status": "DESIGN",
-      "description": "A-frame clevis attachment hole"
+      "description": "A-frame attachment hole diameter"
     },
     {
-      "name": "WingHoleY",
-      "value": 0.0,
-      "kind": "length",
+      "name": "WingHoleCount",
+      "value": 4,
+      "kind": "count",
       "status": "DESIGN",
-      "description": "A-frame hole fore/aft coordinate"
+      "description": "Attachment holes per formed side flange"
     },
     {
-      "name": "WingHoleZ",
-      "value": 0.35,
+      "name": "WingHolePitch",
+      "value": 1.0,
       "kind": "length",
       "status": "DESIGN",
-      "description": "A-frame hole height above shoe datum"
+      "description": "Fore/aft attachment-hole pitch"
+    },
+    {
+      "name": "WingHoleAcross",
+      "value": 0.875,
+      "kind": "length",
+      "status": "DESIGN",
+      "description": "Hole center past straight-flange tangent"
     },
     {
       "name": "BushingOuterDiameter",
@@ -466,8 +501,8 @@
     }
   ],
   "geometry": {
-    "lower_volume_in3": 10.35224125091711,
-    "upper_volume_in3": 7.01475168604313,
+    "lower_volume_in3": 14.113095721708381,
+    "upper_volume_in3": 7.014751686043132,
     "mast_step_stack_height_in": 0.5,
     "hinge_axis": [
       0.0,

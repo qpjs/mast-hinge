@@ -31,7 +31,7 @@ for directory in (CAD_DIR, STEP_DIR, DXF_DIR, DRAWING_DIR):
 MM_PER_IN = 25.4
 
 
-# Values are inches unless the kind is "angle" or "count". REPORT values are
+# Values are inches unless the kind is "angle", "count", or "scalar". REPORT values are
 # user-supplied physical measurements. DESIGN values are Revision A selections
 # that remain subject to structural and on-boat verification.
 PARAMETERS = [
@@ -52,8 +52,8 @@ PARAMETERS = [
     ("DowelReceiverDiameter", 0.252, "length", "DESIGN", "Upper reamed receiver diameter"),
     ("DowelLowerEmbed", 0.125, "length", "DESIGN", "Dowel press-fit depth in lower plate"),
     ("DowelUpperEmbed", 0.125, "length", "DESIGN", "Dowel engagement in upper plate"),
-    ("DowelX", 1.625, "length", "DESIGN", "Dowel transverse coordinate magnitude"),
-    ("DowelY", 2.125, "length", "DESIGN", "Dowel fore/aft coordinate magnitude"),
+    ("DowelPatternA", 1.550, "length", "DESIGN", "First coordinate of 90-degree clocked dowel seed"),
+    ("DowelPatternB", 1.650, "length", "DESIGN", "Second coordinate of 90-degree clocked dowel seed"),
     ("KnuckleSpan", 4.750, "length", "DESIGN", "Overall five-knuckle axial span"),
     ("KnuckleGap", 0.020, "length", "DESIGN", "Axial clearance between adjacent knuckles"),
     ("KnuckleWidth", 0.934, "length", "DERIVED", "(KnuckleSpan - 4 KnuckleGap) / 5"),
@@ -81,12 +81,17 @@ PARAMETERS = [
     ("LockAxisY", 3.500, "length", "DERIVED", "LowerLength/2 + LockOuterDiameter/2"),
     ("LockAxisZ", 0.188, "length", "DERIVED", "-UpperThickness + LockOuterDiameter/2"),
     ("LockWebOverlap", 0.250, "length", "DESIGN", "Locking-lug overlap onto plate"),
-    ("WingThickness", 0.250, "length", "DESIGN", "A-frame attachment wing plate thickness"),
-    ("WingLength", 1.250, "length", "DESIGN", "A-frame wing fore/aft length"),
-    ("WingHeight", 1.500, "length", "DESIGN", "A-frame wing height above deck plane"),
-    ("WingHoleDiameter", 0.500, "length", "DESIGN", "A-frame clevis attachment hole"),
-    ("WingHoleY", 0.000, "length", "DESIGN", "A-frame hole fore/aft coordinate"),
-    ("WingHoleZ", 0.350, "length", "DESIGN", "A-frame hole height above shoe datum"),
+    ("WingThickness", 0.250, "length", "DESIGN", "Integral formed-wing thickness; matches lower plate"),
+    ("WingFlangeWidth", 1.750, "length", "DESIGN", "Straight side-flange length beyond bend tangent"),
+    ("WingForeAftLength", 4.500, "length", "DESIGN", "Fore/aft length of each formed side flange"),
+    ("WingBendAngle", 45.000, "angle", "DESIGN", "Upward side-flange bend angle"),
+    ("WingInsideBendRadius", 0.375, "length", "DESIGN", "Provisional inside bend radius; tooling hold"),
+    ("WingKFactor", 0.400, "scalar", "DESIGN", "Provisional neutral-axis K-factor for flat pattern"),
+    ("WingBendAllowance", 0.373064, "length", "DERIVED", "45 deg x (inside radius + K x thickness)"),
+    ("WingHoleDiameter", 0.375, "length", "DESIGN", "A-frame attachment hole diameter"),
+    ("WingHoleCount", 4, "count", "DESIGN", "Attachment holes per formed side flange"),
+    ("WingHolePitch", 1.000, "length", "DESIGN", "Fore/aft attachment-hole pitch"),
+    ("WingHoleAcross", 0.875, "length", "DESIGN", "Hole center past straight-flange tangent"),
     ("BushingOuterDiameter", 0.750, "length", "DESIGN", "Replaceable hinge bushing outside diameter"),
     ("BushingInnerDiameter", 0.635, "length", "DESIGN", "Hinge bushing inside diameter"),
     ("TabSideThickness", 0.250, "length", "REPORTED", "Original fabricated side-plate thickness"),
@@ -103,6 +108,20 @@ PARAMETERS = [
 ]
 
 P = {name: value for name, value, _kind, _status, _description in PARAMETERS}
+
+DOWEL_COORDINATE_EXPRESSIONS = (
+    ("Parameters.DowelPatternA", "Parameters.DowelPatternB"),
+    ("-Parameters.DowelPatternB", "Parameters.DowelPatternA"),
+    ("-Parameters.DowelPatternA", "-Parameters.DowelPatternB"),
+    ("Parameters.DowelPatternB", "-Parameters.DowelPatternA"),
+)
+
+
+def dowel_coordinates():
+    """Return four positions related by successive 90-degree rotations."""
+    a = P["DowelPatternA"]
+    b = P["DowelPatternB"]
+    return ((a, b), (-b, a), (-a, -b), (b, -a))
 
 
 def inch(value: float) -> float:
@@ -200,6 +219,25 @@ def add_box(doc, name, lx, ly, lz, x, y, z, group=None):
     return obj
 
 
+def add_box_rotated_y(doc, name, lx, ly, lz, x, y, z, angle, group=None):
+    obj = doc.addObject("Part::Box", name)
+    obj.Label = name.replace("_", " ")
+    obj.Length = 1
+    obj.Width = 1
+    obj.Height = 1
+    obj.Placement.Rotation = App.Rotation(App.Vector(0, 1, 0), 1)
+    set_expression(obj, "Length", lx)
+    set_expression(obj, "Width", ly)
+    set_expression(obj, "Height", lz)
+    set_expression(obj, "Placement.Base.x", x)
+    set_expression(obj, "Placement.Base.y", y)
+    set_expression(obj, "Placement.Base.z", z)
+    set_expression(obj, "Placement.Rotation.Angle", angle)
+    if group:
+        group.addObject(obj)
+    return obj
+
+
 def add_cylinder_x(doc, name, diameter, length, x, y, z, group=None):
     obj = doc.addObject("Part::Cylinder", name)
     obj.Label = name.replace("_", " ")
@@ -231,6 +269,82 @@ def add_cylinder_z(doc, name, diameter, height, x, y, z, group=None):
     if group:
         group.addObject(obj)
     return obj
+
+
+def add_cylinder_rotated_y(doc, name, diameter, height, x, y, z, angle, group=None):
+    obj = doc.addObject("Part::Cylinder", name)
+    obj.Label = name.replace("_", " ")
+    obj.Radius = 1
+    obj.Height = 1
+    obj.Angle = 360
+    obj.Placement.Rotation = App.Rotation(App.Vector(0, 1, 0), 1)
+    set_expression(obj, "Radius", f"{diameter} / 2")
+    set_expression(obj, "Height", height)
+    set_expression(obj, "Placement.Base.x", x)
+    set_expression(obj, "Placement.Base.y", y)
+    set_expression(obj, "Placement.Base.z", z)
+    set_expression(obj, "Placement.Rotation.Angle", angle)
+    if group:
+        group.addObject(obj)
+    return obj
+
+
+def sector_rotation(side):
+    """Map a partial Z-axis cylinder to a port or starboard Y-axis bend."""
+    matrix = App.Matrix()
+    if side == "Port":
+        rows = ((0, -1, 0), (0, 0, 1), (-1, 0, 0))
+    else:
+        rows = ((0, 1, 0), (0, 0, -1), (-1, 0, 0))
+    matrix.A11, matrix.A12, matrix.A13 = rows[0]
+    matrix.A21, matrix.A22, matrix.A23 = rows[1]
+    matrix.A31, matrix.A32, matrix.A33 = rows[2]
+    return App.Rotation(matrix)
+
+
+def add_bend_sector_cylinder(doc, name, radius, height, x, y, z, side, group=None):
+    obj = doc.addObject("Part::Cylinder", name)
+    obj.Label = name.replace("_", " ")
+    obj.Radius = 1
+    obj.Height = 1
+    obj.Angle = 1
+    obj.Placement.Rotation = sector_rotation(side)
+    set_expression(obj, "Radius", radius)
+    set_expression(obj, "Height", height)
+    set_expression(obj, "Angle", expr("WingBendAngle"))
+    set_expression(obj, "Placement.Base.x", x)
+    set_expression(obj, "Placement.Base.y", y)
+    set_expression(obj, "Placement.Base.z", z)
+    if group:
+        group.addObject(obj)
+    return obj
+
+
+def wing_geometry_expressions(side):
+    """Return the rotation and tangent base of a straight formed flange."""
+    if side == "Port":
+        angle = "Parameters.WingBendAngle - 180 deg"
+        base_x = (
+            "-Parameters.LowerWidth / 2 - Parameters.WingInsideBendRadius * "
+            "sin(Parameters.WingBendAngle)"
+        )
+        base_z = (
+            "-Parameters.UpperThickness + Parameters.WingInsideBendRadius - "
+            "Parameters.WingInsideBendRadius * cos(Parameters.WingBendAngle)"
+        )
+    else:
+        angle = "-Parameters.WingBendAngle"
+        base_x = (
+            "Parameters.LowerWidth / 2 + "
+            "(Parameters.WingInsideBendRadius + Parameters.WingThickness) * "
+            "sin(Parameters.WingBendAngle)"
+        )
+        base_z = (
+            "-Parameters.UpperThickness + Parameters.WingInsideBendRadius - "
+            "(Parameters.WingInsideBendRadius + Parameters.WingThickness) * "
+            "cos(Parameters.WingBendAngle)"
+        )
+    return angle, base_x, base_z
 
 
 def add_fuse(doc, name, shapes):
@@ -318,7 +432,7 @@ def build_lower_document():
     close_document(name)
     doc = App.newDocument(name)
     add_parameter_sheet(doc)
-    add_metadata(doc, "Lower hinge plate and welded attachments", "REVISION A - ENGINEERING HOLD")
+    add_metadata(doc, "Lower formed hinge plate and welded attachments", "REVISION A - ENGINEERING HOLD")
     construction = doc.addObject("App::DocumentObjectGroup", "Construction")
     construction.Label = "Parametric Construction"
 
@@ -374,20 +488,65 @@ def build_lower_document():
         )
         solids.extend((barrel, web))
 
-    # Port and starboard wings accept future A-frame clevises.
-    for side, x_start in (
-        ("Port", "-Parameters.LowerWidth / 2 - Parameters.WingThickness"),
-        ("Starboard", "Parameters.LowerWidth / 2"),
-    ):
-        wing = add_box(
+    # The A-frame interfaces use true tangent bends and integral straight legs.
+    for side in ("Port", "Starboard"):
+        bend_center_x = (
+            "-Parameters.LowerWidth / 2" if side == "Port"
+            else "Parameters.LowerWidth / 2"
+        )
+        if side == "Port":
+            outer_y = "-Parameters.WingForeAftLength / 2"
+            inner_y = (
+                "-Parameters.WingForeAftLength / 2 - Parameters.CutterMargin"
+            )
+        else:
+            outer_y = "Parameters.WingForeAftLength / 2"
+            inner_y = (
+                "Parameters.WingForeAftLength / 2 + Parameters.CutterMargin"
+            )
+        bend_center_z = (
+            "-Parameters.UpperThickness + Parameters.WingInsideBendRadius"
+        )
+        outer_sector = add_bend_sector_cylinder(
             doc,
-            f"AFrame_Wing_{side}",
+            f"Formed_Bend_{side}_Outer",
+            "Parameters.WingInsideBendRadius + Parameters.WingThickness",
+            expr("WingForeAftLength"),
+            bend_center_x,
+            outer_y,
+            bend_center_z,
+            side,
+            construction,
+        )
+        inner_sector = add_bend_sector_cylinder(
+            doc,
+            f"Formed_Bend_{side}_Inner_Cutter",
+            expr("WingInsideBendRadius"),
+            "Parameters.WingForeAftLength + 2 * Parameters.CutterMargin",
+            bend_center_x,
+            inner_y,
+            bend_center_z,
+            side,
+            construction,
+        )
+        bend = add_cut(
+            doc,
+            f"Formed_Bend_{side}",
+            outer_sector,
+            inner_sector,
+        )
+        solids.append(bend)
+        angle, base_x, base_z = wing_geometry_expressions(side)
+        wing = add_box_rotated_y(
+            doc,
+            f"Formed_Wing_{side}",
+            expr("WingFlangeWidth"),
+            expr("WingForeAftLength"),
             expr("WingThickness"),
-            expr("WingLength"),
-            expr("WingHeight"),
-            x_start,
-            "Parameters.WingHoleY - Parameters.WingLength / 2",
-            "-Parameters.UpperThickness - Parameters.LowerThickness",
+            base_x,
+            "-Parameters.WingForeAftLength / 2",
+            base_z,
+            angle,
             construction,
         )
         solids.append(wing)
@@ -428,20 +587,19 @@ def build_lower_document():
                 )
             )
 
-    for ix, x_sign in enumerate((-1, 1), start=1):
-        for iy, y_sign in enumerate((-1, 1), start=1):
-            cutters.append(
-                add_cylinder_z(
-                    doc,
-                    f"Dowel_Seat_Cutter_{ix}_{iy}",
-                    expr("DowelDiameter"),
-                    "Parameters.DowelLowerEmbed + Parameters.CutterMargin",
-                    f"{x_sign} * Parameters.DowelX",
-                    f"{y_sign} * Parameters.DowelY",
-                    "-Parameters.UpperThickness - Parameters.DowelLowerEmbed",
-                    construction,
-                )
+    for index, (x_expression, y_expression) in enumerate(DOWEL_COORDINATE_EXPRESSIONS, start=1):
+        cutters.append(
+            add_cylinder_z(
+                doc,
+                f"Dowel_Seat_Cutter_{index}",
+                expr("DowelDiameter"),
+                "Parameters.DowelLowerEmbed + Parameters.CutterMargin",
+                x_expression,
+                y_expression,
+                "-Parameters.UpperThickness - Parameters.DowelLowerEmbed",
+                construction,
             )
+        )
 
     cutters.append(
         add_cylinder_x(
@@ -473,22 +631,32 @@ def build_lower_document():
             construction,
         )
     )
-    for side, x_start in (
-        ("Port", "-Parameters.LowerWidth / 2 - Parameters.WingThickness - Parameters.CutterMargin"),
-        ("Starboard", "Parameters.LowerWidth / 2 - Parameters.CutterMargin"),
-    ):
-        cutters.append(
-            add_cylinder_x(
+    for side in ("Port", "Starboard"):
+        angle, base_x, base_z = wing_geometry_expressions(side)
+        hole_u = "Parameters.WingHoleAcross"
+        cutter_x = (
+            f"({base_x}) + cos({angle}) * ({hole_u}) - "
+            f"sin({angle}) * Parameters.CutterMargin"
+        )
+        cutter_z = (
+            f"({base_z}) - sin({angle}) * ({hole_u}) - "
+            f"cos({angle}) * Parameters.CutterMargin"
+        )
+        for hole_index in range(int(P["WingHoleCount"])):
+            pitch_factor = hole_index - 1.5
+            cutters.append(
+                add_cylinder_rotated_y(
                 doc,
-                f"Wing_Hole_Cutter_{side}",
+                f"Wing_Hole_Cutter_{side}_{hole_index + 1}",
                 expr("WingHoleDiameter"),
                 "Parameters.WingThickness + 2 * Parameters.CutterMargin",
-                x_start,
-                expr("WingHoleY"),
-                expr("WingHoleZ"),
+                cutter_x,
+                f"{pitch_factor:.1f} * Parameters.WingHolePitch",
+                cutter_z,
+                angle,
                 construction,
             )
-        )
+            )
 
     cutter_fuse = add_fuse(doc, "Lower_Machining_Cutters", cutters)
     final = add_cut(doc, "LowerHinge_REV_A", fused, cutter_fuse)
@@ -496,7 +664,10 @@ def build_lower_document():
     final.addProperty("App::PropertyString", "BearingFace", "Engineering")
     final.addProperty("App::PropertyString", "Fabrication", "Engineering")
     final.BearingFace = "Machine upper face flat; it is the primary compression stop"
-    final.Fabrication = "CNC/laser-cut plate and webs; full-penetration TIG weld; line-bore after welding"
+    final.Fabrication = (
+        "Laser-cut lower blank with integral 45-degree formed side flanges; "
+        "TIG-weld barrels/webs; machine bearing face and line-bore after welding"
+    )
     set_view(final, color=(0.69, 0.72, 0.75))
     set_view(construction, visible=False)
     doc.recompute()
@@ -577,20 +748,19 @@ def build_upper_document():
                 construction,
             )
         )
-    for ix, x_sign in enumerate((-1, 1), start=1):
-        for iy, y_sign in enumerate((-1, 1), start=1):
-            cutters.append(
-                add_cylinder_z(
-                    doc,
-                    f"Dowel_Receiver_Cutter_{ix}_{iy}",
-                    expr("DowelReceiverDiameter"),
-                    through_height,
-                    f"{x_sign} * Parameters.DowelX",
-                    f"{y_sign} * Parameters.DowelY",
-                    through_z,
-                    construction,
-                )
+    for index, (x_expression, y_expression) in enumerate(DOWEL_COORDINATE_EXPRESSIONS, start=1):
+        cutters.append(
+            add_cylinder_z(
+                doc,
+                f"Dowel_Receiver_Cutter_{index}",
+                expr("DowelReceiverDiameter"),
+                through_height,
+                x_expression,
+                y_expression,
+                through_z,
+                construction,
             )
+        )
     cutters.append(
         add_cylinder_x(
             doc,
@@ -771,21 +941,20 @@ def build_assembly(lower_final, upper_final):
         set_view(bushing, color=(0.78, 0.70, 0.36))
         closed.addObject(bushing)
 
-    for ix, x_sign in enumerate((-1, 1), start=1):
-        for iy, y_sign in enumerate((-1, 1), start=1):
-            dowel = doc.addObject("Part::Feature", f"Locating_Dowel_{ix}_{iy}")
-            dowel.Label = f"Vertical Locating Dowel {ix}-{iy}"
-            dowel.Shape = Part.makeCylinder(
-                inch(P["DowelDiameter"] / 2),
-                inch(P["DowelLowerEmbed"] + P["DowelUpperEmbed"]),
-                App.Vector(
-                    inch(x_sign * P["DowelX"]),
-                    inch(y_sign * P["DowelY"]),
-                    -inch(P["UpperThickness"] + P["DowelLowerEmbed"]),
-                ),
-            )
-            set_view(dowel, color=(0.42, 0.45, 0.48))
-            closed.addObject(dowel)
+    for index, (x, y) in enumerate(dowel_coordinates(), start=1):
+        dowel = doc.addObject("Part::Feature", f"Locating_Dowel_{index}")
+        dowel.Label = f"Vertical Locating Dowel {index}"
+        dowel.Shape = Part.makeCylinder(
+            inch(P["DowelDiameter"] / 2),
+            inch(P["DowelLowerEmbed"] + P["DowelUpperEmbed"]),
+            App.Vector(
+                inch(x),
+                inch(y),
+                -inch(P["UpperThickness"] + P["DowelLowerEmbed"]),
+            ),
+        )
+        set_view(dowel, color=(0.42, 0.45, 0.48))
+        closed.addObject(dowel)
 
     # The new upper plate is the replacement bottom plate of the tabernacle.
     tab_shapes = []
@@ -844,20 +1013,22 @@ def build_assembly(lower_final, upper_final):
     return doc
 
 
-def write_r12_dxf(path, width, length, holes, title):
-    def line(x1, y1, x2, y2):
-        return ["0", "LINE", "8", "PROFILE", "10", f"{x1:.6f}", "20", f"{y1:.6f}", "11", f"{x2:.6f}", "21", f"{y2:.6f}"]
+def write_r12_dxf(path, width, length, holes, title, outline=None, bend_lines=None):
+    def line(x1, y1, x2, y2, layer="PROFILE"):
+        return ["0", "LINE", "8", layer, "10", f"{x1:.6f}", "20", f"{y1:.6f}", "11", f"{x2:.6f}", "21", f"{y2:.6f}"]
 
     def circle(x, y, diameter, layer):
         return ["0", "CIRCLE", "8", layer, "10", f"{x:.6f}", "20", f"{y:.6f}", "40", f"{diameter / 2:.6f}"]
 
     x0, x1 = -width / 2, width / 2
     y0, y1 = -length / 2, length / 2
+    if outline is None:
+        outline = ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
     entities = []
-    entities += line(x0, y0, x1, y0)
-    entities += line(x1, y0, x1, y1)
-    entities += line(x1, y1, x0, y1)
-    entities += line(x0, y1, x0, y0)
+    for start, end in zip(outline, outline[1:] + outline[:1]):
+        entities += line(start[0], start[1], end[0], end[1])
+    for start, end in bend_lines or ():
+        entities += line(start[0], start[1], end[0], end[1], "BEND_LINE")
     for x, y, diameter, layer in holes:
         entities += circle(x, y, diameter, layer)
     content = [
@@ -893,27 +1064,59 @@ def write_dxf_profiles():
                     "THRU_HOLES",
                 )
             )
+    for side in (-1, 1):
+        wing_x = side * (
+            P["LowerWidth"] / 2 + P["WingBendAllowance"] + P["WingHoleAcross"]
+        )
+        for hole_index in range(int(P["WingHoleCount"])):
+            wing_y = (hole_index - (P["WingHoleCount"] - 1) / 2) * P["WingHolePitch"]
+            lower_holes.append((wing_x, wing_y, P["WingHoleDiameter"], "FORMED_WING_HOLES"))
+    plate_x = P["LowerWidth"] / 2
+    plate_y = P["LowerLength"] / 2
+    wing_x = plate_x + P["WingBendAllowance"] + P["WingFlangeWidth"]
+    wing_y = P["WingForeAftLength"] / 2
+    lower_outline = (
+        (-plate_x, -plate_y),
+        (plate_x, -plate_y),
+        (plate_x, -wing_y),
+        (wing_x, -wing_y),
+        (wing_x, wing_y),
+        (plate_x, wing_y),
+        (plate_x, plate_y),
+        (-plate_x, plate_y),
+        (-plate_x, wing_y),
+        (-wing_x, wing_y),
+        (-wing_x, -wing_y),
+        (-plate_x, -wing_y),
+    )
+    lower_bend_lines = (
+        ((-plate_x, -wing_y), (-plate_x, wing_y)),
+        ((plate_x, -wing_y), (plate_x, wing_y)),
+        ((-plate_x - P["WingBendAllowance"], -wing_y), (-plate_x - P["WingBendAllowance"], wing_y)),
+        ((plate_x + P["WingBendAllowance"], -wing_y), (plate_x + P["WingBendAllowance"], wing_y)),
+    )
     write_r12_dxf(
         DXF_DIR / "LowerPlate_Profile_REV_A.dxf",
         P["LowerWidth"],
         P["LowerLength"],
         lower_holes,
-        "LOWER PLATE LASER PROFILE",
+        "LOWER FORMED PLATE LASER PROFILE",
+        outline=lower_outline,
+        bend_lines=lower_bend_lines,
     )
     upper_holes = [
         (0, -P["ShoeHoleSpacing"] / 2, P["ShoeHoleDiameter"], "SHOE_HOLES"),
         (0, P["ShoeHoleSpacing"] / 2, P["ShoeHoleDiameter"], "SHOE_HOLES"),
     ]
-    for x_sign in (-1, 1):
-        for y_sign in (-1, 1):
-            upper_holes.append(
-                (
-                    x_sign * P["DowelX"],
-                    y_sign * P["DowelY"],
-                    P["DowelReceiverDiameter"],
-                    "REAM_AFTER_WELD",
-                )
+    for x, y in dowel_coordinates():
+        upper_holes.append(
+            (
+                x,
+                y,
+                P["DowelReceiverDiameter"],
+                "REAM_AFTER_WELD",
             )
+        )
     write_r12_dxf(
         DXF_DIR / "UpperPlate_Profile_REV_A.dxf",
         P["UpperWidth"],

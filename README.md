@@ -102,10 +102,10 @@ marked `DO NOT FABRICATE`.
 ## Revision A package
 
 - `cad/Assembly.FCStd` - closed assembly plus hidden 90-degree motion reference.
-- `cad/LowerHinge.FCStd` - parametric lower plate weldment.
+- `cad/LowerHinge.FCStd` - parametric lower formed plate and welded hinge attachments.
 - `cad/UpperHinge.FCStd` - parametric upper plate and replacement tabernacle base.
 - `fabrication/STEP/` - lower, upper, hardware, and assembly STEP exports.
-- `fabrication/DXF/` - inch-unit lower and upper plate laser profiles.
+- `fabrication/DXF/` - inch-unit lower formed-blank and upper plate laser profiles.
 - `fabrication/Drawings/Tempest_Mast_Hinge_REV_A.pdf` - three-sheet drawing package.
 - `fabrication/Drawings/Assembly_REV_A_*.png` - verified rendered views.
 - `analysis/results/hinge_rev_a_validation.json` - solid, expression, STEP, and motion-sweep results.
