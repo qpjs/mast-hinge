@@ -1,0 +1,353 @@
+{
+  "status": "CALIBRATED_PLANAR_REFERENCE",
+  "source": {
+    "image": "reference\\photos\\originals\\IMG_4199.JPEG",
+    "sha256": "549b2f90abf91331c3db438e42ebe0e3141ca657995caf8fc09808a662d0d58a",
+    "image_size_px": [
+      1536,
+      2048
+    ]
+  },
+  "settings": {
+    "crop_xyxy_px": [
+      500,
+      50,
+      1320,
+      1700
+    ],
+    "grid_pitch_mm": 5.08,
+    "pixels_per_square": 120,
+    "margin_squares": 2
+  },
+  "detection": {
+    "vertical_line_count": 14,
+    "horizontal_line_count": 23,
+    "vertical_spacing_px_at_reference": 59.79134195451445,
+    "horizontal_spacing_px_at_reference": 61.31603167292104,
+    "control_point_count": 322,
+    "inlier_control_point_count": 273,
+    "inlier_residual_median_mm": 0.09724384218829392,
+    "inlier_residual_maximum_mm": 0.39498414971153206
+  },
+  "transforms": {
+    "pixel_to_grid_squares": [
+      [
+        0.015093163004212904,
+        -0.0001320939551454763,
+        -7.578974321638036
+      ],
+      [
+        -0.0008039184776871752,
+        0.014974975078996469,
+        -0.7283050258778953
+      ],
+      [
+        -6.0998742602580754e-05,
+        -1.624136203326851e-05,
+        1.0
+      ]
+    ],
+    "pixel_to_rectified_output": [
+      [
+        1.7965398622809292,
+        -0.0197492015054416,
+        -669.4769185965642
+      ],
+      [
+        -0.11110991554708041,
+        1.7930990825915918,
+        152.60339689465258
+      ],
+      [
+        -6.0998742602580754e-05,
+        -1.624136203326851e-05,
+        1.0
+      ]
+    ],
+    "pixel_to_metric_mm": [
+      [
+        0.07667326806140155,
+        -0.0006710372921390197,
+        -38.50118955392122
+      ],
+      [
+        -0.0040839058666508506,
+        0.07607287340130206,
+        -3.699789531459708
+      ],
+      [
+        -6.0998742602580754e-05,
+        -1.624136203326851e-05,
+        1.0
+      ]
+    ]
+  },
+  "vertical_lines": [
+    {
+      "position_px_at_reference": 510.55586150131984,
+      "slope": 0.008571844023888648,
+      "intercept": 503.05549798041716,
+      "maximum_segment_length_px": 1621.060455380983,
+      "grid_index": 0
+    },
+    {
+      "position_px_at_reference": 572.011338084926,
+      "slope": 0.006352093507222158,
+      "intercept": 566.4532562661067,
+      "maximum_segment_length_px": 883.0141561719155,
+      "grid_index": 1
+    },
+    {
+      "position_px_at_reference": 635.2254787048748,
+      "slope": 0.005449592189171526,
+      "intercept": 630.4570855393498,
+      "maximum_segment_length_px": 1616.0250616868539,
+      "grid_index": 2
+    },
+    {
+      "position_px_at_reference": 696.8526802720211,
+      "slope": 0.004274909718292874,
+      "intercept": 693.1121342685148,
+      "maximum_segment_length_px": 1611.0152078735941,
+      "grid_index": 3
+    },
+    {
+      "position_px_at_reference": 759.4545453258517,
+      "slope": 0.0025369978982997276,
+      "intercept": 757.2346721648394,
+      "maximum_segment_length_px": 1607.0049782125755,
+      "grid_index": 4
+    },
+    {
+      "position_px_at_reference": 820.4881276734608,
+      "slope": 0.002530167385887353,
+      "intercept": 818.2742312108093,
+      "maximum_segment_length_px": 1603.0049906347765,
+      "grid_index": 5
+    },
+    {
+      "position_px_at_reference": 880.9895776040805,
+      "slope": 0.0022655205451908344,
+      "intercept": 879.0072471270386,
+      "maximum_segment_length_px": 876.0005707760697,
+      "grid_index": 6
+    },
+    {
+      "position_px_at_reference": 940.780919558595,
+      "slope": 0.0024734991946902666,
+      "intercept": 938.616607763241,
+      "maximum_segment_length_px": 1409.0056777742238,
+      "grid_index": 7
+    },
+    {
+      "position_px_at_reference": 999.8127865511972,
+      "slope": 0.0,
+      "intercept": 999.8127865511972,
+      "maximum_segment_length_px": 1408.0,
+      "grid_index": 8
+    },
+    {
+      "position_px_at_reference": 1058.2882255206725,
+      "slope": -0.00024038105035417828,
+      "intercept": 1058.4985589397322,
+      "maximum_segment_length_px": 1218.001642035018,
+      "grid_index": 9
+    },
+    {
+      "position_px_at_reference": 1116.1132660318867,
+      "slope": -0.0010543786260322678,
+      "intercept": 1117.035847329665,
+      "maximum_segment_length_px": 1584.0028409065433,
+      "grid_index": 10
+    },
+    {
+      "position_px_at_reference": 1175.5741494765973,
+      "slope": 0.0003122074639338872,
+      "intercept": 1175.3009679456552,
+      "maximum_segment_length_px": 1148.0,
+      "grid_index": 11
+    },
+    {
+      "position_px_at_reference": 1233.9418875346155,
+      "slope": -0.004402703409517489,
+      "intercept": 1237.7942530179432,
+      "maximum_segment_length_px": 1203.014962500467,
+      "grid_index": 12
+    },
+    {
+      "position_px_at_reference": 1292.314847438443,
+      "slope": -0.005813953831896955,
+      "intercept": 1297.4020570413527,
+      "maximum_segment_length_px": 1024.0175779741282,
+      "grid_index": 13
+    }
+  ],
+  "horizontal_lines": [
+    {
+      "position_px_at_reference": 104.93576473446512,
+      "slope": 0.05698146168787294,
+      "intercept": 53.08263459850075,
+      "maximum_segment_length_px": 819.2923776039906,
+      "grid_index": 0
+    },
+    {
+      "position_px_at_reference": 165.6886829065085,
+      "slope": 0.06510854451025445,
+      "intercept": 106.43990740217693,
+      "maximum_segment_length_px": 681.4220424964253,
+      "grid_index": 1
+    },
+    {
+      "position_px_at_reference": 227.72383533400347,
+      "slope": 0.0545207486971302,
+      "intercept": 178.10995401961503,
+      "maximum_segment_length_px": 742.0788367821845,
+      "grid_index": 2
+    },
+    {
+      "position_px_at_reference": 289.726115384001,
+      "slope": 0.048431991347567156,
+      "intercept": 245.6530032577149,
+      "maximum_segment_length_px": 796.9065189845043,
+      "grid_index": 3
+    },
+    {
+      "position_px_at_reference": 351.04214705692203,
+      "slope": 0.045552290000844736,
+      "intercept": 309.5895631561533,
+      "maximum_segment_length_px": 795.8146769191933,
+      "grid_index": 4
+    },
+    {
+      "position_px_at_reference": 412.0886689260067,
+      "slope": 0.0372122812394648,
+      "intercept": 378.2254929980938,
+      "maximum_segment_length_px": 819.5492663653602,
+      "grid_index": 5
+    },
+    {
+      "position_px_at_reference": 469.5154042625182,
+      "slope": 0.041014603945890515,
+      "intercept": 432.19211467175785,
+      "maximum_segment_length_px": 741.6070388015476,
+      "grid_index": 6
+    },
+    {
+      "position_px_at_reference": 531.3403389773074,
+      "slope": 0.03633572677187863,
+      "intercept": 498.27482761489784,
+      "maximum_segment_length_px": 690.4527500126276,
+      "grid_index": 7
+    },
+    {
+      "position_px_at_reference": 594.4422421338829,
+      "slope": 0.02639633511127412,
+      "intercept": 570.4215771826234,
+      "maximum_segment_length_px": 751.2662643830082,
+      "grid_index": 8
+    },
+    {
+      "position_px_at_reference": 656.7020144839319,
+      "slope": 0.020586732544353312,
+      "intercept": 637.9680878685704,
+      "maximum_segment_length_px": 751.1704200778942,
+      "grid_index": 9
+    },
+    {
+      "position_px_at_reference": 720.4506262302378,
+      "slope": 0.012962533062800012,
+      "intercept": 708.65472114309,
+      "maximum_segment_length_px": 819.0738672427536,
+      "grid_index": 10
+    },
+    {
+      "position_px_at_reference": 781.844361207067,
+      "slope": 0.006545456045665725,
+      "intercept": 775.8879962055112,
+      "maximum_segment_length_px": 813.0153750083697,
+      "grid_index": 11
+    },
+    {
+      "position_px_at_reference": 844.0018315018315,
+      "slope": 0.003663003663003663,
+      "intercept": 840.6684981684981,
+      "maximum_segment_length_px": 819.0054944870639,
+      "grid_index": 12
+    },
+    {
+      "position_px_at_reference": 905.1297904956566,
+      "slope": 0.0,
+      "intercept": 905.1297904956566,
+      "maximum_segment_length_px": 819.0,
+      "grid_index": 13
+    },
+    {
+      "position_px_at_reference": 966.998778998779,
+      "slope": -0.002442002442002442,
+      "intercept": 969.2210012210011,
+      "maximum_segment_length_px": 819.0024419988014,
+      "grid_index": 14
+    },
+    {
+      "position_px_at_reference": 1027.828851805801,
+      "slope": -0.005006832247714981,
+      "intercept": 1032.3850691512216,
+      "maximum_segment_length_px": 819.0152623730525,
+      "grid_index": 15
+    },
+    {
+      "position_px_at_reference": 1088.1985353788677,
+      "slope": -0.009764035801772535,
+      "intercept": 1097.0838079584805,
+      "maximum_segment_length_px": 819.0390711071115,
+      "grid_index": 16
+    },
+    {
+      "position_px_at_reference": 1148.2816707148363,
+      "slope": -0.014145145137909295,
+      "intercept": 1161.1537527903338,
+      "maximum_segment_length_px": 819.0879073701431,
+      "grid_index": 17
+    },
+    {
+      "position_px_at_reference": 1209.0208653990358,
+      "slope": -0.01878916167998199,
+      "intercept": 1226.1190025278192,
+      "maximum_segment_length_px": 794.1234161010491,
+      "grid_index": 18
+    },
+    {
+      "position_px_at_reference": 1269.5615356306707,
+      "slope": -0.021794872853630413,
+      "intercept": 1289.3948699274747,
+      "maximum_segment_length_px": 818.1980200416034,
+      "grid_index": 19
+    },
+    {
+      "position_px_at_reference": 1329.82598875546,
+      "slope": -0.027439036966200845,
+      "intercept": 1354.795512394703,
+      "maximum_segment_length_px": 819.322891172949,
+      "grid_index": 20
+    },
+    {
+      "position_px_at_reference": 1391.4562499999997,
+      "slope": -0.035416666666666666,
+      "intercept": 1423.6854166666667,
+      "maximum_segment_length_px": 480.30094732365455,
+      "grid_index": 21
+    },
+    {
+      "position_px_at_reference": 1627.8519034053322,
+      "slope": -0.05501817405410609,
+      "intercept": 1677.9184417945685,
+      "maximum_segment_length_px": 684.0014619867417,
+      "grid_index": 25
+    }
+  ],
+  "limitations": [
+    "Valid only for geometry lying in the graph-paper plane.",
+    "Pencil tracing width and tracing fidelity are separate uncertainties.",
+    "Raised hardware dimensions remain subject to parallax."
+  ]
+}

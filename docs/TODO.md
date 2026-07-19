@@ -9,7 +9,7 @@
 - [x] Visually inspect the shoe-only derivative against plan and oblique renders.
 - [x] Register and segment the base-plate scan from the wooden desk scene.
 - [x] Visually inspect the base-plate derivative against plan and oblique renders.
-- [ ] Rectify the graph-paper reference images at 5.08 mm per square.
+- [x] Rectify the graph-paper reference images at 5.08 mm per square.
 - [ ] Cross-check scan scale against rectified outer dimensions and hole spacing.
 - [ ] Verify mast-shoe OBJ units and scale with SH-001, SH-004, and SH-005.
 - [ ] Obtain all `REQUIRED` mast-shoe measurements in `measurements.md`.

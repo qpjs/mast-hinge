@@ -117,8 +117,9 @@ suffer parallax even when the background grid is calibrated.
 **Alternatives considered:** Ignore the grid; count pixels without rectification;
 use the photographed ruler as the only scale.
 
-**Status:** Accepted for planar tracings and hole patterns. Direct measurements
-remain required for thickness, height, and other out-of-plane features.
+**Status:** Accepted and implemented for `IMG_4199.JPEG` and `IMG_4200.JPEG`.
+The QA overlays were visually reviewed. Direct measurements remain required for
+thickness, height, and other out-of-plane features.
 
 ## Decision 009 - Segment the base plate from the wooden desk
 

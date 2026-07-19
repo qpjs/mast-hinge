@@ -16,7 +16,9 @@ notes when an instrument reads inches.
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| RC-001 | Graph-paper pitch | MEASURED | 5.08 mm/square | Not supplied | User statement: 5 squares/inch | Applies to the supplied graph-paper images. Perspective rectification is still required. |
+| RC-001 | Graph-paper pitch | MEASURED | 5.08 mm/square | Not supplied | User statement: 5 squares/inch | Applies to the supplied graph-paper images. |
+| RC-002 | Mast-shoe tracing planar rectification | VERIFIED | 0.097 mm median grid residual | 0.395 mm maximum inlier residual | `analysis/rectify_graph_photo.py`; 273/322 RANSAC inliers | Applies only to geometry in the graph-paper plane in `IMG_4199.JPEG`. |
+| RC-003 | Base-plate tracing planar rectification | VERIFIED | 0.093 mm median grid residual | 0.397 mm maximum inlier residual | `analysis/rectify_graph_photo.py`; 832/841 RANSAC inliers | Applies only to geometry in the graph-paper plane in `IMG_4200.JPEG`. |
 
 ## Coordinate datum measurements
 

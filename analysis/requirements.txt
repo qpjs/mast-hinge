@@ -1,0 +1,4 @@
+numpy>=2,<3
+Pillow>=11,<12
+opencv-python-headless>=4.10,<6
+
