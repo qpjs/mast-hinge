@@ -11,3 +11,29 @@ with the processing command and source commit recorded here or in the design log
 The OBJ format does not declare engineering units. No fabrication dimension may
 be taken from this scan until scale is verified against the physical part.
 
+## Processed derivative
+
+Run from the repository root:
+
+```powershell
+py -3 analysis\inspect_shoe_scan.py `
+  --obj reference\scans\Mast_Shoe\raw\Mast_Shoe.obj `
+  --texture reference\scans\Mast_Shoe\raw\tex_u1_v1_diffuse.jpg `
+  --output-dir reference\scans\Mast_Shoe\processed
+```
+
+The script classifies green-textured faces, robustly fits the paper plane, and
+keeps the raised connected surface containing the maximum plane residual. The
+default clearance is a named ratio of the scene height range.
+
+Current output:
+
+- Raw scene: 295,831 vertices and 591,760 triangular faces.
+- Shoe reference surface: 62,425 vertices and 123,980 triangular faces.
+- Shoe raw-coordinate extents: `0.2336661 x 0.0932267 x 0.3823640` in scan
+  X/Y/Z order. These are not millimeters and are not approved dimensions.
+- `segmentation_report.json` records source hashes and settings.
+- `segmentation_preview.png` verifies the plan boundary against the texture.
+- `segmentation_oblique.png` verifies the pocket, rim, walls, gap, and holes.
+- `Mast_Shoe_segmented_open_surface.obj` is not watertight and has no verified
+  engineering scale.

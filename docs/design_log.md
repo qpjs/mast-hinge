@@ -85,3 +85,53 @@ datums.
 rectangular bounding box; delete the paper from the raw source file.
 
 **Status:** Accepted.
+
+## Decision 007 - Segment the shoe by a paper-plane superlevel component
+
+**Decision:** Classify green-textured faces, robustly fit the local paper plane,
+and retain the connected surface containing the maximum positive plane residual
+above a named clearance. Preserve UV coordinates and render both plan and
+oblique QA views.
+
+**Reason:** The shoe and paper are part of one connected scan, so connected-body
+separation alone fails. Texture classification locates the paper, while a seeded
+height component prevents unrelated raised scene geometry from entering the
+shoe derivative.
+
+**Alternatives considered:** Whole-scene bounding box; topology-only component
+split; color-only deletion; manual destructive trimming of the raw OBJ.
+
+**Status:** Accepted for reference-surface extraction. The result remains
+unscaled, open, and prohibited as direct fabrication geometry.
+
+## Decision 008 - Calibrate graph-paper references at five squares per inch
+
+**Decision:** Use a nominal pitch of `0.200 in = 5.08 mm` per small square for the
+supplied graph-paper images. Rectify the photographed paper plane before taking
+measurements and report line-selection and fit uncertainty.
+
+**Reason:** The user identified the paper scale. Rectification is required because
+pixel spacing varies with perspective, and dimensions of raised objects still
+suffer parallax even when the background grid is calibrated.
+
+**Alternatives considered:** Ignore the grid; count pixels without rectification;
+use the photographed ruler as the only scale.
+
+**Status:** Accepted for planar tracings and hole patterns. Direct measurements
+remain required for thickness, height, and other out-of-plane features.
+
+## Decision 009 - Segment the base plate from the wooden desk
+
+**Decision:** Classify wood-textured, near-horizontal faces, robustly fit the desk
+plane, and retain the raised connected component containing the maximum positive
+desk-plane offset. Exclude the synthetic closure cap from QA rendering.
+
+**Reason:** The plate and desk are one connected reconstruction. Texture separates
+the reddish wood from the painted/rusted plate, while the plane-offset component
+preserves the plate face, edge, and six holes without admitting desk geometry.
+
+**Alternatives considered:** Whole-scene conversion; color-only deletion;
+manual destructive trimming; use of the synthetic cap as a physical surface.
+
+**Status:** Accepted for reference-surface extraction. The result remains
+unscaled, open, and prohibited as direct fabrication geometry.

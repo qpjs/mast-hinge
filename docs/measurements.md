@@ -12,6 +12,12 @@
 All dimensions are recorded in millimeters. Preserve the source reading in the
 notes when an instrument reads inches.
 
+## Reference calibration
+
+| ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
+|---|---|---:|---:|---:|---|---|
+| RC-001 | Graph-paper pitch | MEASURED | 5.08 mm/square | Not supplied | User statement: 5 squares/inch | Applies to the supplied graph-paper images. Perspective rectification is still required. |
+
 ## Coordinate datum measurements
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
@@ -43,7 +49,7 @@ physical dimensions.
 | SH-011 | Opening/gap width and endpoint positions | REQUIRED | | | Caliper/CMM | X/Y relative to hole midpoint. |
 | SH-012 | Draft/taper and major casting radii | REQUIRED | | | CMM/scan cross-sections | Needed for parametric casting surfaces. |
 | SH-013 | OBJ scale check dimensions | REQUIRED | | | Compare mesh to SH-001, SH-004, SH-005 | At least three non-collinear checks. |
-| SH-014 | Shoe/background segmentation review | REQUIRED | | | Mesh + diffuse texture | Confirm no green-paper faces remain and no shoe faces were discarded. |
+| SH-014 | Shoe/background segmentation review | VERIFIED | Shoe isolated | N/A | `analysis/inspect_shoe_scan.py`; plan and oblique QA renders | Paper geometry excluded. Derivative is an open surface at the fitted paper plane. |
 
 ## Tabernacle - fabricated welded assembly
 
@@ -80,6 +86,7 @@ Cosmetic weld beads are excluded from Revision A.
 | DM-007 | Two shoe-hole diameters | REQUIRED | | | Pin gauges/caliper | If present in this plate. |
 | DM-008 | Two shoe-hole center coordinates | REQUIRED | | | CMM or edge distances | X/Y about project origin. |
 | DM-009 | Countersink/counterbore details | REQUIRED | | | Depth/angle gauges | Both faces; `N/A` if none. |
+| DM-010 | Plate/wood scene segmentation review | VERIFIED | Plate isolated | N/A | `analysis/inspect_base_plate_scan.py`; plan and oblique QA renders | Desk geometry excluded. Derivative is an open surface at the fitted desk plane. |
 
 ## Mast heel
 

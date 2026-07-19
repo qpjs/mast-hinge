@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+
+# Local image-analysis overlays; final calibrated derivatives use distinct names.
+reference/photos/processed/*_coordinates.jpg
+reference/photos/processed/*_rectified.jpg
+reference/scans/Base_Plate/processed/height_threshold_preview.png
+reference/scans/Base_Plate/processed/scene_plan_preview.png

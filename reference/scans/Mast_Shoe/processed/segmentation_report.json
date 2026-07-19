@@ -1,0 +1,72 @@
+{
+  "status": "REFERENCE_ONLY_UNSCALED_OPEN_SURFACE",
+  "source": {
+    "obj": "reference\\scans\\Mast_Shoe\\raw\\Mast_Shoe.obj",
+    "obj_sha256": "dbe994a055476adfcae6d75dc5352e29f927b030dabdf5078401b599cc7501d0",
+    "texture": "reference\\scans\\Mast_Shoe\\raw\\tex_u1_v1_diffuse.jpg",
+    "texture_sha256": "97a100e8d181dfaede6d2057408274f25dfded592c924716d2612d53acd0b608"
+  },
+  "scene": {
+    "units": "undeclared_obj_units",
+    "vertex_count": 295831,
+    "face_count": 591760,
+    "bounds": {
+      "minimum": [
+        -0.656366,
+        -0.0524514,
+        -0.391912
+      ],
+      "maximum": [
+        0.656366,
+        0.0524514,
+        0.391912
+      ],
+      "size": [
+        1.312732,
+        0.1049028,
+        0.783824
+      ]
+    }
+  },
+  "paper_detection": {
+    "green_red_ratio": 1.12,
+    "green_blue_ratio": 1.08,
+    "green_minimum": 70.0,
+    "paper_face_count": 361540,
+    "plane_inlier_count": 352714,
+    "plane_equation": "y = a*x + b*z + c",
+    "plane_coefficients_a_b_c": [
+      0.0011910949566386077,
+      0.004126951010403154,
+      -0.03927976085839297
+    ],
+    "inlier_residual_mad_raw": 0.0011636479183589378
+  },
+  "segmentation": {
+    "method": "seed_connected_component_above_fitted_paper_plane",
+    "seed_face": 210273,
+    "clearance_ratio": 0.01,
+    "clearance_raw": 0.0010617413301231113,
+    "selected_vertex_count": 62425,
+    "selected_face_count": 123980,
+    "bounds_raw": {
+      "minimum": [
+        -0.0801121,
+        -0.0407753,
+        -0.253728
+      ],
+      "maximum": [
+        0.153554,
+        0.0524514,
+        0.128636
+      ],
+      "size": [
+        0.2336661,
+        0.0932267,
+        0.38236400000000004
+      ]
+    },
+    "watertight": false,
+    "scale_verified": false
+  }
+}

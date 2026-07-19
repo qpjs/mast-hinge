@@ -10,9 +10,12 @@ to be connected after raising, using its normal final adjustment travel.
 
 Phase 1 is active. No replacement hinge geometry is authorized yet.
 
-The current source package includes photographs, tracings, and a mast-shoe scan.
-Photographic dimensions and dimensions from the earlier concept macro are not
-accepted as fabrication dimensions unless independently verified and entered in
+The current source package includes photographs, graph-paper tracings, a
+mast-shoe scene scan, and a base-plate scene scan. The shoe and base plate have
+been separated from their capture backgrounds as unscaled, open reference
+surfaces. The graph-paper pitch is verified at five squares per inch. Raw OBJ
+coordinates and dimensions from the earlier concept macro are not accepted as
+fabrication dimensions unless independently verified and entered in
 `docs/measurements.md`.
 
 ## Coordinate system
@@ -54,4 +57,3 @@ before CAD placement is released.
 Each released revision requires native `FCStd`, STEP, DXF where applicable, a
 PDF drawing, a rendered image, and an updated design log. Fabrication exports
 remain empty until a part passes its phase review.
-
