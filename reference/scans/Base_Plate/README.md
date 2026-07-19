@@ -73,7 +73,9 @@ py -3 analysis\check_base_plate_measurements.py `
   --hole-width-spacing-in 4
 ```
 
-The two pairs in each direction are retained separately. The analysis does not
+The measurements used a ruler with 1/16 in graduations and all reported hole
+spacings are center-to-center. The two pairs in each direction are retained
+separately. The analysis does not
 assume a symmetric pattern, assign coordinates about the project origin, or
 select a uniform scale. See
 `measurement_checks/physical_dimension_crosscheck.json` for the complete

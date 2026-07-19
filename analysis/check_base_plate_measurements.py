@@ -145,7 +145,7 @@ def main() -> None:
     all_scales = list(candidate_scales.values())
 
     report = {
-        "status": "REPORTED_PHYSICAL_MEASUREMENTS_METHOD_UNCERTAINTY_PENDING",
+        "status": "REPORTED_PHYSICAL_MEASUREMENTS_UNCERTAINTY_PENDING",
         "source": {
             "registration_report": str(args.registration_report),
             "registration_report_sha256": file_sha256(args.registration_report),
@@ -154,6 +154,9 @@ def main() -> None:
             "segmented_mesh": str(args.mesh),
             "segmented_mesh_sha256": file_sha256(args.mesh),
             "measurement_source": "user statement dated 2026-07-18",
+            "measurement_instrument": "ruler",
+            "minimum_graduation_in": 0.0625,
+            "hole_spacing_convention": "center-to-center unless otherwise stated",
         },
         "reported_measurements": {
             name: dimension(value) for name, value in reported_groups.items()
@@ -184,8 +187,9 @@ def main() -> None:
         * 100.0,
         "disposition": "NO_CONSENSUS_SCALE_SELECTED",
         "limitations": [
-            "Measurement instrument, resolution, and uncertainty were not supplied.",
-            "Outer-hole spacings are provisionally interpreted as center-to-center.",
+            "Measurements used a ruler with 1/16 in minimum graduation.",
+            "Reading uncertainty and endpoint repeatability were not supplied.",
+            "Outer-hole spacings are confirmed center-to-center.",
             "Overall endpoints and boat-axis orientation require confirmation.",
             "Scan envelopes include rough edges and reconstruction error.",
             "Desk-plane-to-top-face height may include vertical scan distortion.",

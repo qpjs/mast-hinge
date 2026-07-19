@@ -1,9 +1,12 @@
 {
-  "status": "REPORTED_PHYSICAL_MEASUREMENTS_METHOD_UNCERTAINTY_PENDING",
+  "status": "REPORTED_PHYSICAL_MEASUREMENTS_UNCERTAINTY_PENDING",
   "source": {
     "registration_report": "reference\\scans\\Mast_Shoe\\registered\\planar_registration_report.json",
     "registration_report_sha256": "24fc96a287fc437552cda8c328d1aacf86fdda7d4c4ac01342d0068311a30639",
-    "measurement_source": "user statement dated 2026-07-18"
+    "measurement_source": "user statement dated 2026-07-18",
+    "measurement_instrument": "ruler",
+    "minimum_graduation_in": 0.0625,
+    "hole_spacing_convention": "center-to-center unless otherwise stated"
   },
   "reported_measurements": {
     "mounting_hole_center_spacing": {
@@ -115,7 +118,8 @@
   },
   "disposition": "NO_CONSENSUS_SCALE_SELECTED",
   "limitations": [
-    "Measurement instrument, resolution, and uncertainty were not supplied.",
+    "Measurements used a ruler with 1/16 in minimum graduation.",
+    "Reading uncertainty and endpoint repeatability were not supplied.",
     "Scan envelopes include rough casting edges and reconstruction error.",
     "The three scale candidates disagree beyond the graph-fit residual.",
     "No candidate may be used as a fabrication scale until resolved."

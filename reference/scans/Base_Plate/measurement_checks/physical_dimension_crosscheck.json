@@ -1,5 +1,5 @@
 {
-  "status": "REPORTED_PHYSICAL_MEASUREMENTS_METHOD_UNCERTAINTY_PENDING",
+  "status": "REPORTED_PHYSICAL_MEASUREMENTS_UNCERTAINTY_PENDING",
   "source": {
     "registration_report": "reference\\scans\\Base_Plate\\registered\\planar_registration_report.json",
     "registration_report_sha256": "b094bb5619d111c7d72b86231c12e5d65d8c97ff17cafbe2d5ef9dedf7746264",
@@ -7,7 +7,10 @@
     "segmentation_report_sha256": "499ec0db01bb82c9bd54d03789c403225fc38d2ba2ae5f57369b481c626fc63b",
     "segmented_mesh": "reference\\scans\\Base_Plate\\processed\\Base_Plate_segmented_open_surface.obj",
     "segmented_mesh_sha256": "87a431eeebadba8ee09b6f9d6a79111827a88b115294f526574c68de8e75d301",
-    "measurement_source": "user statement dated 2026-07-18"
+    "measurement_source": "user statement dated 2026-07-18",
+    "measurement_instrument": "ruler",
+    "minimum_graduation_in": 0.0625,
+    "hole_spacing_convention": "center-to-center unless otherwise stated"
   },
   "reported_measurements": {
     "overall_length": {
@@ -82,8 +85,9 @@
   "all_candidate_scale_spread_percent_of_minimum": 15.216137040977905,
   "disposition": "NO_CONSENSUS_SCALE_SELECTED",
   "limitations": [
-    "Measurement instrument, resolution, and uncertainty were not supplied.",
-    "Outer-hole spacings are provisionally interpreted as center-to-center.",
+    "Measurements used a ruler with 1/16 in minimum graduation.",
+    "Reading uncertainty and endpoint repeatability were not supplied.",
+    "Outer-hole spacings are confirmed center-to-center.",
     "Overall endpoints and boat-axis orientation require confirmation.",
     "Scan envelopes include rough edges and reconstruction error.",
     "Desk-plane-to-top-face height may include vertical scan distortion.",

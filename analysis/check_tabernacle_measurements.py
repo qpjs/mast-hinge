@@ -37,6 +37,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--side-height-in", type=float, required=True)
     parser.add_argument("--plate-thickness-in", type=float, required=True)
     parser.add_argument("--shared-hole-spacing-in", type=float, required=True)
+    parser.add_argument("--slot-length-in", type=float, required=True)
     parser.add_argument("--inference-report", type=Path, default=INFERENCE_PATH)
     parser.add_argument("--output", type=Path, default=OUTPUT_PATH)
     return parser.parse_args()
@@ -50,6 +51,7 @@ def main() -> None:
         "side_height_above_base_top": args.side_height_in,
         "plate_thickness": args.plate_thickness_in,
         "shared_mounting_hole_spacing": args.shared_hole_spacing_in,
+        "side_slot_length": args.slot_length_in,
     }
     if any(value <= 0.0 for value in reported_groups.values()):
         raise ValueError("All supplied dimensions must be positive.")
@@ -81,6 +83,12 @@ def main() -> None:
         "shared_mounting_hole_spacing": scale[
             "tabernacle_mounting_hole_spacing_raw"
         ],
+        "negative_OBJ_Z_side_slot_length": inference["inferred_slots"][
+            "negative_OBJ_Z_plate"
+        ]["overall_length"]["raw_scan_units"],
+        "positive_OBJ_Z_side_slot_length": inference["inferred_slots"][
+            "positive_OBJ_Z_plate"
+        ]["overall_length"]["raw_scan_units"],
     }
     reported_feature_values = {
         "overall_length": reported_groups["overall_length"],
@@ -98,6 +106,8 @@ def main() -> None:
         "shared_mounting_hole_spacing": reported_groups[
             "shared_mounting_hole_spacing"
         ],
+        "negative_OBJ_Z_side_slot_length": reported_groups["side_slot_length"],
+        "positive_OBJ_Z_side_slot_length": reported_groups["side_slot_length"],
     }
     candidate_scales = {
         name: reported_feature_values[name] / raw_value
@@ -106,12 +116,15 @@ def main() -> None:
     scale_values = list(candidate_scales.values())
 
     report = {
-        "status": "REPORTED_PHYSICAL_MEASUREMENTS_METHOD_UNCERTAINTY_PENDING",
+        "status": "REPORTED_PHYSICAL_MEASUREMENTS_UNCERTAINTY_PENDING",
         "source": {
             "inference_report": str(args.inference_report),
             "inference_report_sha256": file_sha256(args.inference_report),
             "measurement_source": "user statements dated 2026-07-18",
             "shared_hole_spacing_source": "reported mast-shoe measurement",
+            "measurement_instrument": "ruler",
+            "minimum_graduation_in": 0.0625,
+            "hole_spacing_convention": "center-to-center unless otherwise stated",
         },
         "reported_measurements": {
             name: dimension(value) for name, value in reported_groups.items()
@@ -133,21 +146,24 @@ def main() -> None:
         )
         * 100.0,
         "disposition": "NO_CONSENSUS_SCALE_SELECTED",
-        "excluded_reported_slot_observations": {
+        "confirmed_reported_slot_observations": {
             "distance_from_front_on_center_in": 2.375,
-            "height_of_side_slots_in": 4.75,
+            "overall_slot_length_in": 3.75,
+        },
+        "unresolved_reported_slot_observation": {
             "lower_part_from_top_of_base_in": 4.375,
             "reason": (
-                "Vertical meanings are ambiguous; treating 4.75 in as slot length "
-                "and 4.375 in as lower-edge height exceeds the 8.125 in side height."
+                "Confirm that this is the lower end of the opening before deriving "
+                "slot center or upper-edge height."
             ),
         },
         "limitations": [
-            "Measurement instrument, resolution, and uncertainty were not supplied.",
+            "Measurements used a ruler with 1/16 in minimum graduation.",
+            "Reading uncertainty and endpoint repeatability were not supplied.",
             "Plate thickness is provisionally applied to the base and both sides.",
             "Shared hole spacing comes from the shoe, not a direct tabernacle reading.",
             "Overall long/short axes are not yet assigned to boat coordinates.",
-            "Slot observations are excluded until their vertical meanings are clarified.",
+            "Slot length is fitted; slot vertical position remains excluded.",
             "No candidate may be used as a fabrication scale until resolved.",
         ],
     }

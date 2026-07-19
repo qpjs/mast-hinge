@@ -311,3 +311,40 @@ slot width from the difference between the two vertical statements.
 
 **Status:** Awaiting clarification. The envelope, plate thickness, and side
 height remain usable as reported scale checks; slot CAD remains blocked.
+
+## Decision 019 - Correct and independently check the tabernacle slot length
+
+**Decision:** Supersede the initial 4 3/4 in slot statement with the user's
+confirmed 3 3/4 in overall slot length. Apply it as a common reported value to
+both scan slots for independent scale checks. Do not yet combine it with the
+4 3/8 in vertical-position statement.
+
+**Reason:** The user explicitly identified the corrected feature and value. The
+two reconstructed slot lengths imply `39.73393` and `39.26301 in/raw unit`,
+consistent with the side-height and shared-hole checks.
+
+**Alternatives considered:** Retain both lengths as competing observations;
+derive the correction without confirmation; assume the 4 3/8 in value is the
+lower edge and immediately calculate center and upper coordinates.
+
+**Status:** Slot length corrected and accepted as `REPORTED`. Confirm the
+4 3/8 in endpoint and side-specific equality before fabrication release.
+
+## Decision 020 - Apply the measurement method and center convention
+
+**Decision:** Record a ruler with 1/16 in minimum graduations as the measurement
+method. Treat all supplied distances between holes as center-to-center unless
+explicitly stated otherwise. This confirms the shoe's 2 in spacing and the base
+plate's 5 x 4 in corner-hole pattern.
+
+**Reason:** The user supplied both the instrument resolution and a global hole
+measurement convention. These remove method ambiguity while leaving operator,
+endpoint, and repeatability uncertainty explicit.
+
+**Alternatives considered:** Continue treating hole spans as ambiguous; assume
+the patterns are centered and assign coordinates at half the pair spacing;
+promote ruler measurements to shop-release values without closer inspection.
+
+**Status:** Accepted for reported measurement intake. Precision hole diameters,
+absolute coordinates, and bearing-interface dimensions still require caliper,
+pin-gauge, height-gauge, or CMM measurements as listed in the register.

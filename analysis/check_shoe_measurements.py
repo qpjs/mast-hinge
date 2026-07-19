@@ -87,13 +87,16 @@ def main() -> None:
         }
 
     report = {
-        "status": "REPORTED_PHYSICAL_MEASUREMENTS_METHOD_UNCERTAINTY_PENDING",
+        "status": "REPORTED_PHYSICAL_MEASUREMENTS_UNCERTAINTY_PENDING",
         "source": {
             "registration_report": str(args.registration_report),
             "registration_report_sha256": file_sha256(
                 args.registration_report
             ),
             "measurement_source": "user statement dated 2026-07-18",
+            "measurement_instrument": "ruler",
+            "minimum_graduation_in": 0.0625,
+            "hole_spacing_convention": "center-to-center unless otherwise stated",
         },
         "reported_measurements": {
             name: dimension(value) for name, value in supplied.items()
@@ -113,7 +116,8 @@ def main() -> None:
         "projections_from_each_candidate_scale": projections,
         "disposition": "NO_CONSENSUS_SCALE_SELECTED",
         "limitations": [
-            "Measurement instrument, resolution, and uncertainty were not supplied.",
+            "Measurements used a ruler with 1/16 in minimum graduation.",
+            "Reading uncertainty and endpoint repeatability were not supplied.",
             "Scan envelopes include rough casting edges and reconstruction error.",
             "The three scale candidates disagree beyond the graph-fit residual.",
             "No candidate may be used as a fabrication scale until resolved.",

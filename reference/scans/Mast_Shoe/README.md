@@ -68,8 +68,8 @@ py -3 analysis\check_shoe_measurements.py `
 ```
 
 The resulting candidates are intentionally not averaged. Their spread measures
-2.78% of the minimum candidate scale, before accounting for the as-yet-unknown
-physical measurement uncertainty. See
+2.78% of the minimum candidate scale. The measurements used a ruler with 1/16
+in graduations; endpoint and repeatability uncertainty remain additional. See
 `measurement_checks/physical_dimension_crosscheck.json` for raw features,
 inch/millimeter results, and residual projections.
 

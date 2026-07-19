@@ -18,18 +18,20 @@
 - [ ] Verify mast-shoe OBJ units and scale with SH-001, SH-004, and SH-005.
 - [x] Record and cross-check the first user-reported physical shoe dimensions.
 - [ ] Resolve the 2.78% spread among the three physical shoe scale checks.
-- [ ] Clarify the shoe measurement method and the reported 3/4 in wall feature.
+- [x] Record the 1/16 in ruler measurement method and center-to-center convention.
+- [ ] Clarify the reported shoe 3/4 in wall feature.
 - [ ] Obtain all `REQUIRED` mast-shoe measurements in `measurements.md`.
 - [ ] Build and verify `cad/Shoe.FCStd` as a parametric casting model.
 - [ ] Obtain all `REQUIRED` tabernacle measurements.
 - [x] Record and cross-check the first user-reported tabernacle dimensions.
-- [ ] Clarify the meanings of the 4 3/4 and 4 3/8 in tabernacle slot measurements.
+- [x] Correct the reported tabernacle slot length to 3 3/4 in.
+- [ ] Confirm that the 4 3/8 in tabernacle value locates the slot's lower end.
 - [ ] Verify tabernacle OBJ scale against direct hole spacing and overall dimensions.
 - [ ] Obtain a two-axis calibrated side-plate profile to replace `IMG_4198`.
 - [ ] Build and verify `cad/Tabernacle.FCStd` as a fabricated assembly.
 - [ ] Obtain all `REQUIRED` deck-mount measurements.
 - [x] Record and cross-check the first user-reported base-plate dimensions.
-- [ ] Confirm whether the reported 5 x 4 in corner-hole pattern is center-to-center.
+- [x] Confirm the reported 5 x 4 in corner-hole pattern is center-to-center.
 - [ ] Build and verify `cad/DeckMount.FCStd`.
 - [ ] Identify and survey the mast heel.
 - [ ] Build and verify `cad/MastHeel.FCStd`.

@@ -80,13 +80,15 @@ py -3 analysis\check_tabernacle_measurements.py `
   --overall-width-in 4.125 `
   --side-height-in 8.125 `
   --plate-thickness-in 0.25 `
-  --shared-hole-spacing-in 2
+  --shared-hole-spacing-in 2 `
+  --slot-length-in 3.75
 ```
 
 The 2 3/8 in slot center offset from the front edge is preserved but not fitted
-because scan fore/aft orientation is not assigned. The reported 4 3/4 in slot
-height and 4 3/8 in lower position are also excluded until their vertical
-meanings are clarified. The current non-slot candidates span
+because scan fore/aft orientation is not assigned. The corrected 3 3/4 in slot
+length is fitted independently to both scan slots, producing `39.73393` and
+`39.26301 in/raw unit`. The 4 3/8 in lower position is excluded until its
+referenced endpoint is confirmed. The current candidates span
 `37.08338-41.51250 in/raw unit`. The side height implies `39.22819`, and the
 shared 2 in hole spacing implies `39.67388 in/raw unit`; no consensus scale is
 selected.
