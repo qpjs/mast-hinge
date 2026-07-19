@@ -1,0 +1,118 @@
+{
+  "status": "REFERENCE_ONLY_TRACE_REGISTERED_UNVERIFIED_SCALE",
+  "part": "shoe",
+  "source": {
+    "segmented_mesh": "reference\\scans\\Mast_Shoe\\processed\\Mast_Shoe_segmented_open_surface.obj",
+    "segmented_mesh_sha256": "0f67e8d73e56d3db2d9028d02f73e47ded0586fb402a48ab676249cdda777dd3",
+    "rectified_tracing": "reference\\photos\\calibrated\\Mast_Shoe\\IMG_4199_rectified.png",
+    "rectified_tracing_sha256": "0f1aac3da3b81f5f113f8f9fe5752c327f5b202021d862c4e7107fc09fd33156",
+    "calibration": "reference\\photos\\calibrated\\Mast_Shoe\\IMG_4199_calibration.json",
+    "calibration_sha256": "b42a4d758b6b5e8dbca4382d7f391dfa434f0f1518aea0572e68060dbc2b39c1"
+  },
+  "trace_detection": {
+    "method": "seeded_multi-threshold_Hough_circle_median",
+    "pixel_size_mm": 0.042333333333333334,
+    "landmarks": {
+      "upper_mount": {
+        "center_x_px": 1106.5,
+        "center_y_px": 1068.5,
+        "median_radius_px": 86.0,
+        "detection_run_count": 5,
+        "maximum_center_spread_px": 0.0
+      },
+      "lower_mount": {
+        "center_x_px": 1124.5,
+        "center_y_px": 2284.5,
+        "median_radius_px": 74.9000015258789,
+        "detection_run_count": 5,
+        "maximum_center_spread_px": 0.0
+      }
+    }
+  },
+  "mesh_projection": {
+    "projection_axes": [
+      "OBJ_X",
+      "OBJ_Z"
+    ],
+    "projection_resolution_px": 5000,
+    "bounds": {
+      "minimum_x_z_raw": [
+        -0.0801121,
+        -0.253728
+      ],
+      "maximum_x_z_raw": [
+        0.153554,
+        0.128636
+      ],
+      "size_x_z_raw": [
+        0.2336661,
+        0.38236400000000004
+      ]
+    },
+    "selected_enclosed_components": [
+      {
+        "area_px": 74263,
+        "center_x_raw": 0.027585814032624598,
+        "center_z_raw": 0.03242830051315998
+      },
+      {
+        "area_px": 56026,
+        "center_x_raw": 0.04118138542179704,
+        "center_z_raw": -0.13567111329791165
+      }
+    ],
+    "ordered_hole_centers_raw": {
+      "upper_mount": [
+        0.027585814032624598,
+        0.03242830051315998
+      ],
+      "lower_mount": [
+        0.04118138542179704,
+        -0.13567111329791165
+      ]
+    }
+  },
+  "registration": {
+    "fit_landmarks": [
+      "upper_mount",
+      "lower_mount"
+    ],
+    "transform_orientation": "reflection",
+    "similarity_matrix_raw_x_z_to_rectified_px": [
+      [
+        7195.407873797154,
+        474.8718607201074,
+        892.609529099874
+      ],
+      [
+        474.8718607201074,
+        -7195.407873797154,
+        1288.7351220070996
+      ]
+    ],
+    "uniform_scale_mm_per_raw_unit": 305.2682402195762,
+    "landmark_residuals_mm": {
+      "upper_mount": 2.887645678129047e-14,
+      "lower_mount": 1.925097118752698e-14
+    },
+    "maximum_landmark_residual_mm": 2.887645678129047e-14,
+    "scaled_scan_plan_bounds_mm": [
+      71.33083914597152,
+      116.72358540331805
+    ]
+  },
+  "pair_measurements": {
+    "upper_mount__to__lower_mount": {
+      "trace_distance_mm": 51.482972827053324,
+      "mesh_distance_raw": 0.16864831005682798,
+      "implied_scale_mm_per_raw_unit": 305.26824021957617
+    }
+  },
+  "limitations": [
+    "Pencil circles and outlines are traced references, not hole gauges.",
+    "The graph calibration residual does not include tracing error.",
+    "No OBJ unit is assumed; the reported factor is a fitted scale only.",
+    "Physical hole spacing and two overall dimensions remain required.",
+    "The scan is open and may contain local photogrammetry distortion."
+  ]
+}

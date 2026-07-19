@@ -136,3 +136,24 @@ manual destructive trimming; use of the synthetic cap as a physical surface.
 
 **Status:** Accepted for reference-surface extraction. The result remains
 unscaled, open, and prohibited as direct fabrication geometry.
+
+## Decision 010 - Register scan plans by corresponding through holes
+
+**Decision:** Fit a uniform two-dimensional similarity transform between each
+segmented OBJ plan projection and its calibrated pencil tracing. Use the two
+shoe mounting holes for the shoe. Use only the four outer holes for the base
+plate scale fit, while retaining the two small central holes as independent
+residual checks.
+
+**Reason:** Hole centers provide explicit correspondence without assuming OBJ
+units or nominal inch dimensions. Excluding the base plate's small central holes
+from the fit exposes, rather than conceals, their local disagreement with the
+tracing.
+
+**Alternatives considered:** Scale from the OBJ bounding box; fit all six base
+plate holes; assume meters; force the results to nominal fractional-inch values.
+
+**Status:** Accepted for reference-only scale assessment. The shoe outline and
+base-plate perimeter visually agree with the registered scan projections. The
+base-plate central-hole residual reaches 3.844 mm and remains unresolved. Direct
+physical hole spacing and overall dimensions are still required.

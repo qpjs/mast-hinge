@@ -37,3 +37,18 @@ Current output:
 - `segmentation_oblique.png` verifies the pocket, rim, walls, gap, and holes.
 - `Mast_Shoe_segmented_open_surface.obj` is not watertight and has no verified
   engineering scale.
+
+## Planar tracing registration
+
+Run from the repository root:
+
+```powershell
+py -3 analysis\register_planar_references.py --part shoe
+```
+
+The report and overlay under `registered/` fit the two projected scan holes to
+the pencil-circle centers in calibrated `IMG_4199`. The fitted factor is
+`305.268 mm/raw unit`; the resulting scan plan envelope is
+`71.331 x 116.724 mm`. The cyan scan perimeter visually follows the pencil
+outline. This is a reference-only scale assessment, not a verified OBJ unit or
+a released shoe dimension.

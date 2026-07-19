@@ -1,0 +1,258 @@
+{
+  "status": "REFERENCE_ONLY_TRACE_REGISTERED_UNVERIFIED_SCALE",
+  "part": "base_plate",
+  "source": {
+    "segmented_mesh": "reference\\scans\\Base_Plate\\processed\\Base_Plate_segmented_open_surface.obj",
+    "segmented_mesh_sha256": "87a431eeebadba8ee09b6f9d6a79111827a88b115294f526574c68de8e75d301",
+    "rectified_tracing": "reference\\photos\\calibrated\\Base_Plate\\IMG_4200_rectified.png",
+    "rectified_tracing_sha256": "7c2a7540d6e38e0e2713e30406a3edc99cbbef157e2b5ae37ae58f47f543618e",
+    "calibration": "reference\\photos\\calibrated\\Base_Plate\\IMG_4200_calibration.json",
+    "calibration_sha256": "5c92d48ced4c958df070b5e4cb8664632e8d0815e421b1be24683f1f5db05269"
+  },
+  "trace_detection": {
+    "method": "seeded_multi-threshold_Hough_circle_median",
+    "pixel_size_mm": 0.042333333333333334,
+    "landmarks": {
+      "outer_top_left": {
+        "center_x_px": 713.5,
+        "center_y_px": 725.5,
+        "median_radius_px": 72.69999694824219,
+        "detection_run_count": 4,
+        "maximum_center_spread_px": 4.0
+      },
+      "outer_bottom_left": {
+        "center_x_px": 706.5,
+        "center_y_px": 3150.5,
+        "median_radius_px": 77.0,
+        "detection_run_count": 4,
+        "maximum_center_spread_px": 5.656854249492381
+      },
+      "outer_top_right": {
+        "center_x_px": 3728.5,
+        "center_y_px": 769.5,
+        "median_radius_px": 71.19999694824219,
+        "detection_run_count": 5,
+        "maximum_center_spread_px": 7.615773105863909
+      },
+      "outer_bottom_right": {
+        "center_x_px": 3717.5,
+        "center_y_px": 3153.5,
+        "median_radius_px": 83.0999984741211,
+        "detection_run_count": 5,
+        "maximum_center_spread_px": 0.0
+      },
+      "inner_left": {
+        "center_x_px": 1696.5,
+        "center_y_px": 1945.5,
+        "median_radius_px": 41.599998474121094,
+        "detection_run_count": 5,
+        "maximum_center_spread_px": 1.4142135623730951
+      },
+      "inner_right": {
+        "center_x_px": 2914.5,
+        "center_y_px": 1897.5,
+        "median_radius_px": 60.70000076293945,
+        "detection_run_count": 5,
+        "maximum_center_spread_px": 6.082762530298219
+      }
+    }
+  },
+  "mesh_projection": {
+    "projection_axes": [
+      "OBJ_X",
+      "OBJ_Z"
+    ],
+    "projection_resolution_px": 5000,
+    "bounds": {
+      "minimum_x_z_raw": [
+        -0.0677795,
+        -0.080719
+      ],
+      "maximum_x_z_raw": [
+        0.0686493,
+        0.0786285
+      ],
+      "size_x_z_raw": [
+        0.13642880000000002,
+        0.1593475
+      ]
+    },
+    "selected_enclosed_components": [
+      {
+        "area_px": 45387,
+        "center_x_raw": -0.051332459039813164,
+        "center_z_raw": 0.06475441823381144
+      },
+      {
+        "area_px": 40201,
+        "center_x_raw": 0.050632874648279896,
+        "center_z_raw": 0.06373556102973808
+      },
+      {
+        "area_px": 37677,
+        "center_x_raw": -0.05265211658769276,
+        "center_z_raw": -0.06415163826805478
+      },
+      {
+        "area_px": 32887,
+        "center_x_raw": 0.05087164566348405,
+        "center_z_raw": -0.064761255158102
+      },
+      {
+        "area_px": 29523,
+        "center_x_raw": 0.0009856352503302551,
+        "center_z_raw": 0.029278327191325407
+      },
+      {
+        "area_px": 3405,
+        "center_x_raw": -0.0019108686305433359,
+        "center_z_raw": -0.021292060345227605
+      }
+    ],
+    "ordered_hole_centers_raw": {
+      "outer_top_left": [
+        -0.05265211658769276,
+        -0.06415163826805478
+      ],
+      "outer_bottom_left": [
+        0.05087164566348405,
+        -0.064761255158102
+      ],
+      "outer_top_right": [
+        -0.051332459039813164,
+        0.06475441823381144
+      ],
+      "outer_bottom_right": [
+        0.050632874648279896,
+        0.06373556102973808
+      ],
+      "inner_left": [
+        -0.0019108686305433359,
+        -0.021292060345227605
+      ],
+      "inner_right": [
+        0.0009856352503302551,
+        0.029278327191325407
+      ]
+    }
+  },
+  "registration": {
+    "fit_landmarks": [
+      "outer_top_left",
+      "outer_bottom_left",
+      "outer_top_right",
+      "outer_bottom_right"
+    ],
+    "transform_orientation": "reflection",
+    "similarity_matrix_raw_x_z_to_rectified_px": [
+      [
+        -13.48097488797153,
+        23407.588847329323,
+        2218.9664918181516
+      ],
+      [
+        23407.588847329323,
+        13.48097488797153,
+        1964.26445411118
+      ]
+    ],
+    "uniform_scale_mm_per_raw_unit": 990.9214255417428,
+    "landmark_residuals_mm": {
+      "outer_top_left": 0.3000031456460431,
+      "outer_bottom_left": 0.23381890423191043,
+      "outer_top_right": 0.3853042811845898,
+      "outer_bottom_right": 0.3379166336319087,
+      "inner_left": 1.5085023768865333,
+      "inner_right": 3.8441423906677143
+    },
+    "maximum_landmark_residual_mm": 3.8441423906677143,
+    "scaled_scan_plan_bounds_mm": [
+      135.19022098094933,
+      157.90085185651287
+    ]
+  },
+  "pair_measurements": {
+    "outer_top_left__to__outer_bottom_left": {
+      "trace_distance_mm": 102.6587610300369,
+      "mesh_distance_raw": 0.10352555715083504,
+      "implied_scale_mm_per_raw_unit": 991.627225733881
+    },
+    "outer_top_left__to__outer_top_right": {
+      "trace_distance_mm": 127.64859087397366,
+      "mesh_distance_raw": 0.12891281122877585,
+      "implied_scale_mm_per_raw_unit": 990.1932139812029
+    },
+    "outer_top_left__to__outer_bottom_right": {
+      "trace_distance_mm": 163.51410975475142,
+      "mesh_distance_raw": 0.16438651148694755,
+      "implied_scale_mm_per_raw_unit": 994.6929846962206
+    },
+    "outer_top_left__to__inner_left": {
+      "trace_distance_mm": 66.32552624157778,
+      "mesh_distance_raw": 0.06642000951499341,
+      "implied_scale_mm_per_raw_unit": 998.577487806678
+    },
+    "outer_top_left__to__inner_right": {
+      "trace_distance_mm": 105.56192498823722,
+      "mesh_distance_raw": 0.10773192130458974,
+      "implied_scale_mm_per_raw_unit": 979.8574434571041
+    },
+    "outer_bottom_left__to__outer_top_right": {
+      "trace_distance_mm": 162.86863561540088,
+      "mesh_distance_raw": 0.16498481345979496,
+      "implied_scale_mm_per_raw_unit": 987.1734991844581
+    },
+    "outer_bottom_left__to__outer_bottom_right": {
+      "trace_distance_mm": 127.46572993466825,
+      "mesh_distance_raw": 0.1284970380281556,
+      "implied_scale_mm_per_raw_unit": 991.9740710812231
+    },
+    "outer_bottom_left__to__inner_left": {
+      "trace_distance_mm": 66.01998361186642,
+      "mesh_distance_raw": 0.06837810112074502,
+      "implied_scale_mm_per_raw_unit": 965.5135566763614
+    },
+    "outer_bottom_left__to__inner_right": {
+      "trace_distance_mm": 107.47392873364426,
+      "mesh_distance_raw": 0.10645213517537366,
+      "implied_scale_mm_per_raw_unit": 1009.598619666832
+    },
+    "outer_top_right__to__outer_bottom_right": {
+      "trace_distance_mm": 100.92374097582568,
+      "mesh_distance_raw": 0.10197042386950472,
+      "implied_scale_mm_per_raw_unit": 989.73542666628
+    },
+    "outer_top_right__to__inner_left": {
+      "trace_distance_mm": 99.3887138685497,
+      "mesh_distance_raw": 0.0992294818813172,
+      "implied_scale_mm_per_raw_unit": 1001.6046842552595
+    },
+    "outer_top_right__to__inner_right": {
+      "trace_distance_mm": 58.88717311756252,
+      "mesh_distance_raw": 0.06321183453916754,
+      "implied_scale_mm_per_raw_unit": 931.5846240955821
+    },
+    "outer_bottom_right__to__inner_left": {
+      "trace_distance_mm": 99.67414573108827,
+      "mesh_distance_raw": 0.099952695583638,
+      "implied_scale_mm_per_raw_unit": 997.2131831870744
+    },
+    "outer_bottom_right__to__inner_right": {
+      "trace_distance_mm": 63.1085506664685,
+      "mesh_distance_raw": 0.06043301534453146,
+      "implied_scale_mm_per_raw_unit": 1044.272742418754
+    },
+    "inner_left__to__inner_right": {
+      "trace_distance_mm": 51.60202387503808,
+      "mesh_distance_raw": 0.05065327067750978,
+      "implied_scale_mm_per_raw_unit": 1018.730344256912
+    }
+  },
+  "limitations": [
+    "Pencil circles and outlines are traced references, not hole gauges.",
+    "The graph calibration residual does not include tracing error.",
+    "No OBJ unit is assumed; the reported factor is a fitted scale only.",
+    "Physical hole spacing and two overall dimensions remain required.",
+    "The scan is open and may contain local photogrammetry distortion."
+  ]
+}

@@ -39,3 +39,20 @@ Current output:
 - `Base_Plate_segmented_open_surface.obj` is not watertight and has no verified
   engineering scale.
 
+## Planar tracing registration
+
+Run from the repository root:
+
+```powershell
+py -3 analysis\register_planar_references.py --part base_plate
+```
+
+The report and overlay under `registered/` fit the four projected outer scan
+holes to the corresponding pencil-circle centers in calibrated `IMG_4200`. The
+fitted factor is `990.921 mm/raw unit`; the outer-hole residuals are
+`0.234-0.385 mm`, and the cyan scan perimeter follows the traced rectangle.
+
+The two small central holes are deliberately excluded from the fit. Their
+registration residuals are `1.509 mm` and `3.844 mm`, which is too large to hide
+inside a combined best fit. The disagreement must be resolved by direct
+measurement. No registered value is a released fabrication dimension.

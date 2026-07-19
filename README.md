@@ -15,9 +15,11 @@ mast-shoe scene scan, and a base-plate scene scan. The shoe and base plate have
 been separated from their capture backgrounds as unscaled, open reference
 surfaces. The graph-paper photographs have been perspective-rectified at five
 squares per inch, with calibration reports and QA overlays preserved beside the
-derived images. Raw OBJ coordinates and dimensions from the earlier concept
-macro are not accepted as fabrication dimensions unless independently verified
-and entered in `docs/measurements.md`.
+derived images. The scan plan projections have also been registered to the
+tracings by corresponding holes. Those fitted scales remain reference-only;
+raw OBJ coordinates and dimensions from the earlier concept macro are not
+accepted as fabrication dimensions unless independently verified and entered
+in `docs/measurements.md`.
 
 ## Coordinate system
 

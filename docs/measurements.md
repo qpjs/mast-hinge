@@ -20,6 +20,23 @@ notes when an instrument reads inches.
 | RC-002 | Mast-shoe tracing planar rectification | VERIFIED | 0.097 mm median grid residual | 0.395 mm maximum inlier residual | `analysis/rectify_graph_photo.py`; 273/322 RANSAC inliers | Applies only to geometry in the graph-paper plane in `IMG_4199.JPEG`. |
 | RC-003 | Base-plate tracing planar rectification | VERIFIED | 0.093 mm median grid residual | 0.397 mm maximum inlier residual | `analysis/rectify_graph_photo.py`; 832/841 RANSAC inliers | Applies only to geometry in the graph-paper plane in `IMG_4200.JPEG`. |
 
+## Planar reference results
+
+These values are reproducible observations from pencil tracings and unscaled
+photogrammetry. They are not released fabrication dimensions. Pencil tracing
+fidelity has no supplied uncertainty, and the OBJ fits still require direct
+physical checks.
+
+| ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
+|---|---|---:|---:|---:|---|---|
+| PR-001 | Shoe-tracing mounting-hole spacing | REFERENCE_ONLY | 51.483 mm | Grid fit <= 0.395 mm; tracing error unknown | `IMG_4199`; seeded multi-threshold circle detection | Center-to-center in the paper plane. |
+| PR-002 | Base-plate-tracing inner-hole spacing | REFERENCE_ONLY | 51.602 mm | Grid fit <= 0.397 mm; tracing error unknown | `IMG_4200`; seeded multi-threshold circle detection | Independently traces the shared shoe mounting pattern. Difference from PR-001 is 0.119 mm. |
+| PR-003 | Base-plate outer-hole span, traced | REFERENCE_ONLY | 127.649 / 127.466 mm | Grid fit <= 0.397 mm; tracing error unknown | Top / bottom pair in `IMG_4200` | Image-axis spans; boat orientation is not assigned. |
+| PR-004 | Base-plate outer-hole span, traced | REFERENCE_ONLY | 102.659 / 100.924 mm | Grid fit <= 0.397 mm; tracing error unknown | Left / right pair in `IMG_4200` | Image-axis spans; asymmetry must be checked on the physical plate. |
+| PR-005 | Shoe OBJ fitted uniform scale | REFERENCE_ONLY | 305.268 mm/raw unit | Trace uncertainty unknown | Two mounting holes; `analysis/register_planar_references.py` | Fitted scan plan envelope is 71.331 x 116.724 mm. The scan perimeter visually follows the pencil outline. |
+| PR-006 | Base-plate OBJ fitted uniform scale | REFERENCE_ONLY | 990.921 mm/raw unit | Trace uncertainty unknown | Four outer holes; `analysis/register_planar_references.py` | Outer-hole residuals are 0.234-0.385 mm. Fitted scan plan envelope is 135.190 x 157.901 mm. |
+| PR-007 | Base-plate inner-hole registration | REFERENCE_ONLY | 1.509 / 3.844 mm residual | Trace and local scan uncertainty unknown | Inner holes excluded from PR-006 scale fit | The disagreement is unresolved; do not use the small central scan holes as datums. |
+
 ## Coordinate datum measurements
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
@@ -38,7 +55,7 @@ physical dimensions.
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| SH-001 | Mounting-hole center spacing | REQUIRED | | | Caliper/CMM | Axis-to-axis, not edge-to-edge. |
+| SH-001 | Mounting-hole center spacing | REQUIRED | Trace refs: 51.483 / 51.602 mm | | Caliper/CMM | Axis-to-axis, not edge-to-edge. Direct measurement must resolve PR-001/PR-002. |
 | SH-002 | Forward mounting-hole diameter | REQUIRED | | | Pin gauges/caliper | Record ovality if corroded. |
 | SH-003 | Aft mounting-hole diameter | REQUIRED | | | Pin gauges/caliper | Record ovality if corroded. |
 | SH-004 | Overall base length along Y | REQUIRED | | | Caliper/height gauge | Maximum footprint. |
