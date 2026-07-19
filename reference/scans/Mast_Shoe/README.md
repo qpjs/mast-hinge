@@ -31,7 +31,8 @@ Current output:
 - Raw scene: 295,831 vertices and 591,760 triangular faces.
 - Shoe reference surface: 62,425 vertices and 123,980 triangular faces.
 - Shoe raw-coordinate extents: `0.2336661 x 0.0932267 x 0.3823640` in scan
-  X/Y/Z order. These are not millimeters and are not approved dimensions.
+  X/Y/Z order. These have no declared engineering unit and are not approved
+  dimensions.
 - `segmentation_report.json` records source hashes and settings.
 - `segmentation_preview.png` verifies the plan boundary against the texture.
 - `segmentation_oblique.png` verifies the pocket, rim, walls, gap, and holes.
@@ -48,7 +49,7 @@ py -3 analysis\register_planar_references.py --part shoe
 
 The report and overlay under `registered/` fit the two projected scan holes to
 the pencil-circle centers in calibrated `IMG_4199`. The fitted factor is
-`305.268 mm/raw unit`; the resulting scan plan envelope is
-`71.331 x 116.724 mm`. The cyan scan perimeter visually follows the pencil
+`12.01843 in/raw unit`; the resulting scan plan envelope is
+`2.80830 x 4.59542 in`. The cyan scan perimeter visually follows the pencil
 outline. This is a reference-only scale assessment, not a verified OBJ unit or
 a released shoe dimension.

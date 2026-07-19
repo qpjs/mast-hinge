@@ -9,9 +9,9 @@
 - [x] Visually inspect the shoe-only derivative against plan and oblique renders.
 - [x] Register and segment the base-plate scan from the wooden desk scene.
 - [x] Visually inspect the base-plate derivative against plan and oblique renders.
-- [x] Rectify the graph-paper reference images at 5.08 mm per square.
+- [x] Rectify the graph-paper reference images at 0.200 in per square.
 - [x] Cross-check scan scale against rectified outlines and hole patterns.
-- [ ] Resolve the base-plate central-hole scan/tracing residual (up to 3.844 mm).
+- [ ] Resolve the base-plate central-hole scan/tracing residual (up to 0.15134 in).
 - [ ] Verify mast-shoe OBJ units and scale with SH-001, SH-004, and SH-005.
 - [ ] Obtain all `REQUIRED` mast-shoe measurements in `measurements.md`.
 - [ ] Build and verify `cad/Shoe.FCStd` as a parametric casting model.

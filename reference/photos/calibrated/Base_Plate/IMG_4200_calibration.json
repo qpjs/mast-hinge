@@ -15,6 +15,7 @@
       1190,
       1535
     ],
+    "grid_pitch_in": 0.2,
     "grid_pitch_mm": 5.08,
     "pixels_per_square": 120,
     "margin_squares": 2
@@ -26,8 +27,10 @@
     "horizontal_spacing_px_at_reference": 41.92710116163266,
     "control_point_count": 841,
     "inlier_control_point_count": 832,
+    "inlier_residual_median_in": 0.0036533188284160953,
+    "inlier_residual_maximum_in": 0.015631313302318466,
     "inlier_residual_median_mm": 0.09279429824176881,
-    "inlier_residual_maximum_mm": 0.39703535787888905
+    "inlier_residual_maximum_mm": 0.397035357878889
   },
   "transforms": {
     "pixel_to_grid_squares": [
@@ -57,6 +60,23 @@
         -0.16419768868777254,
         2.720953359532378,
         -615.7723153228599
+      ],
+      [
+        -7.519816530780443e-05,
+        -1.1986837392946557e-06,
+        0.9999999999999999
+      ]
+    ],
+    "pixel_to_imperial_inches": [
+      [
+        0.004320980571908489,
+        -6.271911219137388e-06,
+        -0.04555572894462173
+      ],
+      [
+        -0.00024358354835649914,
+        0.0045354017393830146,
+        -1.4262871922047664
       ],
       [
         -7.519816530780443e-05,

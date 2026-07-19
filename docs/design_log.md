@@ -155,7 +155,7 @@ plate holes; assume meters; force the results to nominal fractional-inch values.
 
 **Status:** Accepted for reference-only scale assessment. The shoe outline and
 base-plate perimeter visually agree with the registered scan projections. The
-base-plate central-hole residual reaches 3.844 mm and remains unresolved. Direct
+base-plate central-hole residual reaches 0.15134 in and remains unresolved. Direct
 physical hole spacing and overall dimensions are still required.
 
 ## Decision 011 - Reject single-axis calibration of the side-plate tracing
@@ -173,3 +173,20 @@ assume standard paper size; infer the missing scale from the part photographs.
 **Status:** Accepted. Supply a flatbed scan at a stated DPI or a new tracing on
 the identified 5-square-per-inch graph paper, plus direct thickness and slot
 width measurements.
+
+## Decision 012 - Use decimal inches as the primary project unit
+
+**Decision:** Record measurements, named CAD parameters, drawings, and shop
+communication primarily in decimal inches. Retain exact millimeter equivalents
+in analysis reports and enter explicit unit-bearing values in FreeCAD.
+
+**Reason:** The source graph paper, rulers, boat hardware, and likely shop
+inspection workflow are imperial. Explicit dual-unit machine reports preserve
+reproducibility with FreeCAD's millimeter-based geometric kernel.
+
+**Alternatives considered:** Millimeters only; fractional inches only; silently
+round calculated evidence to common nominal fractions.
+
+**Status:** Accepted. Use `1 in = 25.4 mm` exactly. Do not reinterpret measured or
+trace-derived values as nominal fractional-inch dimensions without physical
+verification.

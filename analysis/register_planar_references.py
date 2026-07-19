@@ -16,6 +16,9 @@ import numpy as np
 from inspect_shoe_scan import load_obj
 
 
+MM_PER_INCH = 25.4
+
+
 @dataclass(frozen=True)
 class LandmarkRegion:
     name: str
@@ -299,24 +302,28 @@ def measurement_report(
     names: list[str],
     trace_points: np.ndarray,
     mesh_points: np.ndarray,
-    pixel_size_mm: float,
+    pixel_size_in: float,
 ) -> dict[str, dict[str, float]]:
     pairs = {}
     for first_index in range(len(names)):
         for second_index in range(first_index + 1, len(names)):
             first = names[first_index]
             second = names[second_index]
-            trace_distance = float(
+            trace_distance_in = float(
                 np.linalg.norm(trace_points[second_index] - trace_points[first_index])
-                * pixel_size_mm
+                * pixel_size_in
             )
             mesh_distance = float(
                 np.linalg.norm(mesh_points[second_index] - mesh_points[first_index])
             )
             pairs[f"{first}__to__{second}"] = {
-                "trace_distance_mm": trace_distance,
+                "trace_distance_in": trace_distance_in,
+                "trace_distance_mm": trace_distance_in * MM_PER_INCH,
                 "mesh_distance_raw": mesh_distance,
-                "implied_scale_mm_per_raw_unit": trace_distance / mesh_distance,
+                "implied_scale_in_per_raw_unit": trace_distance_in / mesh_distance,
+                "implied_scale_mm_per_raw_unit": (
+                    trace_distance_in * MM_PER_INCH / mesh_distance
+                ),
             }
     return pairs
 
@@ -391,9 +398,12 @@ def main() -> None:
     if image is None:
         raise ValueError(f"Unable to read {image_path}.")
     calibration = json.loads(calibration_path.read_text(encoding="ascii"))
-    pitch_mm = float(calibration["settings"]["grid_pitch_mm"])
+    pitch_in = calibration["settings"].get("grid_pitch_in")
+    if pitch_in is None:
+        pitch_in = float(calibration["settings"]["grid_pitch_mm"]) / MM_PER_INCH
+    pitch_in = float(pitch_in)
     pixels_per_square = float(calibration["settings"]["pixels_per_square"])
-    pixel_size_mm = pitch_mm / pixels_per_square
+    pixel_size_in = pitch_in / pixels_per_square
 
     trace_centers, trace_detection = detect_landmark_circles(
         image, config["regions"]
@@ -417,7 +427,8 @@ def main() -> None:
     contour_points = transform_points(contour_raw, matrix)
     residuals_px = np.linalg.norm(predicted_points - trace_points, axis=1)
     scale_px_per_raw = math.hypot(matrix[0, 0], matrix[1, 0])
-    scale_mm_per_raw = scale_px_per_raw * pixel_size_mm
+    scale_in_per_raw = scale_px_per_raw * pixel_size_in
+    scale_mm_per_raw = scale_in_per_raw * MM_PER_INCH
 
     qa_path = output_dir / "planar_registration_qa.png"
     render_qa(
@@ -429,7 +440,7 @@ def main() -> None:
         qa_path,
     )
     pair_measurements = measurement_report(
-        names, trace_points, mesh_points, pixel_size_mm
+        names, trace_points, mesh_points, pixel_size_in
     )
     report = {
         "status": "REFERENCE_ONLY_TRACE_REGISTERED_UNVERIFIED_SCALE",
@@ -444,7 +455,8 @@ def main() -> None:
         },
         "trace_detection": {
             "method": "seeded_multi-threshold_Hough_circle_median",
-            "pixel_size_mm": pixel_size_mm,
+            "pixel_size_in": pixel_size_in,
+            "pixel_size_mm": pixel_size_in * MM_PER_INCH,
             "landmarks": trace_detection,
         },
         "mesh_projection": {
@@ -462,14 +474,25 @@ def main() -> None:
             "fit_landmarks": fit_names,
             "transform_orientation": transform_orientation,
             "similarity_matrix_raw_x_z_to_rectified_px": matrix.tolist(),
+            "uniform_scale_in_per_raw_unit": scale_in_per_raw,
             "uniform_scale_mm_per_raw_unit": scale_mm_per_raw,
-            "landmark_residuals_mm": {
-                name: float(residual * pixel_size_mm)
+            "landmark_residuals_in": {
+                name: float(residual * pixel_size_in)
                 for name, residual in zip(names, residuals_px)
             },
-            "maximum_landmark_residual_mm": float(
-                residuals_px.max() * pixel_size_mm
+            "landmark_residuals_mm": {
+                name: float(residual * pixel_size_in * MM_PER_INCH)
+                for name, residual in zip(names, residuals_px)
+            },
+            "maximum_landmark_residual_in": float(
+                residuals_px.max() * pixel_size_in
             ),
+            "maximum_landmark_residual_mm": float(
+                residuals_px.max() * pixel_size_in * MM_PER_INCH
+            ),
+            "scaled_scan_plan_bounds_in": (
+                np.asarray(mesh_bounds["size_x_z_raw"]) * scale_in_per_raw
+            ).tolist(),
             "scaled_scan_plan_bounds_mm": (
                 np.asarray(mesh_bounds["size_x_z_raw"]) * scale_mm_per_raw
             ).tolist(),

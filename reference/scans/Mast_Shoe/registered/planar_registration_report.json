@@ -7,10 +7,11 @@
     "rectified_tracing": "reference\\photos\\calibrated\\Mast_Shoe\\IMG_4199_rectified.png",
     "rectified_tracing_sha256": "0f1aac3da3b81f5f113f8f9fe5752c327f5b202021d862c4e7107fc09fd33156",
     "calibration": "reference\\photos\\calibrated\\Mast_Shoe\\IMG_4199_calibration.json",
-    "calibration_sha256": "b42a4d758b6b5e8dbca4382d7f391dfa434f0f1518aea0572e68060dbc2b39c1"
+    "calibration_sha256": "ca0989e16f2873af2e951365ac1fae3ef3b6e46a646d2fb9ec88ed1a280f776a"
   },
   "trace_detection": {
     "method": "seeded_multi-threshold_Hough_circle_median",
+    "pixel_size_in": 0.0016666666666666668,
     "pixel_size_mm": 0.042333333333333334,
     "landmarks": {
       "upper_mount": {
@@ -90,12 +91,22 @@
         1288.7351220070996
       ]
     ],
+    "uniform_scale_in_per_raw_unit": 12.018434654314026,
     "uniform_scale_mm_per_raw_unit": 305.2682402195762,
+    "landmark_residuals_in": {
+      "upper_mount": 1.1368683772161603e-15,
+      "lower_mount": 7.579122514774402e-16
+    },
     "landmark_residuals_mm": {
       "upper_mount": 2.887645678129047e-14,
       "lower_mount": 1.925097118752698e-14
     },
+    "maximum_landmark_residual_in": 1.1368683772161603e-15,
     "maximum_landmark_residual_mm": 2.887645678129047e-14,
+    "scaled_scan_plan_bounds_in": [
+      2.8083007537784064,
+      4.595416748162129
+    ],
     "scaled_scan_plan_bounds_mm": [
       71.33083914597152,
       116.72358540331805
@@ -103,8 +114,10 @@
   },
   "pair_measurements": {
     "upper_mount__to__lower_mount": {
+      "trace_distance_in": 2.0268886939784774,
       "trace_distance_mm": 51.482972827053324,
       "mesh_distance_raw": 0.16864831005682798,
+      "implied_scale_in_per_raw_unit": 12.018434654314023,
       "implied_scale_mm_per_raw_unit": 305.26824021957617
     }
   },

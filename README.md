@@ -34,6 +34,16 @@ All parts and assemblies use one boat-fixed coordinate system:
 The fore/aft sign convention must be verified against labeled reference images
 before CAD placement is released.
 
+## Units
+
+Decimal inches are the primary units for measurements, drawings, parameter
+entry, and fabrication communication. Preserve the source instrument reading
+and use the exact conversion `1 in = 25.4 mm`; do not round evidence to a nearby
+fractional-inch nominal size. Machine-readable analysis reports retain both
+inch and millimeter fields. FreeCAD parameters will be entered with explicit
+`in` units even though its geometric kernel stores lengths internally in
+millimeters.
+
 ## Phase gates
 
 1. **Phase 1 - Existing hardware:** model the deck mounting plate, fabricated

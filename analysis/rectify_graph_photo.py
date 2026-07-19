@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Perspective-rectify a green graph-paper photograph to a metric grid."""
+"""Perspective-rectify a green graph-paper photograph to a calibrated grid."""
 
 from __future__ import annotations
 
@@ -13,6 +13,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
+
+
+MM_PER_INCH = 25.4
 
 
 @dataclass
@@ -40,7 +43,9 @@ def parse_args() -> argparse.Namespace:
         metavar=("X_MIN", "Y_MIN", "X_MAX", "Y_MAX"),
         required=True,
     )
-    parser.add_argument("--grid-pitch-mm", type=float, default=5.08)
+    pitch_group = parser.add_mutually_exclusive_group()
+    pitch_group.add_argument("--grid-pitch-in", type=float)
+    pitch_group.add_argument("--grid-pitch-mm", type=float)
     parser.add_argument("--pixels-per-square", type=int, default=120)
     parser.add_argument("--margin-squares", type=int, default=2)
     parser.add_argument("--green-red-delta", type=float, default=5.0)
@@ -291,8 +296,14 @@ def line_report(line: DetectedLine) -> dict[str, float | int]:
 
 def main() -> None:
     args = parse_args()
-    if args.grid_pitch_mm <= 0.0:
-        raise ValueError("--grid-pitch-mm must be positive.")
+    grid_pitch_in = args.grid_pitch_in
+    if grid_pitch_in is None and args.grid_pitch_mm is None:
+        grid_pitch_in = 0.2
+    if grid_pitch_in is None:
+        grid_pitch_in = args.grid_pitch_mm / MM_PER_INCH
+    if grid_pitch_in <= 0.0:
+        raise ValueError("The graph-paper pitch must be positive.")
+    grid_pitch_mm = grid_pitch_in * MM_PER_INCH
     if args.margin_squares < 0:
         raise ValueError("--margin-squares cannot be negative.")
     image = np.asarray(Image.open(args.image).convert("RGB"))
@@ -320,7 +331,8 @@ def main() -> None:
         output_dir,
     )
 
-    inlier_residuals_mm = residuals[inliers] * args.grid_pitch_mm
+    inlier_residuals_in = residuals[inliers] * grid_pitch_in
+    inlier_residuals_mm = inlier_residuals_in * MM_PER_INCH
     report = {
         "status": "CALIBRATED_PLANAR_REFERENCE",
         "source": {
@@ -330,7 +342,8 @@ def main() -> None:
         },
         "settings": {
             "crop_xyxy_px": args.crop,
-            "grid_pitch_mm": args.grid_pitch_mm,
+            "grid_pitch_in": grid_pitch_in,
+            "grid_pitch_mm": grid_pitch_mm,
             "pixels_per_square": args.pixels_per_square,
             "margin_squares": args.margin_squares,
         },
@@ -341,15 +354,19 @@ def main() -> None:
             "horizontal_spacing_px_at_reference": horizontal_spacing,
             "control_point_count": int(len(source_points)),
             "inlier_control_point_count": int(np.count_nonzero(inliers)),
+            "inlier_residual_median_in": float(np.median(inlier_residuals_in)),
+            "inlier_residual_maximum_in": float(np.max(inlier_residuals_in)),
             "inlier_residual_median_mm": float(np.median(inlier_residuals_mm)),
             "inlier_residual_maximum_mm": float(np.max(inlier_residuals_mm)),
         },
         "transforms": {
             "pixel_to_grid_squares": homography.tolist(),
             "pixel_to_rectified_output": pixel_to_output.tolist(),
+            "pixel_to_imperial_inches": (
+                np.diag((grid_pitch_in, grid_pitch_in, 1.0)) @ homography
+            ).tolist(),
             "pixel_to_metric_mm": (
-                np.diag((args.grid_pitch_mm, args.grid_pitch_mm, 1.0))
-                @ homography
+                np.diag((grid_pitch_mm, grid_pitch_mm, 1.0)) @ homography
             ).tolist(),
         },
         "vertical_lines": [line_report(line) for line in vertical],

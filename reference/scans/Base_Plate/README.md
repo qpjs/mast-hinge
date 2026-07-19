@@ -32,7 +32,8 @@ Current output:
 - Raw scene: 181,596 vertices and 363,188 triangular faces.
 - Plate reference surface: 129,248 vertices and 255,812 triangular faces.
 - Plate raw-coordinate extents: `0.1364288 x 0.0092964 x 0.1593475` in scan
-  X/Y/Z order. These are not millimeters and are not approved dimensions.
+  X/Y/Z order. These have no declared engineering unit and are not approved
+  dimensions.
 - `segmentation_report.json` records source hashes and settings.
 - `segmentation_preview.png` verifies the plan boundary and six holes.
 - `segmentation_oblique.png` verifies the upper face, edge, and hole walls.
@@ -49,10 +50,10 @@ py -3 analysis\register_planar_references.py --part base_plate
 
 The report and overlay under `registered/` fit the four projected outer scan
 holes to the corresponding pencil-circle centers in calibrated `IMG_4200`. The
-fitted factor is `990.921 mm/raw unit`; the outer-hole residuals are
-`0.234-0.385 mm`, and the cyan scan perimeter follows the traced rectangle.
+fitted factor is `39.01265 in/raw unit`; the outer-hole residuals are
+`0.00921-0.01517 in`, and the cyan scan perimeter follows the traced rectangle.
 
 The two small central holes are deliberately excluded from the fit. Their
-registration residuals are `1.509 mm` and `3.844 mm`, which is too large to hide
+registration residuals are `0.05939 in` and `0.15134 in`, which is too large to hide
 inside a combined best fit. The disagreement must be resolved by direct
 measurement. No registered value is a released fabrication dimension.
