@@ -47,10 +47,20 @@
 - [ ] Implement `analysis/geometry_optimizer.py` without assuming pivot location.
 - [ ] Validate standing-rig lengths from horizontal through sailing position.
 
-## Hinge design - Blocked by optimizer
+## Hinge design - Revision A authorized by user override
 
 - [ ] Resolve load cases and design factors.
 - [ ] Select materials and electrical-isolation system.
-- [ ] Design bearing faces, alternating knuckles, removable hinge pin, forward
+- [x] Design bearing faces, alternating knuckles, removable hinge pin, forward
   locking pin, locating dowels, positive stop, and A-frame attachment wings.
-- [ ] Produce revision deliverables and professional fabrication drawings.
+- [x] Generate `cad/LowerHinge.FCStd`, `cad/UpperHinge.FCStd`, and
+  `cad/Assembly.FCStd` with named Spreadsheet parameters.
+- [x] Produce Revision A STEP, DXF, PDF, and rendered-image deliverables.
+- [x] Validate single-solid B-reps, zero closed interference, STEP round trips,
+  complete primitive expression coverage, and 0-95 degree rotation clearance.
+- [ ] Replace the shoe reference envelope with the verified parametric casting.
+- [ ] Validate the selected pivot against standing-rig geometry.
+- [ ] Complete structural analysis and release material/weld specifications.
+- [ ] Verify deck and shoe hole diameters, tabernacle slot width, dowel fits,
+  fastener access, and on-boat installation clearances.
+- [ ] Remove the engineering hold only after all release conditions are met.

@@ -145,7 +145,7 @@
       "path": "fabrication\\STEP\\Assembly_REV_A.step",
       "valid": true,
       "solid_count": 7,
-      "volume_mm3": 832018.4492257335
+      "volume_mm3": 830672.6622275399
     },
     {
       "path": "fabrication\\STEP\\HingeHardware_REV_A.step",

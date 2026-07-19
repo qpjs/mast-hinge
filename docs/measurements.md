@@ -218,6 +218,32 @@ shoe-to-mast fit.
 | MH-004 | Mast-to-shoe retention or attachment geometry | DEFERRED | Existing arrangement retained, unobserved | | Inspection + caliper | Do not add, remove, or depend on retention features without reopening this survey. |
 | MH-005 | Mast-inside to shoe-exterior contact and clearance | DEFERRED | Tight fit reported; numeric clearance unavailable | | Feeler gauge/transfer medium/CMM | Original shoe exterior is the controlling retained envelope for Revision A. |
 
+## Revision A hinge design parameters
+
+These are selected or derived design values, not new measurements. The complete
+machine-readable register is `fabrication/REV_A_parameters.json`, and each
+native hinge document contains the same values in its `Parameters` Spreadsheet.
+Values marked `DESIGN` or `HOLD` must not be used to overwrite `REQUIRED`
+measurement entries above.
+
+| ID | Parameter | Status | Revision A value | Basis / disposition |
+|---|---|---:|---:|---|
+| HA-001 | Lower plate envelope | REPORTED BASIS | 5.125 x 6.125 x 0.250 in | Retains the reported original base-plate envelope and thickness. |
+| HA-002 | Upper plate envelope | REPORTED BASIS | 4.125 x 5.500 x 0.250 in | Replaces the original tabernacle bottom plate to retain stack height. |
+| HA-003 | Deck through-hole diameter | DESIGN | 0.344 in | Provisional clearance for a 5/16 in fastener; verify DM-005. |
+| HA-004 | Deck counterbore | DESIGN | 0.625 dia x 0.125 deep | Keeps fastener heads below the positive-stop bearing interface. |
+| HA-005 | Hinge axis | DESIGN | X 0.000, Y -3.250, Z +0.250 in | Packaging selection, not rig-optimized. |
+| HA-006 | Alternating knuckles | DESIGN | 5 across 4.750 in; 0.020 in gaps | Three lower and two upper knuckles. |
+| HA-007 | Hinge barrel / bushing bore | DESIGN | 1.000 OD / 0.750 bore in | Line-bore after welding. |
+| HA-008 | Removable hinge pin | DESIGN | 0.625 dia x 5.500 in | Alignment and raising rotation; not primary sailing compression. |
+| HA-009 | Forward locking pin | DESIGN | 0.500 dia x 2.250 in | Closed-state retention; not primary sailing compression. |
+| HA-010 | Vertical locating dowels | DESIGN | Four, 0.250 dia in | Coordinates X +/-1.625, Y +/-2.125 in. |
+| HA-011 | A-frame wing holes | DESIGN | 0.500 dia in | Interface reservation only; loads are unresolved. |
+| HA-012 | Tabernacle slot width | HOLD | 0.438 in | Midpoint packaging value from scan references; verify TB-010. |
+| HA-013 | Tabernacle slot length / lower height | REPORTED BASIS | 3.750 / 3.375 in | Preserves corrected physical statements separately. |
+| HA-014 | Material system | HOLD | Not released | Geometry notes contain provisional candidates only. |
+| HA-015 | Release state | ENGINEERING HOLD | Do not fabricate | Requires rig, load, material, and interface validation. |
+
 ## Rig geometry - deferred until Phase 2
 
 The detailed rig survey will be added after Phase 1 acceptance. Required items

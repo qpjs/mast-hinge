@@ -441,3 +441,110 @@ match an inferred mast section.
 documented interface reference derived from the verified shoe exterior, not a
 fabrication-accurate mast solid. Any change to the shoe/mast fit reopens MH-001
 through MH-005 as `REQUIRED`.
+
+## Decision 026 - Authorize Revision A hinge geometry by user override
+
+**Decision:** Begin a reviewable hinge design before completion of the original
+Phase 1 and optimizer gates, following the user's explicit instruction that the
+requirements may be unset. Keep the resulting package on engineering hold.
+
+**Reason:** The user requested tangible FreeCAD geometry now. A native,
+parameterized assembly permits meaningful packaging and fabrication review
+while preserving a clear distinction between selected design values and
+verified measurements.
+
+**Alternatives considered:** Refuse to model until every original gate is
+complete; create only a nonparametric visual concept; silently treat missing
+inputs as verified.
+
+**Status:** Accepted for Revision A engineering review. This decision does not
+authorize fabrication or waive rig, structural, material, or fit validation.
+
+## Decision 027 - Make the upper hinge plate the tabernacle bottom plate
+
+**Decision:** Replace the original welded tabernacle bottom plate with the new
+0.250 in upper hinge plate. Retain a separate 0.250 in lower deck plate.
+
+**Reason:** The resulting 0.500 in deck-to-shoe stack equals the reported
+original 0.250 in base plate plus 0.250 in tabernacle base. Stacking a hinge
+plate beneath the intact tabernacle would raise the mast and alter the standing
+rig geometry before the optimizer can assess it.
+
+**Alternatives considered:** Add the hinge beneath the complete original
+tabernacle; machine both plates thinner; recess the upper plate into the lower;
+use the existing corroded tabernacle base as a finished hinge leaf.
+
+**Status:** Accepted for Revision A. The original side plates are represented as
+new 0.250 in plates welded to the upper hinge plate; final fixture dimensions
+remain subject to direct inspection.
+
+## Decision 028 - Use five alternating bushed hinge knuckles
+
+**Decision:** Use three lower and two upper knuckles across a 4.750 in span,
+with 0.020 in axial gaps, 1.000 in barrel outside diameter, 0.750 in line-bored
+bushing seats, and a removable 0.625 in pin.
+
+**Reason:** Alternating load paths distribute raising loads across the available
+base width. Replaceable bushings isolate the pin from welded barrels, control
+clearance, and reduce stainless-on-stainless galling risk.
+
+**Alternatives considered:** Two outboard ears with one center lug; an unbushed
+pin directly in stainless; a continuous piano-hinge tube; retaining the old
+tabernacle slots as the only pivot.
+
+**Status:** Geometry accepted for Revision A. Bushing material, pin alloy,
+fits, and allowable bearing loads remain on engineering hold.
+
+## Decision 029 - Carry sailing compression through machined bearing faces
+
+**Decision:** Make the full upper-plate lower face and lower-plate upper face the
+closed positive stop and primary compression interface. Use four 0.250 in
+vertical dowels for location and a separate 0.500 in forward pin for retention.
+
+**Reason:** Direct face-to-face bearing prevents mast compression from being
+reacted primarily by hinge or locking pins. Dowel and pin functions remain
+alignment, rotation, and separation resistance.
+
+**Alternatives considered:** Support the mast on the hinge pin; use the forward
+pin as a compression stop; use four raised bearing buttons; rely on fastener
+preload without positive bearing faces.
+
+**Status:** Accepted for Revision A. Flatness, surface finish, bedding, dowel
+fits, and clamp/uplift loads require structural and fabrication review.
+
+## Decision 030 - Include forward locking and future A-frame interfaces
+
+**Decision:** Add a central upper locking lug between two lower clevis ears on a
+0.500 in removable pin. Add port and starboard 0.250 in lower-plate wings with
+0.500 in holes for future A-frame or guy-pole clevises.
+
+**Reason:** A distinct forward pin provides positive closed-state retention
+without sharing the hinge bearing. Outboard wings reserve a symmetric,
+fixture-friendly attachment interface without committing to an unverified
+A-frame geometry.
+
+**Alternatives considered:** Threaded clamps; toggle latches; locking through
+the hinge pin; omitting future raising-system interfaces.
+
+**Status:** Accepted as packaging geometry. The A-frame load direction, lug
+loads, pin materials, edge distances, and weld sizes remain on engineering hold.
+
+## Decision 031 - Release Revision A only as an engineering-hold package
+
+**Decision:** Produce native FCStd, STEP, inch-unit DXF, PDF drawings, rendered
+images, and a machine-readable parameter manifest, all marked engineering hold.
+Automate geometric validation from 0 through 95 degrees.
+
+**Reason:** The package is suitable for design review but lacks verified deck
+and shoe hole sizes, a rig-geometry optimum, structural design loads, and final
+material approval. Explicit status prevents the model's completeness from
+being mistaken for fabrication authorization.
+
+**Alternatives considered:** Withhold all exports; label the design
+fabrication-ready; export geometry without a reproducible build or validation
+record.
+
+**Status:** Accepted. Validation passes for single-solid native parts, zero
+closed interference, zero 0-95 degree sweep interference, complete Spreadsheet
+expression coverage on 44 Part primitives, and valid STEP round trips. See
+`analysis/results/hinge_rev_a_validation.json`.

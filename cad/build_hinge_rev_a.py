@@ -92,7 +92,7 @@ PARAMETERS = [
     ("TabSideThickness", 0.250, "length", "REPORTED", "Original fabricated side-plate thickness"),
     ("TabSideHeight", 8.125, "length", "REPORTED", "Side height above tabernacle base top"),
     ("TabInsideWidth", 3.625, "length", "DERIVED", "UpperWidth - 2 TabSideThickness"),
-    ("TabSlotLength", 3.375, "length", "REPORTED", "Corrected slot length"),
+    ("TabSlotLength", 3.750, "length", "REPORTED", "Corrected slot length"),
     ("TabSlotWidth", 0.438, "length", "DESIGN", "Midpoint of scan references; verify before release"),
     ("TabSlotLowerZ", 3.375, "length", "REPORTED", "Slot lower end above base top"),
     ("TabSlotCenterY", 0.375, "length", "DERIVED", "2.375 inches aft of forward edge"),

@@ -8,7 +8,16 @@ to be connected after raising, using its normal final adjustment travel.
 
 ## Project status
 
-Phase 1 is active. No replacement hinge geometry is authorized yet.
+Revision A hinge geometry was authorized by explicit user override on
+2026-07-18 and is now available as a native FreeCAD engineering model. It is
+an **engineering-hold design, not a released fabrication design**. The
+standing-rig optimizer, structural load cases, final materials, and several
+fit-critical measurements remain unresolved.
+
+Open `cad/Assembly.FCStd` in FreeCAD for the complete closed assembly. The
+parametric production parts are `cad/LowerHinge.FCStd` and
+`cad/UpperHinge.FCStd`. Their named `Parameters` spreadsheets use explicit
+inch units and drive all Part primitives and Boolean features.
 
 The current source package includes photographs, graph-paper tracings, and scene
 scans of the mast shoe, base plate, and fabricated tabernacle. All three scanned
@@ -22,10 +31,12 @@ raw OBJ coordinates and dimensions from the earlier concept macro are not
 accepted as fabrication dimensions unless independently verified and entered
 in `docs/measurements.md`.
 
-Initial physical dimensions for the shoe, base plate, and tabernacle are now
+Initial physical dimensions for the shoe, base plate, and tabernacle are
 recorded as user-reported fractional-inch observations. Independent feature
 checks expose nonuniform scan error, so no single physical scan scale has been
-released and no Phase 1 CAD part has been authorized yet.
+released. The Revision A hinge therefore exposes unverified interface values
+as `DESIGN` or `ENGINEERING HOLD` parameters instead of treating them as
+measurements.
 
 The unavailable mast lower end is deferred by user direction. Revision A will
 retain the original tight mast-over-shoe fit and will not assume or modify
@@ -66,6 +77,11 @@ millimeters.
 4. **Phase 3 - Hinge design:** begin the hinge only after the geometry optimizer
    exists and the baseline sailing geometry is validated.
 
+The user explicitly overrode gate 4 for Revision A. That override permits a
+reviewable CAD design but does not convert missing rig, load, material, or
+interface data into approved values. The gate remains the release condition
+for any fabrication revision.
+
 ## Evidence rules
 
 - Do not infer fabrication dimensions from a single unrectified photograph.
@@ -79,5 +95,23 @@ millimeters.
 ## Deliverables
 
 Each released revision requires native `FCStd`, STEP, DXF where applicable, a
-PDF drawing, a rendered image, and an updated design log. Fabrication exports
-remain empty until a part passes its phase review.
+PDF drawing, rendered images, and an updated design log. Revision A engineering
+artifacts are present under `cad/` and `fabrication/`, and every drawing is
+marked `DO NOT FABRICATE`.
+
+## Revision A package
+
+- `cad/Assembly.FCStd` - closed assembly plus hidden 90-degree motion reference.
+- `cad/LowerHinge.FCStd` - parametric lower plate weldment.
+- `cad/UpperHinge.FCStd` - parametric upper plate and replacement tabernacle base.
+- `fabrication/STEP/` - lower, upper, hardware, and assembly STEP exports.
+- `fabrication/DXF/` - inch-unit lower and upper plate laser profiles.
+- `fabrication/Drawings/Tempest_Mast_Hinge_REV_A.pdf` - three-sheet drawing package.
+- `fabrication/Drawings/Assembly_REV_A_*.png` - verified rendered views.
+- `analysis/results/hinge_rev_a_validation.json` - solid, expression, STEP, and motion-sweep results.
+
+Regenerate the package with FreeCAD 1.1 or later:
+
+```powershell
+& 'C:\Program Files\FreeCAD 1.1\bin\freecadcmd.exe' -c "p=r'cad/build_hinge_rev_a.py'; exec(compile(open(p).read(),p,'exec'), {'__file__':p,'__name__':'__main__'})"
+```
