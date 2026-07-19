@@ -369,3 +369,22 @@ reported bottom-plate thickness.
 **Status:** Accepted as `REPORTED`. The center is 5 1/4 in above the base top and
 provisionally 5 1/2 in above the mounting plane when the reported 1/4 in bottom
 plate thickness applies. Precision verification and side assignment remain.
+
+## Decision 022 - Treat the shoe exterior as the mast-engagement interface
+
+**Decision:** Model the cast shoe as a male locating form over which the mast
+extrusion slides. Measure and parameterize the raised shoe exterior and the mast
+extrusion interior as the mating geometry. Treat the shoe recess as a casting
+cavity rather than a mast pocket.
+
+**Reason:** The user clarified the installed relationship. Interface dimensions,
+clearance, seating depth, and load transfer must follow the actual male-shoe/
+female-mast arrangement.
+
+**Alternatives considered:** Continue treating the shoe recess as the mast
+pocket; assume a separate mast-heel casting; derive clearance from the shoe scan
+alone without surveying the mast extrusion.
+
+**Status:** Interface direction accepted. Confirm whether the mast end contains
+any separate insert, cap, or retention hardware. Exterior shoe cross-sections,
+mast interior section, seating depth, and contact clearances remain required.

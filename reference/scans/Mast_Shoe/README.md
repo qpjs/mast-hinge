@@ -35,7 +35,8 @@ Current output:
   dimensions.
 - `segmentation_report.json` records source hashes and settings.
 - `segmentation_preview.png` verifies the plan boundary against the texture.
-- `segmentation_oblique.png` verifies the pocket, rim, walls, gap, and holes.
+- `segmentation_oblique.png` verifies the recessed casting cavity, raised
+  mast-engagement walls, aft gap, and mounting holes.
 - `Mast_Shoe_segmented_open_surface.obj` is not watertight and has no verified
   engineering scale.
 
@@ -77,3 +78,8 @@ The user described the closed side as front and the open side as back. The scan
 opening lies at negative OBJ Z, provisionally mapping OBJ +Z to project
 forward/+Y. Project X remains unsigned until starboard is identified, and the
 fore/aft mapping remains provisional until `front` is confirmed to mean bow.
+
+The mast extrusion slides over the raised shoe exterior. Do not interpret the
+recessed casting cavity as the mast pocket or fit surface. The scan exterior
+remains reference-only until cross-checked against shoe outside measurements and
+the mast extrusion's inside section.

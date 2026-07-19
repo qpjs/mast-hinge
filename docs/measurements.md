@@ -76,6 +76,11 @@ paper before any surface fitting. The scan remains a geometric reference only
 until its units, uniform scale, and surface fidelity are verified against
 physical dimensions.
 
+The mast extrusion slides downward over the shoe's raised exterior. The shoe is
+therefore the male locating form. Its recessed interior is a casting cavity, not
+the mast-engagement pocket. Fit-critical measurements apply to the shoe exterior
+and the mast extrusion interior.
+
 ### User-reported shoe measurements - 2026-07-18
 
 The following values preserve the user's fractional-inch statements. They were
@@ -92,6 +97,7 @@ retained verbatim pending feature clarification.
 | UR-SH-005 | Plate at back, open side | REPORTED | 3/16 in | 0.1875 in | Likely a local base thickness, but feature and measurement points require confirmation. |
 | UR-SH-006 | Plate at front, closed side | REPORTED | 5/16 in | 0.3125 in | Likely a local base thickness, but feature and measurement points require confirmation. |
 | UR-SH-007 | `estruded wall` | REPORTED | 3/4 in | 0.7500 in | Ambiguous: identify whether this is wall height, wall thickness, or another feature and state its endpoints. |
+| UR-SH-008 | Mast/shoe engagement | REPORTED | Mast fits down over shoe with little extra room | Numeric clearance not supplied | Shoe exterior is the male locating surface; mast extrusion interior is the mating surface. Separate heel fitting and retention method remain to be confirmed. |
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
@@ -102,10 +108,10 @@ retained verbatim pending feature clarification.
 | SH-005 | Overall base width along X | REPORTED | 2.7500 in | 1/16 in ruler resolution; reading uncertainty not supplied | Ruler; maximum interpretation pending | Confirm maximum endpoints. |
 | SH-006 | Overall height from mounting plane | REQUIRED | | | Height gauge | Maximum Z. |
 | SH-007 | Base thickness at each hole | REQUIRED | Aft/open plate ref: 0.1875 in; forward/closed plate ref: 0.3125 in | Feature interpretation pending | Ruler | Confirm these are base thicknesses at the two hole axes; verify with a depth micrometer. |
-| SH-008 | Mast-pocket inside width at defined stations | REQUIRED | | | Caliper/CMM | At Z = 0.1969, 0.3937, 0.5906 in (5, 10, 15 mm) or supplied stations. |
-| SH-009 | Mast-pocket inside length at defined stations | REQUIRED | | | Caliper/CMM | At same Z stations as SH-008. |
-| SH-010 | Wall thickness at port/starboard/forward arcs | REQUIRED | | | Ultrasonic or caliper where accessible | Multiple stations. |
-| SH-011 | Opening/gap width and endpoint positions | REQUIRED | | | Caliper/CMM | X/Y relative to hole midpoint. |
+| SH-008 | Mast-engagement exterior width at defined stations | REQUIRED | | | Outside caliper/CMM | Measure near bottom, mid-height, and near top of raised shoe walls; record exact height above adjacent base top. |
+| SH-009 | Mast-engagement exterior length at defined stations | REQUIRED | | | Outside caliper/CMM | At the same stations as SH-008; include the forward closed end and aft wall endpoints. |
+| SH-010 | Raised engagement-wall thickness at port/starboard/forward arcs | REQUIRED | | | Ultrasonic or caliper where accessible | Needed for the casting solid; the exterior, rather than cavity, controls mast fit. |
+| SH-011 | Aft opening/gap width and endpoint positions | REQUIRED | | | Caliper/CMM | X/Y relative to hole midpoint; check clearance to mast extrusion features. |
 | SH-012 | Draft/taper and major casting radii | REQUIRED | | | CMM/scan cross-sections | Needed for parametric casting surfaces. |
 | SH-013 | OBJ scale check dimensions | REFERENCE_ONLY | Three reported checks received; implied scales 11.76893-12.09580 in/raw unit | 2.78% candidate-scale spread; 1/16 in ruler resolution | `analysis/check_shoe_measurements.py` | No uniform scale selected. Resolve endpoints and local scan fidelity. |
 | SH-014 | Shoe/background segmentation review | VERIFIED | Shoe isolated | N/A | `analysis/inspect_shoe_scan.py`; plan and oblique QA renders | Paper geometry excluded. Derivative is an open surface at the fitted paper plane. |
@@ -191,17 +197,20 @@ repeatability, and boat-axis orientation were not supplied.
 | DM-012 | Outer-hole widthwise pair spacing | REPORTED | 4.0000 in | 1/16 in ruler resolution; end-to-end variation unresolved | Ruler; confirmed center-to-center | Obtain each end reading separately for release. |
 | DM-013 | OBJ physical-dimension scale check | REFERENCE_ONLY | Planar candidates 37.56538-39.22706 in/raw; thickness candidate 34.04650 in/raw | 4.42% planar / 15.22% all-feature spread; 1/16 in ruler resolution | `analysis/check_base_plate_measurements.py` | No uniform scale selected. Four hole-span candidates cluster at 38.63780-39.22706 in/raw. |
 
-## Mast heel
+## Mast lower end / heel interface
 
-No unambiguous mast-heel reference has been identified in the current image set.
+The user reports that the mast extrusion fits down over the cast shoe. No
+separate heel fitting has been identified. Confirm whether the open extrusion is
+the complete heel or whether any insert, cap, fastener, or retention feature is
+present before deciding the scope of `cad/MastHeel.FCStd`.
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
-| MH-001 | Heel part identification and labeled photos | REQUIRED | | | Photos | Top, bottom, four sides, bow/starboard labels. |
-| MH-002 | Mast extrusion section at heel | REQUIRED | | | Section tracing/scan | Include wall thickness and track geometry. |
-| MH-003 | Heel overall X/Y/Z envelope | REQUIRED | | | Caliper/height gauge | |
-| MH-004 | Heel-to-mast attachment geometry | REQUIRED | | | Caliper/CMM | Hole sizes, coordinates, fasteners. |
-| MH-005 | Heel-to-shoe contact surfaces/clearances | REQUIRED | | | Plastigage/feeler/CMM | With sailing load orientation stated. |
+| MH-001 | Heel configuration and labeled photos | REPORTED | Mast extrusion slides over shoe; separate fitting not identified | Configuration confirmation required | User statement + photos | Photograph the open lower end and confirm whether any insert/cap is present; label bow and starboard. |
+| MH-002 | Mast extrusion inside section at heel | REQUIRED | | | Inside caliper + section tracing/scan | Include inside width/length, wall thickness, sail-track geometry, corner radii, and any local deformation. |
+| MH-003 | Mast lower-end cut and shoe engagement depth | REQUIRED | | | Caliper/depth gauge | Record bottom-edge profile, distance from mast end to seated contact, and how far the shoe enters the mast. |
+| MH-004 | Mast-to-shoe retention or attachment geometry | REQUIRED | | | Inspection + caliper | State `N/A` if it is an unfastened slip fit; otherwise record every pin, bolt, hole, or clamp. |
+| MH-005 | Mast-inside to shoe-exterior contact and clearance | REQUIRED | Close slip fit reported; numeric clearance not supplied | | Feeler gauge/transfer medium/CMM | Report contact faces and clearance at bottom, middle, and top with sailing orientation stated. |
 
 ## Rig geometry - deferred until Phase 2
 

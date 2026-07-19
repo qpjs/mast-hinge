@@ -53,7 +53,8 @@ millimeters.
 ## Phase gates
 
 1. **Phase 1 - Existing hardware:** model the deck mounting plate, fabricated
-   tabernacle, cast shoe, and mast heel from verified dimensions and scans.
+   tabernacle, cast shoe, and mast lower-end/heel interface from verified
+   dimensions and scans.
 2. **Phase 1 verification:** compare every CAD part to independent measurements,
    check all named parameters, and confirm fully constrained sketches.
 3. **Phase 2 - Geometry model:** implement mast and standing-rig kinematics only
