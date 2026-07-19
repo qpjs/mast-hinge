@@ -6,7 +6,7 @@
     "lower": {
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 231272.20282976143
+      "volume_mm3": 224342.48274712454
     },
     "upper": {
       "valid": true,
@@ -15,7 +15,7 @@
     },
     "raised_reference": {
       "valid": true,
-      "solid_count": 4
+      "solid_count": 3
     }
   },
   "closed_interference_volume_mm3": 0.0,
@@ -123,7 +123,7 @@
     }
   ],
   "parameterization": {
-    "lower_primitive_count": 39,
+    "lower_primitive_count": 45,
     "upper_primitive_count": 15,
     "lower_missing_expressions": [],
     "upper_missing_expressions": []
@@ -177,6 +177,11 @@
     "bend_allowance_in": 0.373064,
     "calculated_bend_allowance_in": 0.37306412761378793,
     "bend_allowance_error_in": 1.2761378792580658e-07,
+    "attachment_hole_edge_clearances_in": {
+      "bend_tangent_in": 0.5625,
+      "free_edge_in": 0.5625,
+      "fore_aft_end_in": 0.625
+    },
     "sides": {
       "port": {
         "outward_direction": [
@@ -188,12 +193,16 @@
         "inside_bend_radius_in": 0.37499999999999994,
         "radial_bend_thickness_in": 0.25000000000000006,
         "bend_sector_angle_deg": 45.0,
+        "free_corner_radii_in": [
+          0.37499999999999994,
+          0.37499999999999994
+        ],
         "attachment_hole_count": 4,
         "attachment_hole_y_coordinates_in": [
-          -1.4999999999999998,
-          -0.5,
-          0.5,
-          1.4999999999999998
+          -1.3125,
+          -0.4375,
+          0.4375,
+          1.3125
         ],
         "max_hole_axis_orthogonality_error": 0.0,
         "valid": true
@@ -208,24 +217,53 @@
         "inside_bend_radius_in": 0.37499999999999994,
         "radial_bend_thickness_in": 0.25000000000000006,
         "bend_sector_angle_deg": 45.0,
+        "free_corner_radii_in": [
+          0.37499999999999994,
+          0.37499999999999994
+        ],
         "attachment_hole_count": 4,
         "attachment_hole_y_coordinates_in": [
-          -1.4999999999999998,
-          -0.5,
-          0.5,
-          1.4999999999999998
+          -1.3125,
+          -0.4375,
+          0.4375,
+          1.3125
         ],
         "max_hole_axis_orthogonality_error": 0.0,
         "valid": true
       }
     }
   },
+  "tabernacle_wall_geometry": {
+    "port": {
+      "valid": true,
+      "solid_count": 1,
+      "top_corner_radius_in": 0.25
+    },
+    "starboard": {
+      "valid": true,
+      "solid_count": 1,
+      "top_corner_radius_in": 0.25
+    }
+  },
+  "shoe_scan_reference": {
+    "facet_count": 123980,
+    "assembly_facet_count": 123980,
+    "raised_facet_count": 123980,
+    "registered_hole_spacing_in": 2.000000000000219,
+    "plan_width_in": 2.7498703303299554,
+    "plan_length_in": 4.555780906376876,
+    "height_range_in": [
+      -0.007982113816606717,
+      1.0829622163547306
+    ],
+    "status": "SCAN-DERIVED REFERENCE SURFACE - NOT A FABRICATION SOLID"
+  },
   "step_round_trip": [
     {
       "path": "fabrication\\STEP\\LowerHinge_REV_A.step",
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 231272.20282956254
+      "volume_mm3": 224342.48274690672
     },
     {
       "path": "fabrication\\STEP\\UpperHinge_REV_A.step",
@@ -236,8 +274,8 @@
     {
       "path": "fabrication\\STEP\\Assembly_REV_A.step",
       "valid": true,
-      "solid_count": 7,
-      "volume_mm3": 892302.0247414904
+      "solid_count": 6,
+      "volume_mm3": 728835.2905304334
     },
     {
       "path": "fabrication\\STEP\\HingeHardware_REV_A.step",
@@ -249,12 +287,14 @@
   "lower_flat_pattern_dxf": {
     "layer_entity_counts": {
       "LINE:PROFILE": 12,
+      "ARC:PROFILE": 4,
       "LINE:BEND_LINE": 4,
       "CIRCLE:THRU_HOLES": 4,
       "CIRCLE:FORMED_WING_HOLES": 8
     },
     "expected_layer_entity_counts": {
       "LINE:PROFILE": 12,
+      "ARC:PROFILE": 4,
       "LINE:BEND_LINE": 4,
       "CIRCLE:THRU_HOLES": 4,
       "CIRCLE:FORMED_WING_HOLES": 8
@@ -266,6 +306,7 @@
     "Deck and shoe fastener diameters require direct verification.",
     "Standing-rig geometry and pivot optimization have not been validated.",
     "Structural design loads and final materials have not been approved.",
-    "Tabernacle slot width is a scan-derived design value."
+    "Tabernacle slot width is a scan-derived design value.",
+    "The shoe scan is an open reference surface with unresolved scale spread."
   ]
 }

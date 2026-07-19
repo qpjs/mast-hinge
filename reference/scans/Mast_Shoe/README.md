@@ -87,3 +87,12 @@ the mast extrusion's inside section.
 The raised mast-engagement wall height is user-reported as 3/4 in above the
 adjacent base top, measured with a 1/16 in-graduation ruler. This is not the
 overall shoe height or casting-wall thickness.
+
+## Revision A assembly reference
+
+`cad/Shoe.FCStd` and `cad/Assembly.FCStd` embed the 123,980-facet segmented
+surface. The build script uniformly scales it from the reported 2.000 in hole
+spacing, centers the two hole axes on the project origin, aligns their line with
+project Y, maps the open side aft, and maps the fitted paper plane to Z = 0.
+The embedded mesh remains reference-only, is not watertight, and is excluded
+from STEP fabrication exports.

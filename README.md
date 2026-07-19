@@ -102,6 +102,7 @@ marked `DO NOT FABRICATE`.
 ## Revision A package
 
 - `cad/Assembly.FCStd` - closed assembly plus hidden 90-degree motion reference.
+- `cad/Shoe.FCStd` - registered shoe-only scan surface in project coordinates.
 - `cad/LowerHinge.FCStd` - parametric lower formed plate and welded hinge attachments.
 - `cad/UpperHinge.FCStd` - parametric upper plate and replacement tabernacle base.
 - `fabrication/STEP/` - lower, upper, hardware, and assembly STEP exports.
@@ -109,6 +110,10 @@ marked `DO NOT FABRICATE`.
 - `fabrication/Drawings/Tempest_Mast_Hinge_REV_A.pdf` - three-sheet drawing package.
 - `fabrication/Drawings/Assembly_REV_A_*.png` - verified rendered views.
 - `analysis/results/hinge_rev_a_validation.json` - solid, expression, STEP, and motion-sweep results.
+
+The shoe scan is embedded in the native FCStd files for reference and rendering.
+It is an open 123,980-facet surface registered from the reported 2.000 inch hole
+spacing, not a closed fabrication solid, and is intentionally excluded from STEP.
 
 Regenerate the package with FreeCAD 1.1 or later:
 

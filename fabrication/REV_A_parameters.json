@@ -381,8 +381,15 @@
       "description": "45 deg x (inside radius + K x thickness)"
     },
     {
-      "name": "WingHoleDiameter",
+      "name": "WingCornerRadius",
       "value": 0.375,
+      "kind": "length",
+      "status": "DESIGN",
+      "description": "Free-corner radius on each formed attachment flange"
+    },
+    {
+      "name": "WingHoleDiameter",
+      "value": 0.625,
       "kind": "length",
       "status": "DESIGN",
       "description": "A-frame attachment hole diameter"
@@ -396,7 +403,7 @@
     },
     {
       "name": "WingHolePitch",
-      "value": 1.0,
+      "value": 0.875,
       "kind": "length",
       "status": "DESIGN",
       "description": "Fore/aft attachment-hole pitch"
@@ -472,6 +479,13 @@
       "description": "2.375 inches aft of forward edge"
     },
     {
+      "name": "TabTopCornerRadius",
+      "value": 0.25,
+      "kind": "length",
+      "status": "DESIGN",
+      "description": "Small radius on both upper corners of each side wall"
+    },
+    {
       "name": "ShoeEnvelopeWidth",
       "value": 2.75,
       "kind": "length",
@@ -493,6 +507,13 @@
       "description": "Reference-only raised-wall height"
     },
     {
+      "name": "ShoeScanScale",
+      "value": 11.858998168,
+      "kind": "length",
+      "status": "REFERENCE",
+      "description": "Uniform inches/raw-unit scale from reported 2 inch hole spacing"
+    },
+    {
       "name": "CutterMargin",
       "value": 0.25,
       "kind": "length",
@@ -501,7 +522,7 @@
     }
   ],
   "geometry": {
-    "lower_volume_in3": 14.113095721708381,
+    "lower_volume_in3": 13.690218256737422,
     "upper_volume_in3": 7.014751686043132,
     "mast_step_stack_height_in": 0.5,
     "hinge_axis": [
@@ -515,10 +536,19 @@
       0.188
     ]
   },
+  "shoe_scan_reference": {
+    "source": "reference\\scans\\Mast_Shoe\\processed\\Mast_Shoe_segmented_open_surface.obj",
+    "registration": "reference\\scans\\Mast_Shoe\\registered\\planar_registration_report.json",
+    "facet_count": 123980,
+    "uniform_scale_in_per_raw_unit": 11.858998168,
+    "scale_basis": "reported 2.000 inch mounting-hole spacing",
+    "step_exported": false
+  },
   "engineering_hold_reasons": [
     "Deck and shoe fastener diameters require direct verification.",
     "Standing-rig geometry and pivot optimization have not been validated.",
     "Structural design loads and final materials have not been approved.",
-    "Tabernacle slot width is a scan-derived design value."
+    "Tabernacle slot width is a scan-derived design value.",
+    "The shoe scan is an open reference surface with unresolved scale spread."
   ]
 }

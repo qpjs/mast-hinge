@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 
 import FreeCAD as App
+import Mesh
 import Part
 
 
@@ -24,6 +25,18 @@ CAD_DIR = ROOT / "cad"
 STEP_DIR = ROOT / "fabrication" / "STEP"
 DXF_DIR = ROOT / "fabrication" / "DXF"
 DRAWING_DIR = ROOT / "fabrication" / "Drawings"
+SHOE_SCAN_PATH = (
+    ROOT / "reference" / "scans" / "Mast_Shoe" / "processed"
+    / "Mast_Shoe_segmented_open_surface.obj"
+)
+SHOE_REGISTRATION_PATH = (
+    ROOT / "reference" / "scans" / "Mast_Shoe" / "registered"
+    / "planar_registration_report.json"
+)
+SHOE_SEGMENTATION_PATH = (
+    ROOT / "reference" / "scans" / "Mast_Shoe" / "processed"
+    / "segmentation_report.json"
+)
 
 for directory in (CAD_DIR, STEP_DIR, DXF_DIR, DRAWING_DIR):
     directory.mkdir(parents=True, exist_ok=True)
@@ -88,9 +101,10 @@ PARAMETERS = [
     ("WingInsideBendRadius", 0.375, "length", "DESIGN", "Provisional inside bend radius; tooling hold"),
     ("WingKFactor", 0.400, "scalar", "DESIGN", "Provisional neutral-axis K-factor for flat pattern"),
     ("WingBendAllowance", 0.373064, "length", "DERIVED", "45 deg x (inside radius + K x thickness)"),
-    ("WingHoleDiameter", 0.375, "length", "DESIGN", "A-frame attachment hole diameter"),
+    ("WingCornerRadius", 0.375, "length", "DESIGN", "Free-corner radius on each formed attachment flange"),
+    ("WingHoleDiameter", 0.625, "length", "DESIGN", "A-frame attachment hole diameter"),
     ("WingHoleCount", 4, "count", "DESIGN", "Attachment holes per formed side flange"),
-    ("WingHolePitch", 1.000, "length", "DESIGN", "Fore/aft attachment-hole pitch"),
+    ("WingHolePitch", 0.875, "length", "DESIGN", "Fore/aft attachment-hole pitch"),
     ("WingHoleAcross", 0.875, "length", "DESIGN", "Hole center past straight-flange tangent"),
     ("BushingOuterDiameter", 0.750, "length", "DESIGN", "Replaceable hinge bushing outside diameter"),
     ("BushingInnerDiameter", 0.635, "length", "DESIGN", "Hinge bushing inside diameter"),
@@ -101,9 +115,11 @@ PARAMETERS = [
     ("TabSlotWidth", 0.438, "length", "DESIGN", "Midpoint of scan references; verify before release"),
     ("TabSlotLowerZ", 3.375, "length", "REPORTED", "Slot lower end above base top"),
     ("TabSlotCenterY", 0.375, "length", "DERIVED", "2.375 inches aft of forward edge"),
+    ("TabTopCornerRadius", 0.250, "length", "DESIGN", "Small radius on both upper corners of each side wall"),
     ("ShoeEnvelopeWidth", 2.750, "length", "REPORTED", "Reference-only maximum shoe width"),
     ("ShoeEnvelopeLength", 4.625, "length", "REPORTED", "Reference-only maximum shoe length"),
     ("ShoeEnvelopeHeight", 0.750, "length", "REPORTED", "Reference-only raised-wall height"),
+    ("ShoeScanScale", 11.858998168, "length", "REFERENCE", "Uniform inches/raw-unit scale from reported 2 inch hole spacing"),
     ("CutterMargin", 0.250, "length", "DESIGN", "Boolean cutter extension"),
 ]
 
@@ -347,6 +363,13 @@ def wing_geometry_expressions(side):
     return angle, base_x, base_z
 
 
+def local_x_offset_expressions(base_x, base_z, angle, offset):
+    """Move a flange primitive along its rotated local X direction."""
+    x = f"({base_x}) + cos({angle}) * ({offset})"
+    z = f"({base_z}) - sin({angle}) * ({offset})"
+    return x, z
+
+
 def add_fuse(doc, name, shapes):
     obj = doc.addObject("Part::MultiFuse", name)
     obj.Label = name.replace("_", " ")
@@ -537,10 +560,10 @@ def build_lower_document():
         )
         solids.append(bend)
         angle, base_x, base_z = wing_geometry_expressions(side)
-        wing = add_box_rotated_y(
+        wing_main = add_box_rotated_y(
             doc,
-            f"Formed_Wing_{side}",
-            expr("WingFlangeWidth"),
+            f"Formed_Wing_{side}_Main",
+            "Parameters.WingFlangeWidth - Parameters.WingCornerRadius",
             expr("WingForeAftLength"),
             expr("WingThickness"),
             base_x,
@@ -549,6 +572,49 @@ def build_lower_document():
             angle,
             construction,
         )
+        corner_center_offset = (
+            "Parameters.WingFlangeWidth - Parameters.WingCornerRadius"
+        )
+        corner_x, corner_z = local_x_offset_expressions(
+            base_x, base_z, angle, corner_center_offset
+        )
+        outer_web = add_box_rotated_y(
+            doc,
+            f"Formed_Wing_{side}_Outer_Web",
+            expr("WingCornerRadius"),
+            "Parameters.WingForeAftLength - 2 * Parameters.WingCornerRadius",
+            expr("WingThickness"),
+            corner_x,
+            "-Parameters.WingForeAftLength / 2 + Parameters.WingCornerRadius",
+            corner_z,
+            angle,
+            construction,
+        )
+        wing_pieces = [wing_main, outer_web]
+        for corner_name, corner_y in (
+            (
+                "Aft",
+                "-Parameters.WingForeAftLength / 2 + Parameters.WingCornerRadius",
+            ),
+            (
+                "Forward",
+                "Parameters.WingForeAftLength / 2 - Parameters.WingCornerRadius",
+            ),
+        ):
+            wing_pieces.append(
+                add_cylinder_rotated_y(
+                    doc,
+                    f"Formed_Wing_{side}_Corner_{corner_name}",
+                    "2 * Parameters.WingCornerRadius",
+                    expr("WingThickness"),
+                    corner_x,
+                    corner_y,
+                    corner_z,
+                    angle,
+                    construction,
+                )
+            )
+        wing = add_fuse(doc, f"Formed_Wing_{side}", wing_pieces)
         solids.append(wing)
 
     fused = add_fuse(doc, "Lower_Weldment_Unmachined", solids)
@@ -839,12 +905,41 @@ def make_bushing_shape(width):
 
 def make_tabernacle_side_shape(x_center):
     x0 = x_center - P["TabSideThickness"] / 2
+    radius = P["TabTopCornerRadius"]
     plate = Part.makeBox(
         inch(P["TabSideThickness"]),
         inch(P["UpperLength"]),
-        inch(P["TabSideHeight"]),
+        inch(P["TabSideHeight"] - radius),
         App.Vector(inch(x0), -inch(P["UpperLength"] / 2), 0),
     )
+    plate = plate.fuse(
+        Part.makeBox(
+            inch(P["TabSideThickness"]),
+            inch(P["UpperLength"] - 2 * radius),
+            inch(radius),
+            App.Vector(
+                inch(x0),
+                -inch(P["UpperLength"] / 2 - radius),
+                inch(P["TabSideHeight"] - radius),
+            ),
+        )
+    )
+    for y_center in (
+        -P["UpperLength"] / 2 + radius,
+        P["UpperLength"] / 2 - radius,
+    ):
+        plate = plate.fuse(
+            Part.makeCylinder(
+                inch(radius),
+                inch(P["TabSideThickness"]),
+                App.Vector(
+                    inch(x0),
+                    inch(y_center),
+                    inch(P["TabSideHeight"] - radius),
+                ),
+                App.Vector(1, 0, 0),
+            )
+        )
     slot_center_z = P["TabSlotLowerZ"] + P["TabSlotLength"] / 2
     straight = P["TabSlotLength"] - P["TabSlotWidth"]
     cutter = Part.makeBox(
@@ -866,22 +961,108 @@ def make_tabernacle_side_shape(x_center):
                 App.Vector(1, 0, 0),
             )
         )
-    return plate.cut(cutter)
+    return plate.cut(cutter).removeSplitter()
+
+
+def rotation_about_x_matrix(angle_degrees, pivot_y, pivot_z):
+    to_origin = App.Matrix()
+    to_origin.move(App.Vector(0, -pivot_y, -pivot_z))
+    rotation = App.Matrix()
+    rotation.rotateX(math.radians(angle_degrees))
+    from_origin = App.Matrix()
+    from_origin.move(App.Vector(0, pivot_y, pivot_z))
+    return from_origin.multiply(rotation.multiply(to_origin))
+
+
+def make_registered_shoe_mesh():
+    """Scale and register the segmented shoe surface in project coordinates."""
+    registration = json.loads(SHOE_REGISTRATION_PATH.read_text(encoding="ascii"))
+    segmentation = json.loads(SHOE_SEGMENTATION_PATH.read_text(encoding="ascii"))
+    holes = registration["mesh_projection"]["ordered_hole_centers_raw"]
+    upper_x, upper_z = holes["upper_mount"]
+    lower_x, lower_z = holes["lower_mount"]
+    delta_x = upper_x - lower_x
+    delta_z = upper_z - lower_z
+    raw_spacing = math.hypot(delta_x, delta_z)
+    forward_x = delta_x / raw_spacing
+    forward_z = delta_z / raw_spacing
+    starboard_x = forward_z
+    starboard_z = -forward_x
+    midpoint_x = (upper_x + lower_x) / 2
+    midpoint_z = (upper_z + lower_z) / 2
+    plane_a, plane_b, plane_c = segmentation["paper_detection"][
+        "plane_coefficients_a_b_c"
+    ]
+    scale_mm = inch(P["ShoeScanScale"])
+
+    matrix = App.Matrix()
+    matrix.A11 = scale_mm * starboard_x
+    matrix.A12 = 0
+    matrix.A13 = scale_mm * starboard_z
+    matrix.A14 = -scale_mm * (
+        starboard_x * midpoint_x + starboard_z * midpoint_z
+    )
+    matrix.A21 = scale_mm * forward_x
+    matrix.A22 = 0
+    matrix.A23 = scale_mm * forward_z
+    matrix.A24 = -scale_mm * (
+        forward_x * midpoint_x + forward_z * midpoint_z
+    )
+    matrix.A31 = -scale_mm * plane_a
+    matrix.A32 = scale_mm
+    matrix.A33 = -scale_mm * plane_b
+    matrix.A34 = -scale_mm * plane_c
+
+    shoe_mesh = Mesh.Mesh(str(SHOE_SCAN_PATH))
+    shoe_mesh.transform(matrix)
+    metadata = {
+        "source": str(SHOE_SCAN_PATH.relative_to(ROOT)),
+        "registration": str(SHOE_REGISTRATION_PATH.relative_to(ROOT)),
+        "segmentation": str(SHOE_SEGMENTATION_PATH.relative_to(ROOT)),
+        "facet_count": shoe_mesh.CountFacets,
+        "raw_hole_spacing": raw_spacing,
+        "registered_hole_spacing_in": raw_spacing * P["ShoeScanScale"],
+    }
+    return shoe_mesh, metadata
+
+
+def add_shoe_reference_properties(obj, metadata):
+    obj.addProperty("App::PropertyString", "Status", "Engineering")
+    obj.addProperty("App::PropertyString", "SourceMesh", "Engineering")
+    obj.addProperty("App::PropertyString", "RegistrationReport", "Engineering")
+    obj.addProperty("App::PropertyString", "ScaleBasis", "Engineering")
+    obj.addProperty("App::PropertyInteger", "FacetCount", "Engineering")
+    obj.Status = "SCAN-DERIVED REFERENCE SURFACE - NOT A FABRICATION SOLID"
+    obj.SourceMesh = metadata["source"]
+    obj.RegistrationReport = metadata["registration"]
+    obj.ScaleBasis = "Uniform scale from reported 2.000 inch mounting-hole spacing"
+    obj.FacetCount = metadata["facet_count"]
+
+
+def build_shoe_document():
+    name = "Shoe"
+    close_document(name)
+    doc = App.newDocument(name)
+    add_parameter_sheet(doc)
+    add_metadata(doc, "Existing cast mast shoe scan reference", "REVISION A - REFERENCE ONLY")
+    shoe_mesh, metadata = make_registered_shoe_mesh()
+    shoe = doc.addObject("Mesh::Feature", "Mast_Shoe_Scan_Reference")
+    shoe.Label = "Existing Cast Mast Shoe - Registered Scan"
+    shoe.Mesh = shoe_mesh
+    add_shoe_reference_properties(shoe, metadata)
+    set_view(shoe, color=(0.48, 0.50, 0.52), transparency=4)
+    doc.recompute()
+    doc.saveAs(str(CAD_DIR / "Shoe.FCStd"))
+    return doc, shoe_mesh, metadata
 
 
 def transform_about_x(shape, angle_degrees, pivot_y, pivot_z):
-    matrix = App.Matrix()
-    matrix.move(App.Vector(0, -pivot_y, -pivot_z))
-    rotation = App.Matrix()
-    rotation.rotateX(math.radians(angle_degrees))
-    matrix = rotation.multiply(matrix)
-    translate = App.Matrix()
-    translate.move(App.Vector(0, pivot_y, pivot_z))
-    matrix = translate.multiply(matrix)
-    return shape.transformGeometry(matrix)
+    return shape.transformGeometry(
+        rotation_about_x_matrix(angle_degrees, pivot_y, pivot_z)
+    )
 
 
-def build_assembly(lower_final, upper_final):
+def build_assembly(lower_final, upper_final, shoe_mesh, shoe_metadata):
     name = "Assembly"
     close_document(name)
     doc = App.newDocument(name)
@@ -967,20 +1148,14 @@ def build_assembly(lower_final, upper_final):
         closed.addObject(side_obj)
         tab_shapes.append(side_obj.Shape.copy())
 
-    shoe = doc.addObject("Part::Feature", "Shoe_Reference_Envelope")
-    shoe.Label = "Existing Shoe Envelope - Reference Only"
-    shoe.Shape = Part.makeBox(
-        inch(P["ShoeEnvelopeWidth"]),
-        inch(P["ShoeEnvelopeLength"]),
-        inch(P["ShoeEnvelopeHeight"]),
-        App.Vector(-inch(P["ShoeEnvelopeWidth"] / 2), -inch(P["ShoeEnvelopeLength"] / 2), 0),
-    )
-    set_view(shoe, color=(0.46, 0.48, 0.50), transparency=72)
-    shoe.addProperty("App::PropertyString", "Status", "Engineering")
-    shoe.Status = "REFERENCE ENVELOPE ONLY - NOT A FABRICATION SOLID"
+    shoe = doc.addObject("Mesh::Feature", "Shoe_Scan_Reference")
+    shoe.Label = "Existing Cast Mast Shoe - Registered Scan"
+    shoe.Mesh = shoe_mesh.copy()
+    add_shoe_reference_properties(shoe, shoe_metadata)
+    set_view(shoe, color=(0.48, 0.50, 0.52), transparency=4)
     closed.addObject(shoe)
 
-    moving_shapes = [upper.Shape.copy(), shoe.Shape.copy()] + tab_shapes
+    moving_shapes = [upper.Shape.copy()] + tab_shapes
     raised_shape = Part.makeCompound(moving_shapes)
     raised_shape = transform_about_x(
         raised_shape,
@@ -993,6 +1168,20 @@ def build_assembly(lower_final, upper_final):
     raised.Shape = raised_shape
     set_view(raised, color=(0.36, 0.55, 0.78), transparency=65)
     motion.addObject(raised)
+    raised_shoe_mesh = shoe_mesh.copy()
+    raised_shoe_mesh.transform(
+        rotation_about_x_matrix(
+            90,
+            inch(P["HingeAxisY"]),
+            inch(P["HingeAxisZ"]),
+        )
+    )
+    raised_shoe = doc.addObject("Mesh::Feature", "Shoe_Scan_Raised_90")
+    raised_shoe.Label = "Existing Cast Mast Shoe at 90 Degrees"
+    raised_shoe.Mesh = raised_shoe_mesh
+    add_shoe_reference_properties(raised_shoe, shoe_metadata)
+    set_view(raised_shoe, color=(0.31, 0.53, 0.76), transparency=32)
+    motion.addObject(raised_shoe)
     set_view(motion, visible=False)
 
     doc.recompute()
@@ -1002,7 +1191,6 @@ def build_assembly(lower_final, upper_final):
         upper,
         hinge_pin,
         lock_pin,
-        shoe,
     ] + [obj for obj in closed.Group if obj.Name.startswith("Tabernacle_Side_")]
     Part.export(export_objects, str(STEP_DIR / "Assembly_REV_A.step"))
 
@@ -1013,20 +1201,46 @@ def build_assembly(lower_final, upper_final):
     return doc
 
 
-def write_r12_dxf(path, width, length, holes, title, outline=None, bend_lines=None):
+def write_r12_dxf(
+    path,
+    width,
+    length,
+    holes,
+    title,
+    outline=None,
+    bend_lines=None,
+    profile_entities=None,
+):
     def line(x1, y1, x2, y2, layer="PROFILE"):
         return ["0", "LINE", "8", layer, "10", f"{x1:.6f}", "20", f"{y1:.6f}", "11", f"{x2:.6f}", "21", f"{y2:.6f}"]
 
     def circle(x, y, diameter, layer):
         return ["0", "CIRCLE", "8", layer, "10", f"{x:.6f}", "20", f"{y:.6f}", "40", f"{diameter / 2:.6f}"]
 
+    def arc(x, y, radius, start_angle, end_angle, layer="PROFILE"):
+        return [
+            "0", "ARC", "8", layer,
+            "10", f"{x:.6f}", "20", f"{y:.6f}",
+            "40", f"{radius:.6f}",
+            "50", f"{start_angle:.6f}", "51", f"{end_angle:.6f}",
+        ]
+
     x0, x1 = -width / 2, width / 2
     y0, y1 = -length / 2, length / 2
     if outline is None:
         outline = ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
     entities = []
-    for start, end in zip(outline, outline[1:] + outline[:1]):
-        entities += line(start[0], start[1], end[0], end[1])
+    if profile_entities is None:
+        for start, end in zip(outline, outline[1:] + outline[:1]):
+            entities += line(start[0], start[1], end[0], end[1])
+    else:
+        for entity in profile_entities:
+            if entity[0] == "LINE":
+                entities += line(*entity[1:])
+            elif entity[0] == "ARC":
+                entities += arc(*entity[1:])
+            else:
+                raise ValueError(f"Unsupported DXF profile entity {entity[0]}")
     for start, end in bend_lines or ():
         entities += line(start[0], start[1], end[0], end[1], "BEND_LINE")
     for x, y, diameter, layer in holes:
@@ -1075,19 +1289,24 @@ def write_dxf_profiles():
     plate_y = P["LowerLength"] / 2
     wing_x = plate_x + P["WingBendAllowance"] + P["WingFlangeWidth"]
     wing_y = P["WingForeAftLength"] / 2
-    lower_outline = (
-        (-plate_x, -plate_y),
-        (plate_x, -plate_y),
-        (plate_x, -wing_y),
-        (wing_x, -wing_y),
-        (wing_x, wing_y),
-        (plate_x, wing_y),
-        (plate_x, plate_y),
-        (-plate_x, plate_y),
-        (-plate_x, wing_y),
-        (-wing_x, wing_y),
-        (-wing_x, -wing_y),
-        (-plate_x, -wing_y),
+    corner_radius = P["WingCornerRadius"]
+    lower_profile_entities = (
+        ("LINE", -plate_x, -plate_y, plate_x, -plate_y),
+        ("LINE", plate_x, -plate_y, plate_x, -wing_y),
+        ("LINE", plate_x, -wing_y, wing_x - corner_radius, -wing_y),
+        ("ARC", wing_x - corner_radius, -wing_y + corner_radius, corner_radius, 270, 360),
+        ("LINE", wing_x, -wing_y + corner_radius, wing_x, wing_y - corner_radius),
+        ("ARC", wing_x - corner_radius, wing_y - corner_radius, corner_radius, 0, 90),
+        ("LINE", wing_x - corner_radius, wing_y, plate_x, wing_y),
+        ("LINE", plate_x, wing_y, plate_x, plate_y),
+        ("LINE", plate_x, plate_y, -plate_x, plate_y),
+        ("LINE", -plate_x, plate_y, -plate_x, wing_y),
+        ("LINE", -plate_x, wing_y, -wing_x + corner_radius, wing_y),
+        ("ARC", -wing_x + corner_radius, wing_y - corner_radius, corner_radius, 90, 180),
+        ("LINE", -wing_x, wing_y - corner_radius, -wing_x, -wing_y + corner_radius),
+        ("ARC", -wing_x + corner_radius, -wing_y + corner_radius, corner_radius, 180, 270),
+        ("LINE", -wing_x + corner_radius, -wing_y, -plate_x, -wing_y),
+        ("LINE", -plate_x, -wing_y, -plate_x, -plate_y),
     )
     lower_bend_lines = (
         ((-plate_x, -wing_y), (-plate_x, wing_y)),
@@ -1101,8 +1320,8 @@ def write_dxf_profiles():
         P["LowerLength"],
         lower_holes,
         "LOWER FORMED PLATE LASER PROFILE",
-        outline=lower_outline,
         bend_lines=lower_bend_lines,
+        profile_entities=lower_profile_entities,
     )
     upper_holes = [
         (0, -P["ShoeHoleSpacing"] / 2, P["ShoeHoleDiameter"], "SHOE_HOLES"),
@@ -1154,11 +1373,20 @@ def write_parameter_manifest(lower_final, upper_final):
             "hinge_axis": [0.0, P["HingeAxisY"], P["HingeAxisZ"]],
             "locking_axis": [0.0, P["LockAxisY"], P["LockAxisZ"]],
         },
+        "shoe_scan_reference": {
+            "source": str(SHOE_SCAN_PATH.relative_to(ROOT)),
+            "registration": str(SHOE_REGISTRATION_PATH.relative_to(ROOT)),
+            "facet_count": 123980,
+            "uniform_scale_in_per_raw_unit": P["ShoeScanScale"],
+            "scale_basis": "reported 2.000 inch mounting-hole spacing",
+            "step_exported": False,
+        },
         "engineering_hold_reasons": [
             "Deck and shoe fastener diameters require direct verification.",
             "Standing-rig geometry and pivot optimization have not been validated.",
             "Structural design loads and final materials have not been approved.",
             "Tabernacle slot width is a scan-derived design value.",
+            "The shoe scan is an open reference surface with unresolved scale spread.",
         ],
     }
     (ROOT / "fabrication" / "REV_A_parameters.json").write_text(
@@ -1169,11 +1397,12 @@ def write_parameter_manifest(lower_final, upper_final):
 def main():
     lower_doc, lower_final = build_lower_document()
     upper_doc, upper_final = build_upper_document()
+    shoe_doc, shoe_mesh, shoe_metadata = build_shoe_document()
     lower_doc.recompute()
     upper_doc.recompute()
     if lower_final.Shape.isNull() or upper_final.Shape.isNull():
         raise RuntimeError("Generated a null hinge shape")
-    build_assembly(lower_final, upper_final)
+    build_assembly(lower_final, upper_final, shoe_mesh, shoe_metadata)
     write_dxf_profiles()
     write_parameter_manifest(lower_final, upper_final)
     print(f"Generated Revision A hinge files under {ROOT}")

@@ -76,7 +76,7 @@ def read_simple_r12_entities(path):
         if code == "0":
             if current:
                 entities.append(current)
-            current = {"type": value} if value in ("LINE", "CIRCLE") else None
+            current = {"type": value} if value in ("LINE", "ARC", "CIRCLE") else None
         elif current is not None:
             current[code] = value
     if current:
@@ -90,6 +90,7 @@ def main():
 
     lower_doc = App.openDocument(str(CAD_DIR / "LowerHinge.FCStd"))
     upper_doc = App.openDocument(str(CAD_DIR / "UpperHinge.FCStd"))
+    shoe_doc = App.openDocument(str(CAD_DIR / "Shoe.FCStd"))
     assembly_doc = App.openDocument(str(CAD_DIR / "Assembly.FCStd"))
     lower = lower_doc.getObject("LowerHinge_REV_A").Shape
     upper = upper_doc.getObject("UpperHinge_REV_A").Shape
@@ -121,6 +122,23 @@ def main():
 
     wing_geometry = {}
     expected_hole_count = int(parameters["WingHoleCount"])
+    maximum_hole_y = (
+        (expected_hole_count - 1) / 2 * parameters["WingHolePitch"]
+    )
+    wing_hole_radius = parameters["WingHoleDiameter"] / 2
+    wing_hole_edge_clearances = {
+        "bend_tangent_in": parameters["WingHoleAcross"] - wing_hole_radius,
+        "free_edge_in": (
+            parameters["WingFlangeWidth"]
+            - parameters["WingHoleAcross"]
+            - wing_hole_radius
+        ),
+        "fore_aft_end_in": (
+            parameters["WingForeAftLength"] / 2
+            - maximum_hole_y
+            - wing_hole_radius
+        ),
+    }
     expected_bend_allowance = math.radians(parameters["WingBendAngle"]) * (
         parameters["WingInsideBendRadius"]
         + parameters["WingKFactor"] * parameters["WingThickness"]
@@ -130,7 +148,7 @@ def main():
     )
     wing_geometry_valid = True
     for side, expected_x_sign in (("Port", -1), ("Starboard", 1)):
-        wing = lower_doc.getObject(f"Formed_Wing_{side}")
+        wing = lower_doc.getObject(f"Formed_Wing_{side}_Main")
         bend_outer = lower_doc.getObject(f"Formed_Bend_{side}_Outer")
         bend_inner = lower_doc.getObject(f"Formed_Bend_{side}_Inner_Cutter")
         bend = lower_doc.getObject(f"Formed_Bend_{side}")
@@ -141,6 +159,13 @@ def main():
         outer_angle_deg = bend_outer.Angle.Value
         inner_angle_deg = bend_inner.Angle.Value
         bend_thickness = outer_radius_in - inner_radius_in
+        corner_features = [
+            lower_doc.getObject(f"Formed_Wing_{side}_Corner_Aft"),
+            lower_doc.getObject(f"Formed_Wing_{side}_Corner_Forward"),
+        ]
+        corner_radii_in = [
+            feature.Radius.Value / MM_PER_IN for feature in corner_features
+        ]
         hole_cutters = [
             lower_doc.getObject(f"Wing_Hole_Cutter_{side}_{index}")
             for index in range(1, expected_hole_count + 1)
@@ -159,6 +184,10 @@ def main():
             and abs(inner_angle_deg - parameters["WingBendAngle"]) < 1.0e-8
             and abs(bend_thickness - parameters["WingThickness"]) < 1.0e-8
             and bend.Shape.isValid()
+            and all(
+                abs(radius - parameters["WingCornerRadius"]) < 1.0e-8
+                for radius in corner_radii_in
+            )
             and len(hole_cutters) == expected_hole_count
             and max(normal_errors) < 1.0e-10
         )
@@ -169,6 +198,7 @@ def main():
             "inside_bend_radius_in": inner_radius_in,
             "radial_bend_thickness_in": bend_thickness,
             "bend_sector_angle_deg": outer_angle_deg,
+            "free_corner_radii_in": corner_radii_in,
             "attachment_hole_count": len(hole_cutters),
             "attachment_hole_y_coordinates_in": hole_y_coordinates,
             "max_hole_axis_orthogonality_error": max(normal_errors),
@@ -177,6 +207,54 @@ def main():
 
     lower_primitives, lower_missing = expression_coverage(lower_doc)
     upper_primitives, upper_missing = expression_coverage(upper_doc)
+
+    shoe = shoe_doc.getObject("Mast_Shoe_Scan_Reference")
+    assembly_shoe = assembly_doc.getObject("Shoe_Scan_Reference")
+    raised_shoe = assembly_doc.getObject("Shoe_Scan_Raised_90")
+    shoe_registration = json.loads(
+        (
+            ROOT / "reference" / "scans" / "Mast_Shoe" / "registered"
+            / "planar_registration_report.json"
+        ).read_text(encoding="ascii")
+    )
+    raw_hole_spacing = shoe_registration["pair_measurements"][
+        "upper_mount__to__lower_mount"
+    ]["mesh_distance_raw"]
+    registered_hole_spacing = raw_hole_spacing * parameters["ShoeScanScale"]
+    shoe_bbox = shoe.Mesh.BoundBox
+    shoe_reference = {
+        "facet_count": shoe.Mesh.CountFacets,
+        "assembly_facet_count": assembly_shoe.Mesh.CountFacets,
+        "raised_facet_count": raised_shoe.Mesh.CountFacets,
+        "registered_hole_spacing_in": registered_hole_spacing,
+        "plan_width_in": shoe_bbox.XLength / MM_PER_IN,
+        "plan_length_in": shoe_bbox.YLength / MM_PER_IN,
+        "height_range_in": [shoe_bbox.ZMin / MM_PER_IN, shoe_bbox.ZMax / MM_PER_IN],
+        "status": shoe.Status,
+    }
+    shoe_reference_valid = (
+        shoe.Mesh.CountFacets > 100000
+        and assembly_shoe.Mesh.CountFacets == shoe.Mesh.CountFacets
+        and raised_shoe.Mesh.CountFacets == shoe.Mesh.CountFacets
+        and abs(registered_hole_spacing - parameters["ShoeHoleSpacing"]) < 1.0e-8
+        and assembly_doc.getObject("Shoe_Reference_Envelope") is None
+    )
+
+    tab_wall_geometry = {}
+    tab_wall_valid = True
+    for side in ("Port", "Starboard"):
+        wall = assembly_doc.getObject(f"Tabernacle_Side_{side}").Shape
+        valid = (
+            wall.isValid()
+            and len(wall.Solids) == 1
+            and abs(wall.BoundBox.ZMax / MM_PER_IN - parameters["TabSideHeight"]) < 1.0e-8
+        )
+        tab_wall_valid = tab_wall_valid and valid
+        tab_wall_geometry[side.lower()] = {
+            "valid": valid,
+            "solid_count": len(wall.Solids),
+            "top_corner_radius_in": parameters["TabTopCornerRadius"],
+        }
 
     closed_common = lower.common(upper)
     pivot_y = parameters["HingeAxisY"] * MM_PER_IN
@@ -223,6 +301,7 @@ def main():
     )
     lower_dxf_expected_counts = {
         "LINE:PROFILE": 12,
+        "ARC:PROFILE": 4,
         "LINE:BEND_LINE": 4,
         "CIRCLE:THRU_HOLES": 4,
         "CIRCLE:FORMED_WING_HOLES": 2 * expected_hole_count,
@@ -245,6 +324,12 @@ def main():
         errors.append("Clocked dowel pattern violates a modeled plate, side-plate, or shoe clearance")
     if not wing_geometry_valid:
         errors.append("Formed side flange angle, direction, or attachment-hole geometry is invalid")
+    if min(wing_hole_edge_clearances.values()) <= 0:
+        errors.append("Enlarged wing attachment holes break through a flange edge")
+    if not tab_wall_valid:
+        errors.append("A rounded-corner tabernacle side wall is invalid")
+    if not shoe_reference_valid:
+        errors.append("Registered shoe scan reference is missing, mis-scaled, or replaced by the old envelope")
     if bend_allowance_error > 1.0e-6:
         errors.append("Flat-pattern bend allowance does not match the named radius, K-factor, thickness, and angle")
     if not raised.isValid():
@@ -297,8 +382,11 @@ def main():
             "bend_allowance_in": parameters["WingBendAllowance"],
             "calculated_bend_allowance_in": expected_bend_allowance,
             "bend_allowance_error_in": bend_allowance_error,
+            "attachment_hole_edge_clearances_in": wing_hole_edge_clearances,
             "sides": wing_geometry,
         },
+        "tabernacle_wall_geometry": tab_wall_geometry,
+        "shoe_scan_reference": shoe_reference,
         "step_round_trip": step_checks,
         "lower_flat_pattern_dxf": {
             "layer_entity_counts": lower_dxf_layer_counts,

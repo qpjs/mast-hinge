@@ -581,3 +581,26 @@ clevis rails to the lower plate; use three holes per side; bend the flanges to
 0.375 in inside-radius bend. The DXF uses K 0.40 and 0.373 in bend allowance;
 shop tooling/deduction, material grain direction, attachment load cases, and
 local reinforcement remain on engineering hold.
+
+## Decision 034 - Round exposed plate corners and embed the actual shoe scan
+
+**Decision:** Increase the formed-wing attachment holes to 0.625 in diameter,
+set their pitch to 0.875 in, and round each wing's two free corners to 0.375 in.
+Round the two upper corners of each tabernacle side wall to 0.250 in. Replace the
+assembly's rectangular shoe envelope with the segmented shoe-only scan surface.
+
+**Reason:** The larger openings provide a more useful future attachment
+interface. Rounded exposed corners remove sharp snag and impact points. The
+scan surface communicates the retained casting, recess, walls, aft opening, and
+actual irregular outline that the envelope concealed.
+
+**Alternatives considered:** Retain 0.375 in holes; use three larger holes;
+round all flange-root corners; retain square tabernacle tops; create an invented
+nominal shoe solid; wait for a watertight reverse-engineered casting.
+
+**Status:** Accepted for Revision A visualization and packaging. The shoe mesh
+is uniformly scaled from the reported 2.000 in mounting-hole spacing, centered
+at the hole midpoint, aligned with its open side aft, and placed on the scanned
+paper plane at Z = 0. It remains an open reference surface and is excluded from
+STEP. Hole load cases, edge-distance approval, and final corner radii remain on
+engineering hold.

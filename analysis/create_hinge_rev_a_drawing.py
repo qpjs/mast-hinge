@@ -174,8 +174,38 @@ def draw_lower_plan(c, x, y, scale):
     c.setFillColor(colors.HexColor("#DCE1E4"))
     c.rect(x - w / 2, y - h / 2, w, h, fill=1)
     c.setFillColor(colors.HexColor("#C7D6DE"))
-    c.rect(x - w / 2 - flange_projection, y - flange_length / 2, flange_projection, flange_length, fill=1)
-    c.rect(x + w / 2, y - flange_length / 2, flange_projection, flange_length, fill=1)
+    corner_radius_x = P["WingCornerRadius"] * math.cos(bend_angle) * scale
+    corner_radius_y = P["WingCornerRadius"] * scale
+    curve_x = 0.55228475 * corner_radius_x
+    curve_y = 0.55228475 * corner_radius_y
+    bottom = y - flange_length / 2
+    top = y + flange_length / 2
+    for side in (-1, 1):
+        root = x + side * w / 2
+        outer = root + side * flange_projection
+        path = c.beginPath()
+        path.moveTo(root, bottom)
+        path.lineTo(outer - side * corner_radius_x, bottom)
+        path.curveTo(
+            outer - side * (corner_radius_x - curve_x),
+            bottom,
+            outer,
+            bottom + corner_radius_y - curve_y,
+            outer,
+            bottom + corner_radius_y,
+        )
+        path.lineTo(outer, top - corner_radius_y)
+        path.curveTo(
+            outer,
+            top - corner_radius_y + curve_y,
+            outer - side * (corner_radius_x - curve_x),
+            top,
+            outer - side * corner_radius_x,
+            top,
+        )
+        path.lineTo(root, top)
+        path.close()
+        c.drawPath(path, fill=1, stroke=1)
     c.saveState()
     c.setDash(3, 2)
     c.setStrokeColor(ACCENT)
@@ -261,7 +291,31 @@ def draw_tab_elevation(c, x, y, scale):
     height = P["TabSideHeight"] * scale
     c.setStrokeColor(INK)
     c.setFillColor(colors.HexColor("#C7A66B"))
-    c.rect(x, y, width, height, fill=1)
+    radius = P["TabTopCornerRadius"] * scale
+    curve = 0.55228475 * radius
+    path = c.beginPath()
+    path.moveTo(x, y)
+    path.lineTo(x + width, y)
+    path.lineTo(x + width, y + height - radius)
+    path.curveTo(
+        x + width,
+        y + height - radius + curve,
+        x + width - radius + curve,
+        y + height,
+        x + width - radius,
+        y + height,
+    )
+    path.lineTo(x + radius, y + height)
+    path.curveTo(
+        x + radius - curve,
+        y + height,
+        x,
+        y + height - radius + curve,
+        x,
+        y + height - radius,
+    )
+    path.close()
+    c.drawPath(path, fill=1, stroke=1)
     slot_y = y + P["TabSlotLowerZ"] * scale
     slot_h = P["TabSlotLength"] * scale
     slot_w = P["TabSlotWidth"] * scale
@@ -287,6 +341,7 @@ def page_one(c):
         ("5", "Replaceable hinge bushing", "5"),
         ("6", "1/4 vertical locating dowel", "4"),
         ("7", "Replacement tabernacle side plate", "2"),
+        ("8", "Registered existing-shoe scan reference", "1"),
     ]
     table(c, 6.30 * inch, 4.20 * inch, [0.45 * inch, 3.25 * inch, 0.55 * inch], rows, row_h=0.245 * inch)
     label(c, 0.35 * inch, 2.05 * inch, "DESIGN BASIS", 8, True)
@@ -295,7 +350,7 @@ def page_one(c):
         "Closed compression transfers through the machined upper/lower bearing faces. Pins provide alignment, rotation, and retention.",
         "Five alternating knuckles use replaceable 0.750 OD bushings around a removable 0.625 pin.",
         "Four vertical dowels use a 90-degree clocked pattern. A separate 0.500 forward pin resists opening.",
-        "Integral port and starboard flanges bend upward 45 degrees and provide four attachment holes per side.",
+        "Integral port and starboard flanges have radiused free corners and four 0.625 attachment holes per side.",
     ]
     yy = 1.88 * inch
     for number, note in enumerate(notes, start=1):
@@ -317,8 +372,8 @@ def page_two(c):
         ("Counterbore", "0.625 DIA x 0.125 DEEP", "DESIGN"),
         ("Hinge barrel", "1.000 OD / 0.750 BORE", "DESIGN"),
         ("Hinge axis", "Y -3.250 / Z +0.250", "DESIGN"),
-        ("Formed flanges", "1.750 STRAIGHT x 4.500 / 45 DEG", "DESIGN"),
-        ("Flange holes", "4/SIDE; 0.375 DIA; 1.000 PITCH", "DESIGN"),
+        ("Formed flanges", "1.750 x 4.500; 45 DEG; R0.375", "DESIGN"),
+        ("Flange holes", "4/SIDE; 0.625 DIA; 0.875 PITCH", "DESIGN"),
     ]
     table(c, 6.20 * inch, 6.58 * inch, [1.25 * inch, 2.05 * inch, 0.85 * inch], rows, row_h=0.285 * inch)
     label(c, 6.20 * inch, 3.74 * inch, "FABRICATION NOTES", 8, True)
@@ -354,7 +409,7 @@ def page_three(c):
         ("Dowel holes", "0.252 REAM", "DESIGN"),
         ("Dowel clocking", "A 1.550 / B 1.650 / 90 DEG", "DESIGN"),
         ("Locking bore", "0.515", "DESIGN"),
-        ("Side plates", "0.250 x 8.125 HIGH", "REPORTED"),
+        ("Side plates", "0.250 x 8.125; TOP R0.250", "MIXED"),
         ("Side slot", "0.438 x 3.750", "HOLD"),
     ]
     table(c, 8.00 * inch, 6.55 * inch, [0.75 * inch, 1.25 * inch, 0.55 * inch], rows, row_h=0.285 * inch, font_size=5.2)
@@ -364,7 +419,7 @@ def page_three(c):
         "Fixture side plates to the reported 4.125 outside width and 5.500 fore/aft length before TIG welding.",
         "Machine the lower bearing face after welding. It is the positive stop and primary compression surface.",
         "Ream dowel receivers after welding using the closed lower plate as a transfer fixture.",
-        "Use the existing cast shoe as the final fit-control article. The translucent CAD shoe is only a reported envelope.",
+        "The assembly contains the registered 123,980-facet shoe-only scan surface. It is reference-only, not a fabrication solid.",
         "Verify slot width, deck hole diameter, shoe hole diameter, mast rotation clearance, and all load cases before release.",
     ]
     yy = 3.84 * inch

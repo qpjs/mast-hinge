@@ -56,9 +56,11 @@
 - [x] Generate `cad/LowerHinge.FCStd`, `cad/UpperHinge.FCStd`, and
   `cad/Assembly.FCStd` with named Spreadsheet parameters.
 - [x] Produce Revision A STEP, DXF, PDF, and rendered-image deliverables.
+- [x] Replace the assembly shoe envelope with the registered shoe-only scan
+  surface while preserving its reference-only status.
 - [x] Validate single-solid B-reps, zero closed interference, STEP round trips,
   complete primitive expression coverage, and 0-95 degree rotation clearance.
-- [ ] Replace the shoe reference envelope with the verified parametric casting.
+- [ ] Replace the registered open shoe scan with the verified parametric casting.
 - [ ] Validate the selected pivot against standing-rig geometry.
 - [ ] Complete structural analysis and release material/weld specifications.
 - [ ] Verify deck and shoe hole diameters, tabernacle slot width, dowel fits,
