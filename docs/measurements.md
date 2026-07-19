@@ -97,6 +97,7 @@ perpendicular scale or a dimensionally faithful flatbed scan.
 | TB-013 | Shoe mounting-hole spacing and diameters | REQUIRED | | | Caliper/pin gauges | Include X/Y location. |
 | TB-014 | Plate perpendicularity/parallelism | REQUIRED | | | Square/CMM | As-built condition. |
 | TB-015 | Side-plate tracing two-axis calibration | REQUIRED | | | Flatbed scan at stated DPI, or retrace on 5-square/in graph paper | Include the full outer profile and slot; keep the paper flat. |
+| TB-016 | Tabernacle/desk scene segmentation review | VERIFIED | Tabernacle isolated | N/A | `analysis/inspect_tabernacle_scan.py`; plan and oblique QA renders | Desk geometry excluded. Derivative is an open surface at the fitted desk plane. |
 
 ## Deck mounting plate
 

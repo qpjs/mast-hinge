@@ -9,6 +9,8 @@
 - [x] Visually inspect the shoe-only derivative against plan and oblique renders.
 - [x] Register and segment the base-plate scan from the wooden desk scene.
 - [x] Visually inspect the base-plate derivative against plan and oblique renders.
+- [x] Register and segment the tabernacle scan from the wooden desk scene.
+- [x] Visually inspect the tabernacle derivative against plan and oblique renders.
 - [x] Rectify the graph-paper reference images at 0.200 in per square.
 - [x] Cross-check scan scale against rectified outlines and hole patterns.
 - [ ] Resolve the base-plate central-hole scan/tracing residual (up to 0.15134 in).
@@ -16,6 +18,7 @@
 - [ ] Obtain all `REQUIRED` mast-shoe measurements in `measurements.md`.
 - [ ] Build and verify `cad/Shoe.FCStd` as a parametric casting model.
 - [ ] Obtain all `REQUIRED` tabernacle measurements.
+- [ ] Verify tabernacle OBJ scale against direct hole spacing and overall dimensions.
 - [ ] Obtain a two-axis calibrated side-plate profile to replace `IMG_4198`.
 - [ ] Build and verify `cad/Tabernacle.FCStd` as a fabricated assembly.
 - [ ] Obtain all `REQUIRED` deck-mount measurements.

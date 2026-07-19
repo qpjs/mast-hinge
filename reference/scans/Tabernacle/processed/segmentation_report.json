@@ -1,0 +1,73 @@
+{
+  "status": "REFERENCE_ONLY_UNSCALED_OPEN_SURFACE",
+  "source": {
+    "obj": "reference\\scans\\Tabernacle\\raw\\Tabernacle.obj",
+    "obj_sha256": "43cbe96c7f65adab347ec684822a7e643a742a1c49594bde208132daaa117d30",
+    "texture": "reference\\scans\\Tabernacle\\raw\\tex_u1_v1_diffuse.jpg",
+    "texture_sha256": "ee4cc9e1c9b8249f8296216a4478ecb2d6f1baa6ba1c80d4fa43fe96d407f582"
+  },
+  "scene": {
+    "units": "undeclared_obj_units",
+    "vertex_count": 334990,
+    "face_count": 669984,
+    "bounds": {
+      "minimum": [
+        -0.0751314,
+        -0.124822,
+        -0.0640564
+      ],
+      "maximum": [
+        0.0751305,
+        0.124822,
+        0.0640564
+      ],
+      "size": [
+        0.1502619,
+        0.249644,
+        0.1281128
+      ]
+    }
+  },
+  "desk_detection": {
+    "wood_red_green_ratio": 1.45,
+    "wood_red_blue_ratio": 1.7,
+    "wood_minimum_saturation": 0.4,
+    "minimum_plane_normal_y": 0.9,
+    "wood_face_count": 22509,
+    "plane_inlier_count": 18883,
+    "plane_equation": "y = a*x + b*z + c",
+    "plane_coefficients_a_b_c": [
+      -0.0025940881908555866,
+      0.0027156145982779184,
+      -0.08902987535872138
+    ],
+    "inlier_residual_mad_raw": 0.00017853357485654586
+  },
+  "segmentation": {
+    "method": "seed_connected_component_above_fitted_wood_desk_plane",
+    "seed_face": 62820,
+    "clearance_ratio": 0.01,
+    "clearance_raw": 0.00249644,
+    "selected_vertex_count": 313807,
+    "selected_face_count": 626569,
+    "bounds_raw": {
+      "minimum": [
+        -0.0685349,
+        -0.0874219,
+        -0.0549431
+      ],
+      "maximum": [
+        0.0730419,
+        0.124822,
+        0.0546227
+      ],
+      "size": [
+        0.1415768,
+        0.21224389999999999,
+        0.1095658
+      ]
+    },
+    "watertight": false,
+    "scale_verified": false
+  }
+}

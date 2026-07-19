@@ -190,3 +190,22 @@ round calculated evidence to common nominal fractions.
 **Status:** Accepted. Use `1 in = 25.4 mm` exactly. Do not reinterpret measured or
 trace-derived values as nominal fractional-inch dimensions without physical
 verification.
+
+## Decision 013 - Segment the tabernacle from the wooden desk
+
+**Decision:** Preserve the complete OBJ scene as raw evidence. Fit the
+texture-classified wooden desk plane and retain the raised connected component
+containing the highest tabernacle surface. Preserve the bottom plate and two
+vertical plates as one scan reference while retaining their fabricated-part
+identity for future parametric CAD.
+
+**Reason:** The tabernacle and desk are reconstructed as one scene mesh. A
+height-gated connected component removes the desk without replacing the actual
+welded assembly with an idealized U extrusion.
+
+**Alternatives considered:** Convert the complete scene; manually crop the OBJ;
+separate the three plates before scale verification; assume the OBJ uses meters.
+
+**Status:** Accepted for reference-surface extraction. Plan and oblique QA retain
+the bottom plate, both vertical plates, both slots, and the two mounting holes.
+The result remains unscaled, open, and prohibited as direct fabrication geometry.

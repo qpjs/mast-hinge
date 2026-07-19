@@ -10,10 +10,10 @@ to be connected after raising, using its normal final adjustment travel.
 
 Phase 1 is active. No replacement hinge geometry is authorized yet.
 
-The current source package includes photographs, graph-paper tracings, a
-mast-shoe scene scan, and a base-plate scene scan. The shoe and base plate have
-been separated from their capture backgrounds as unscaled, open reference
-surfaces. The graph-paper photographs have been perspective-rectified at five
+The current source package includes photographs, graph-paper tracings, and scene
+scans of the mast shoe, base plate, and fabricated tabernacle. All three scanned
+parts have been separated from their capture backgrounds as unscaled, open
+reference surfaces. The graph-paper photographs have been perspective-rectified at five
 squares per inch, with calibration reports and QA overlays preserved beside the
 derived images. The scan plan projections have also been registered to the
 tracings by corresponding holes. Those fitted scales remain reference-only;
