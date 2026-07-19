@@ -1,0 +1,163 @@
+{
+  "revision": "A",
+  "status": "PASS",
+  "errors": [],
+  "native_shapes": {
+    "lower": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 169642.83992221876
+    },
+    "upper": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 114951.18482329666
+    },
+    "raised_reference": {
+      "valid": true,
+      "solid_count": 4
+    }
+  },
+  "closed_interference_volume_mm3": 0.0,
+  "max_sweep_interference_volume_mm3": 0.0,
+  "rotation_sweep": [
+    {
+      "angle_deg": 0,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 5,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 10,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 15,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 20,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 25,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 30,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 35,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 40,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 45,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 50,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 55,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 60,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 65,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 70,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 75,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 80,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 85,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 90,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    },
+    {
+      "angle_deg": 95,
+      "interference_volume_mm3": 0.0,
+      "moving_shape_valid": true
+    }
+  ],
+  "parameterization": {
+    "lower_primitive_count": 29,
+    "upper_primitive_count": 15,
+    "lower_missing_expressions": [],
+    "upper_missing_expressions": []
+  },
+  "step_round_trip": [
+    {
+      "path": "fabrication\\STEP\\LowerHinge_REV_A.step",
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 169642.83992221887
+    },
+    {
+      "path": "fabrication\\STEP\\UpperHinge_REV_A.step",
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 114951.18482329669
+    },
+    {
+      "path": "fabrication\\STEP\\Assembly_REV_A.step",
+      "valid": true,
+      "solid_count": 7,
+      "volume_mm3": 832018.4492257335
+    },
+    {
+      "path": "fabrication\\STEP\\HingeHardware_REV_A.step",
+      "valid": true,
+      "solid_count": 11,
+      "volume_mm3": 47111.05130453006
+    }
+  ],
+  "engineering_hold_remains": [
+    "Deck and shoe fastener diameters require direct verification.",
+    "Standing-rig geometry and pivot optimization have not been validated.",
+    "Structural design loads and final materials have not been approved.",
+    "Tabernacle slot width is a scan-derived design value."
+  ]
+}

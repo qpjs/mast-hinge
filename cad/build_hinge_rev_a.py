@@ -1,0 +1,980 @@
+"""Build the Revision A Tempest mast hinge in FreeCAD.
+
+Run with:
+    freecadcmd.exe cad/build_hinge_rev_a.py
+
+The generated part documents use standard FreeCAD Part primitives and Boolean
+features. Every dimensional property on those primitives is connected to a
+named Spreadsheet parameter. No sketches are used in this revision.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+from pathlib import Path
+
+import FreeCAD as App
+import Part
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CAD_DIR = ROOT / "cad"
+STEP_DIR = ROOT / "fabrication" / "STEP"
+DXF_DIR = ROOT / "fabrication" / "DXF"
+DRAWING_DIR = ROOT / "fabrication" / "Drawings"
+
+for directory in (CAD_DIR, STEP_DIR, DXF_DIR, DRAWING_DIR):
+    directory.mkdir(parents=True, exist_ok=True)
+
+MM_PER_IN = 25.4
+
+
+# Values are inches unless the kind is "angle" or "count". REPORT values are
+# user-supplied physical measurements. DESIGN values are Revision A selections
+# that remain subject to structural and on-boat verification.
+PARAMETERS = [
+    ("LowerWidth", 5.125, "length", "REPORTED", "Original base-plate width"),
+    ("LowerLength", 6.125, "length", "REPORTED", "Original base-plate length"),
+    ("LowerThickness", 0.250, "length", "REPORTED", "Original base-plate thickness retained"),
+    ("UpperWidth", 4.125, "length", "REPORTED", "Original tabernacle outside width"),
+    ("UpperLength", 5.500, "length", "REPORTED", "Original tabernacle length"),
+    ("UpperThickness", 0.250, "length", "REPORTED", "Original tabernacle plate thickness retained"),
+    ("DeckHoleSpanX", 4.000, "length", "REPORTED", "Deck-hole transverse center spacing"),
+    ("DeckHoleSpanY", 5.000, "length", "REPORTED", "Deck-hole fore/aft center spacing"),
+    ("DeckHoleDiameter", 0.344, "length", "DESIGN", "Clearance for provisional 5/16 deck fastener"),
+    ("DeckCounterboreDiameter", 0.625, "length", "DESIGN", "Flush low-head fastener counterbore"),
+    ("DeckCounterboreDepth", 0.125, "length", "DESIGN", "Leaves 0.125 inch plate ligament"),
+    ("ShoeHoleSpacing", 2.000, "length", "REPORTED", "Shoe mounting-hole center spacing"),
+    ("ShoeHoleDiameter", 0.344, "length", "DESIGN", "Clearance for reported 5/16 shoe fastener"),
+    ("DowelDiameter", 0.250, "length", "DESIGN", "Vertical locating dowel nominal diameter"),
+    ("DowelReceiverDiameter", 0.252, "length", "DESIGN", "Upper reamed receiver diameter"),
+    ("DowelLowerEmbed", 0.125, "length", "DESIGN", "Dowel press-fit depth in lower plate"),
+    ("DowelUpperEmbed", 0.125, "length", "DESIGN", "Dowel engagement in upper plate"),
+    ("DowelX", 1.625, "length", "DESIGN", "Dowel transverse coordinate magnitude"),
+    ("DowelY", 2.125, "length", "DESIGN", "Dowel fore/aft coordinate magnitude"),
+    ("KnuckleSpan", 4.750, "length", "DESIGN", "Overall five-knuckle axial span"),
+    ("KnuckleGap", 0.020, "length", "DESIGN", "Axial clearance between adjacent knuckles"),
+    ("KnuckleWidth", 0.934, "length", "DERIVED", "(KnuckleSpan - 4 KnuckleGap) / 5"),
+    ("KnuckleOuterDiameter", 1.000, "length", "DESIGN", "Machined or welded hinge barrel outside diameter"),
+    ("KnuckleBoreDiameter", 0.750, "length", "DESIGN", "Bushing outside diameter"),
+    ("HingePinDiameter", 0.625, "length", "DESIGN", "Removable primary hinge pin"),
+    ("HingePinClearance", 0.010, "length", "DESIGN", "Diametral running clearance in bushing"),
+    ("HingePinLength", 5.500, "length", "DESIGN", "Pin grip plus head and retainer allowance"),
+    ("HingePinHeadDiameter", 0.875, "length", "DESIGN", "Integral pin head diameter"),
+    ("HingePinHeadThickness", 0.125, "length", "DESIGN", "Integral pin head thickness"),
+    ("HingePinRetainerHole", 0.156, "length", "DESIGN", "Hairpin/R-clip cross-hole diameter"),
+    ("HingeWebOverlap", 0.500, "length", "DESIGN", "Web overlap onto plate"),
+    ("HingeAxisY", -3.250, "length", "DERIVED", "-UpperLength/2 - KnuckleOuterDiameter/2"),
+    ("HingeAxisZ", 0.250, "length", "DERIVED", "-UpperThickness + KnuckleOuterDiameter/2"),
+    ("LockOuterDiameter", 0.875, "length", "DESIGN", "Forward locking clevis barrel outside diameter"),
+    ("LockPinDiameter", 0.500, "length", "DESIGN", "Forward removable locking pin"),
+    ("LockBoreDiameter", 0.515, "length", "DESIGN", "Forward locking pin running bore"),
+    ("LockPinLength", 2.250, "length", "DESIGN", "Forward pin overall shaft length"),
+    ("LockPinHeadDiameter", 0.750, "length", "DESIGN", "Forward pin head diameter"),
+    ("LockPinHeadThickness", 0.125, "length", "DESIGN", "Forward pin head thickness"),
+    ("LockPinRetainerHole", 0.125, "length", "DESIGN", "Forward pin retainer cross-hole"),
+    ("LockLugWidth", 0.750, "length", "DESIGN", "Upper center locking lug width"),
+    ("LockEarWidth", 0.500, "length", "DESIGN", "Each lower locking clevis ear width"),
+    ("LockAxialGap", 0.020, "length", "DESIGN", "Locking clevis axial clearance each side"),
+    ("LockAxisY", 3.500, "length", "DERIVED", "LowerLength/2 + LockOuterDiameter/2"),
+    ("LockAxisZ", 0.188, "length", "DERIVED", "-UpperThickness + LockOuterDiameter/2"),
+    ("LockWebOverlap", 0.250, "length", "DESIGN", "Locking-lug overlap onto plate"),
+    ("WingThickness", 0.250, "length", "DESIGN", "A-frame attachment wing plate thickness"),
+    ("WingLength", 1.250, "length", "DESIGN", "A-frame wing fore/aft length"),
+    ("WingHeight", 1.500, "length", "DESIGN", "A-frame wing height above deck plane"),
+    ("WingHoleDiameter", 0.500, "length", "DESIGN", "A-frame clevis attachment hole"),
+    ("WingHoleY", 0.000, "length", "DESIGN", "A-frame hole fore/aft coordinate"),
+    ("WingHoleZ", 0.350, "length", "DESIGN", "A-frame hole height above shoe datum"),
+    ("BushingOuterDiameter", 0.750, "length", "DESIGN", "Replaceable hinge bushing outside diameter"),
+    ("BushingInnerDiameter", 0.635, "length", "DESIGN", "Hinge bushing inside diameter"),
+    ("TabSideThickness", 0.250, "length", "REPORTED", "Original fabricated side-plate thickness"),
+    ("TabSideHeight", 8.125, "length", "REPORTED", "Side height above tabernacle base top"),
+    ("TabInsideWidth", 3.625, "length", "DERIVED", "UpperWidth - 2 TabSideThickness"),
+    ("TabSlotLength", 3.375, "length", "REPORTED", "Corrected slot length"),
+    ("TabSlotWidth", 0.438, "length", "DESIGN", "Midpoint of scan references; verify before release"),
+    ("TabSlotLowerZ", 3.375, "length", "REPORTED", "Slot lower end above base top"),
+    ("TabSlotCenterY", 0.375, "length", "DERIVED", "2.375 inches aft of forward edge"),
+    ("ShoeEnvelopeWidth", 2.750, "length", "REPORTED", "Reference-only maximum shoe width"),
+    ("ShoeEnvelopeLength", 4.625, "length", "REPORTED", "Reference-only maximum shoe length"),
+    ("ShoeEnvelopeHeight", 0.750, "length", "REPORTED", "Reference-only raised-wall height"),
+    ("CutterMargin", 0.250, "length", "DESIGN", "Boolean cutter extension"),
+]
+
+P = {name: value for name, value, _kind, _status, _description in PARAMETERS}
+
+
+def inch(value: float) -> float:
+    return value * MM_PER_IN
+
+
+def expr(name: str) -> str:
+    return f"Parameters.{name}"
+
+
+def close_document(name: str) -> None:
+    if name in App.listDocuments():
+        App.closeDocument(name)
+
+
+def add_parameter_sheet(doc: App.Document):
+    sheet = doc.addObject("Spreadsheet::Sheet", "Parameters")
+    sheet.Label = "Revision A Named Parameters"
+    headers = ("Parameter", "Value", "Status", "Engineering definition")
+    for column, value in zip(("A", "B", "C", "D"), headers):
+        sheet.set(f"{column}1", value)
+    for row, (name, value, kind, status, description) in enumerate(PARAMETERS, start=2):
+        sheet.set(f"A{row}", name)
+        if kind == "length":
+            quantity = f"{value:.6f} in"
+            # Spreadsheet treats a leading negative quantity as text unless it
+            # is entered as a formula.
+            sheet.set(f"B{row}", f"={quantity}" if value < 0 else quantity)
+        elif kind == "angle":
+            sheet.set(f"B{row}", f"{value:.6f} deg")
+        else:
+            sheet.set(f"B{row}", f"{value:.6f}")
+        sheet.setAlias(f"B{row}", name)
+        sheet.set(f"C{row}", status)
+        sheet.set(f"D{row}", description)
+    sheet.setColumnWidth("A", 25)
+    sheet.setColumnWidth("B", 18)
+    sheet.setColumnWidth("C", 14)
+    sheet.setColumnWidth("D", 55)
+    return sheet
+
+
+def add_metadata(doc: App.Document, part_name: str, release_status: str):
+    info = doc.addObject("App::FeaturePython", "EngineeringMetadata")
+    info.Label = "Engineering Metadata"
+    info.addProperty("App::PropertyString", "PartName", "Revision")
+    info.addProperty("App::PropertyString", "Revision", "Revision")
+    info.addProperty("App::PropertyString", "ReleaseStatus", "Revision")
+    info.addProperty("App::PropertyString", "CoordinateSystem", "Revision")
+    info.addProperty("App::PropertyString", "CompressionLoadPath", "Engineering")
+    info.addProperty("App::PropertyString", "PinLoadIntent", "Engineering")
+    info.addProperty("App::PropertyString", "MaterialBasis", "Engineering")
+    info.addProperty("App::PropertyString", "ModelMethod", "Engineering")
+    info.PartName = part_name
+    info.Revision = "A"
+    info.ReleaseStatus = release_status
+    info.CoordinateSystem = (
+        "Origin at shoe-hole midpoint on shoe mounting plane; "
+        "X port/starboard, Y fore/aft (forward positive), Z up"
+    )
+    info.CompressionLoadPath = (
+        "Upper plate lower bearing face to lower plate upper bearing face; "
+        "hinge and lock pins are excluded from primary sailing compression"
+    )
+    info.PinLoadIntent = "Alignment, raising rotation, and closed-state retention only"
+    info.MaterialBasis = (
+        "Geometry model uses provisional 316L plate/barrel, polymer bushings, "
+        "and galling-resistant pin recommendations; final selection requires loads"
+    )
+    info.ModelMethod = (
+        "Standard Part primitives and Boolean features driven by Spreadsheet expressions; "
+        "no sketches are used"
+    )
+    return info
+
+
+def set_expression(obj, property_name: str, expression: str) -> None:
+    obj.setExpression(property_name, expression)
+
+
+def add_box(doc, name, lx, ly, lz, x, y, z, group=None):
+    obj = doc.addObject("Part::Box", name)
+    obj.Label = name.replace("_", " ")
+    obj.Length = 1
+    obj.Width = 1
+    obj.Height = 1
+    set_expression(obj, "Length", lx)
+    set_expression(obj, "Width", ly)
+    set_expression(obj, "Height", lz)
+    set_expression(obj, "Placement.Base.x", x)
+    set_expression(obj, "Placement.Base.y", y)
+    set_expression(obj, "Placement.Base.z", z)
+    if group:
+        group.addObject(obj)
+    return obj
+
+
+def add_cylinder_x(doc, name, diameter, length, x, y, z, group=None):
+    obj = doc.addObject("Part::Cylinder", name)
+    obj.Label = name.replace("_", " ")
+    obj.Radius = 1
+    obj.Height = 1
+    obj.Angle = 360
+    obj.Placement.Rotation = App.Rotation(App.Vector(0, 1, 0), 90)
+    set_expression(obj, "Radius", f"{diameter} / 2")
+    set_expression(obj, "Height", length)
+    set_expression(obj, "Placement.Base.x", x)
+    set_expression(obj, "Placement.Base.y", y)
+    set_expression(obj, "Placement.Base.z", z)
+    if group:
+        group.addObject(obj)
+    return obj
+
+
+def add_cylinder_z(doc, name, diameter, height, x, y, z, group=None):
+    obj = doc.addObject("Part::Cylinder", name)
+    obj.Label = name.replace("_", " ")
+    obj.Radius = 1
+    obj.Height = 1
+    obj.Angle = 360
+    set_expression(obj, "Radius", f"{diameter} / 2")
+    set_expression(obj, "Height", height)
+    set_expression(obj, "Placement.Base.x", x)
+    set_expression(obj, "Placement.Base.y", y)
+    set_expression(obj, "Placement.Base.z", z)
+    if group:
+        group.addObject(obj)
+    return obj
+
+
+def add_fuse(doc, name, shapes):
+    obj = doc.addObject("Part::MultiFuse", name)
+    obj.Label = name.replace("_", " ")
+    obj.Shapes = shapes
+    obj.Refine = True
+    return obj
+
+
+def add_cut(doc, name, base, tool):
+    obj = doc.addObject("Part::Cut", name)
+    obj.Label = name.replace("_", " ")
+    obj.Base = base
+    obj.Tool = tool
+    obj.Refine = True
+    return obj
+
+
+def set_view(obj, color=None, transparency=None, visible=None):
+    """Apply presentation settings when the GUI module is available."""
+    if not App.GuiUp or obj.ViewObject is None:
+        return
+    if color is not None:
+        obj.ViewObject.ShapeColor = color
+    if transparency is not None:
+        obj.ViewObject.Transparency = transparency
+    if visible is not None:
+        obj.ViewObject.Visibility = visible
+
+
+def add_knuckle_segment(doc, index, owner, construction):
+    prefix = f"{owner}_Knuckle_{index + 1}"
+    x_start = (
+        f"-Parameters.KnuckleSpan / 2 + {index} * "
+        "(Parameters.KnuckleWidth + Parameters.KnuckleGap)"
+    )
+    barrel = add_cylinder_x(
+        doc,
+        f"{prefix}_Barrel",
+        expr("KnuckleOuterDiameter"),
+        expr("KnuckleWidth"),
+        x_start,
+        expr("HingeAxisY"),
+        expr("HingeAxisZ"),
+        construction,
+    )
+    if owner == "Lower":
+        web_y = "Parameters.HingeAxisY"
+        web_length = (
+            "-Parameters.UpperLength / 2 - Parameters.HingeAxisY"
+        )
+        web_z = "-Parameters.UpperThickness - Parameters.LowerThickness"
+        web_height = (
+            "Parameters.HingeAxisZ + "
+            "Parameters.UpperThickness + Parameters.LowerThickness"
+        )
+    else:
+        web_y = "Parameters.HingeAxisY"
+        web_length = (
+            "-Parameters.UpperLength / 2 + Parameters.HingeWebOverlap - "
+            "Parameters.HingeAxisY"
+        )
+        web_z = "-Parameters.UpperThickness"
+        web_height = (
+            "Parameters.HingeAxisZ + "
+            "Parameters.UpperThickness"
+        )
+    web = add_box(
+        doc,
+        f"{prefix}_Web",
+        expr("KnuckleWidth"),
+        web_length,
+        web_height,
+        x_start,
+        web_y,
+        web_z,
+        construction,
+    )
+    return barrel, web
+
+
+def build_lower_document():
+    name = "LowerHinge"
+    close_document(name)
+    doc = App.newDocument(name)
+    add_parameter_sheet(doc)
+    add_metadata(doc, "Lower hinge plate and welded attachments", "REVISION A - ENGINEERING HOLD")
+    construction = doc.addObject("App::DocumentObjectGroup", "Construction")
+    construction.Label = "Parametric Construction"
+
+    plate = add_box(
+        doc,
+        "Lower_Plate_Blank",
+        expr("LowerWidth"),
+        expr("LowerLength"),
+        expr("LowerThickness"),
+        "-Parameters.LowerWidth / 2",
+        "-Parameters.LowerLength / 2",
+        "-Parameters.UpperThickness - Parameters.LowerThickness",
+        construction,
+    )
+    solids = [plate]
+
+    for index in (0, 2, 4):
+        solids.extend(add_knuckle_segment(doc, index, "Lower", construction))
+
+    # Two lower clevis ears alternate around the upper center locking lug.
+    left_x = (
+        "-Parameters.LockLugWidth / 2 - Parameters.LockAxialGap - "
+        "Parameters.LockEarWidth"
+    )
+    right_x = "Parameters.LockLugWidth / 2 + Parameters.LockAxialGap"
+    for side, x_start in (("Port", left_x), ("Starboard", right_x)):
+        barrel = add_cylinder_x(
+            doc,
+            f"Lower_Lock_{side}_Barrel",
+            expr("LockOuterDiameter"),
+            expr("LockEarWidth"),
+            x_start,
+            expr("LockAxisY"),
+            expr("LockAxisZ"),
+            construction,
+        )
+        web = add_box(
+            doc,
+            f"Lower_Lock_{side}_Web",
+            expr("LockEarWidth"),
+            (
+                "Parameters.LockAxisY - "
+                "(Parameters.LowerLength / 2 - Parameters.LockWebOverlap)"
+            ),
+            (
+                "Parameters.LockAxisZ + "
+                "Parameters.UpperThickness + Parameters.LowerThickness"
+            ),
+            x_start,
+            "Parameters.LowerLength / 2 - Parameters.LockWebOverlap",
+            "-Parameters.UpperThickness - Parameters.LowerThickness",
+            construction,
+        )
+        solids.extend((barrel, web))
+
+    # Port and starboard wings accept future A-frame clevises.
+    for side, x_start in (
+        ("Port", "-Parameters.LowerWidth / 2 - Parameters.WingThickness"),
+        ("Starboard", "Parameters.LowerWidth / 2"),
+    ):
+        wing = add_box(
+            doc,
+            f"AFrame_Wing_{side}",
+            expr("WingThickness"),
+            expr("WingLength"),
+            expr("WingHeight"),
+            x_start,
+            "Parameters.WingHoleY - Parameters.WingLength / 2",
+            "-Parameters.UpperThickness - Parameters.LowerThickness",
+            construction,
+        )
+        solids.append(wing)
+
+    fused = add_fuse(doc, "Lower_Weldment_Unmachined", solids)
+
+    cutters = []
+    through_z = (
+        "-Parameters.UpperThickness - Parameters.LowerThickness - Parameters.CutterMargin"
+    )
+    through_height = "Parameters.LowerThickness + 2 * Parameters.CutterMargin"
+    for ix, x_sign in enumerate((-1, 1), start=1):
+        for iy, y_sign in enumerate((-1, 1), start=1):
+            x = f"{x_sign} * Parameters.DeckHoleSpanX / 2"
+            y = f"{y_sign} * Parameters.DeckHoleSpanY / 2"
+            cutters.append(
+                add_cylinder_z(
+                    doc,
+                    f"Deck_Through_Cutter_{ix}_{iy}",
+                    expr("DeckHoleDiameter"),
+                    through_height,
+                    x,
+                    y,
+                    through_z,
+                    construction,
+                )
+            )
+            cutters.append(
+                add_cylinder_z(
+                    doc,
+                    f"Deck_Counterbore_Cutter_{ix}_{iy}",
+                    expr("DeckCounterboreDiameter"),
+                    "Parameters.DeckCounterboreDepth + Parameters.CutterMargin",
+                    x,
+                    y,
+                    "-Parameters.UpperThickness - Parameters.DeckCounterboreDepth",
+                    construction,
+                )
+            )
+
+    for ix, x_sign in enumerate((-1, 1), start=1):
+        for iy, y_sign in enumerate((-1, 1), start=1):
+            cutters.append(
+                add_cylinder_z(
+                    doc,
+                    f"Dowel_Seat_Cutter_{ix}_{iy}",
+                    expr("DowelDiameter"),
+                    "Parameters.DowelLowerEmbed + Parameters.CutterMargin",
+                    f"{x_sign} * Parameters.DowelX",
+                    f"{y_sign} * Parameters.DowelY",
+                    "-Parameters.UpperThickness - Parameters.DowelLowerEmbed",
+                    construction,
+                )
+            )
+
+    cutters.append(
+        add_cylinder_x(
+            doc,
+            "Hinge_Bore_Cutter",
+            expr("KnuckleBoreDiameter"),
+            "Parameters.KnuckleSpan + 2 * Parameters.CutterMargin",
+            "-Parameters.KnuckleSpan / 2 - Parameters.CutterMargin",
+            expr("HingeAxisY"),
+            expr("HingeAxisZ"),
+            construction,
+        )
+    )
+    cutters.append(
+        add_cylinder_x(
+            doc,
+            "Lock_Bore_Cutter",
+            expr("LockBoreDiameter"),
+            (
+                "Parameters.LockLugWidth + 2 * Parameters.LockEarWidth + "
+                "2 * Parameters.LockAxialGap + 2 * Parameters.CutterMargin"
+            ),
+            (
+                "-Parameters.LockLugWidth / 2 - Parameters.LockAxialGap - "
+                "Parameters.LockEarWidth - Parameters.CutterMargin"
+            ),
+            expr("LockAxisY"),
+            expr("LockAxisZ"),
+            construction,
+        )
+    )
+    for side, x_start in (
+        ("Port", "-Parameters.LowerWidth / 2 - Parameters.WingThickness - Parameters.CutterMargin"),
+        ("Starboard", "Parameters.LowerWidth / 2 - Parameters.CutterMargin"),
+    ):
+        cutters.append(
+            add_cylinder_x(
+                doc,
+                f"Wing_Hole_Cutter_{side}",
+                expr("WingHoleDiameter"),
+                "Parameters.WingThickness + 2 * Parameters.CutterMargin",
+                x_start,
+                expr("WingHoleY"),
+                expr("WingHoleZ"),
+                construction,
+            )
+        )
+
+    cutter_fuse = add_fuse(doc, "Lower_Machining_Cutters", cutters)
+    final = add_cut(doc, "LowerHinge_REV_A", fused, cutter_fuse)
+    final.Label = "LOWER HINGE REV A - ENGINEERING HOLD"
+    final.addProperty("App::PropertyString", "BearingFace", "Engineering")
+    final.addProperty("App::PropertyString", "Fabrication", "Engineering")
+    final.BearingFace = "Machine upper face flat; it is the primary compression stop"
+    final.Fabrication = "CNC/laser-cut plate and webs; full-penetration TIG weld; line-bore after welding"
+    set_view(final, color=(0.69, 0.72, 0.75))
+    set_view(construction, visible=False)
+    doc.recompute()
+    path = CAD_DIR / "LowerHinge.FCStd"
+    doc.recompute()
+    doc.saveAs(str(path))
+    Part.export([final], str(STEP_DIR / "LowerHinge_REV_A.step"))
+    return doc, final
+
+
+def build_upper_document():
+    name = "UpperHinge"
+    close_document(name)
+    doc = App.newDocument(name)
+    add_parameter_sheet(doc)
+    add_metadata(doc, "Upper hinge plate and replacement tabernacle base", "REVISION A - ENGINEERING HOLD")
+    construction = doc.addObject("App::DocumentObjectGroup", "Construction")
+    construction.Label = "Parametric Construction"
+
+    plate = add_box(
+        doc,
+        "Upper_Plate_Blank",
+        expr("UpperWidth"),
+        expr("UpperLength"),
+        expr("UpperThickness"),
+        "-Parameters.UpperWidth / 2",
+        "-Parameters.UpperLength / 2",
+        "-Parameters.UpperThickness",
+        construction,
+    )
+    solids = [plate]
+    for index in (1, 3):
+        solids.extend(add_knuckle_segment(doc, index, "Upper", construction))
+
+    lock_barrel = add_cylinder_x(
+        doc,
+        "Upper_Lock_Center_Barrel",
+        expr("LockOuterDiameter"),
+        expr("LockLugWidth"),
+        "-Parameters.LockLugWidth / 2",
+        expr("LockAxisY"),
+        expr("LockAxisZ"),
+        construction,
+    )
+    lock_web = add_box(
+        doc,
+        "Upper_Lock_Center_Web",
+        expr("LockLugWidth"),
+        (
+            "Parameters.LockAxisY - "
+            "(Parameters.UpperLength / 2 - Parameters.LockWebOverlap)"
+        ),
+        (
+            "Parameters.LockAxisZ + "
+            "Parameters.UpperThickness"
+        ),
+        "-Parameters.LockLugWidth / 2",
+        "Parameters.UpperLength / 2 - Parameters.LockWebOverlap",
+        "-Parameters.UpperThickness",
+        construction,
+    )
+    solids.extend((lock_barrel, lock_web))
+    fused = add_fuse(doc, "Upper_Weldment_Unmachined", solids)
+
+    cutters = []
+    through_z = "-Parameters.UpperThickness - Parameters.CutterMargin"
+    through_height = "Parameters.UpperThickness + 2 * Parameters.CutterMargin"
+    for index, y_sign in enumerate((-1, 1), start=1):
+        cutters.append(
+            add_cylinder_z(
+                doc,
+                f"Shoe_Hole_Cutter_{index}",
+                expr("ShoeHoleDiameter"),
+                through_height,
+                "0 in",
+                f"{y_sign} * Parameters.ShoeHoleSpacing / 2",
+                through_z,
+                construction,
+            )
+        )
+    for ix, x_sign in enumerate((-1, 1), start=1):
+        for iy, y_sign in enumerate((-1, 1), start=1):
+            cutters.append(
+                add_cylinder_z(
+                    doc,
+                    f"Dowel_Receiver_Cutter_{ix}_{iy}",
+                    expr("DowelReceiverDiameter"),
+                    through_height,
+                    f"{x_sign} * Parameters.DowelX",
+                    f"{y_sign} * Parameters.DowelY",
+                    through_z,
+                    construction,
+                )
+            )
+    cutters.append(
+        add_cylinder_x(
+            doc,
+            "Hinge_Bore_Cutter",
+            expr("KnuckleBoreDiameter"),
+            "Parameters.KnuckleSpan + 2 * Parameters.CutterMargin",
+            "-Parameters.KnuckleSpan / 2 - Parameters.CutterMargin",
+            expr("HingeAxisY"),
+            expr("HingeAxisZ"),
+            construction,
+        )
+    )
+    cutters.append(
+        add_cylinder_x(
+            doc,
+            "Lock_Bore_Cutter",
+            expr("LockBoreDiameter"),
+            "Parameters.LockLugWidth + 2 * Parameters.CutterMargin",
+            "-Parameters.LockLugWidth / 2 - Parameters.CutterMargin",
+            expr("LockAxisY"),
+            expr("LockAxisZ"),
+            construction,
+        )
+    )
+    cutter_fuse = add_fuse(doc, "Upper_Machining_Cutters", cutters)
+    final = add_cut(doc, "UpperHinge_REV_A", fused, cutter_fuse)
+    final.Label = "UPPER HINGE / TABERNACLE BASE REV A - ENGINEERING HOLD"
+    final.addProperty("App::PropertyString", "BearingFace", "Engineering")
+    final.addProperty("App::PropertyString", "Fabrication", "Engineering")
+    final.BearingFace = "Machine lower face flat; it is the closed positive stop and compression bearing"
+    final.Fabrication = "Weld new tabernacle side plates to upper face after hinge machining"
+    set_view(final, color=(0.84, 0.86, 0.88))
+    set_view(construction, visible=False)
+    doc.recompute()
+    path = CAD_DIR / "UpperHinge.FCStd"
+    doc.saveAs(str(path))
+    Part.export([final], str(STEP_DIR / "UpperHinge_REV_A.step"))
+    return doc, final
+
+
+def make_pin_shape(diameter, length, head_diameter, head_thickness, retainer_hole):
+    radius = inch(diameter / 2)
+    shaft = Part.makeCylinder(radius, inch(length), App.Vector(-inch(length) / 2, 0, 0), App.Vector(1, 0, 0))
+    head = Part.makeCylinder(
+        inch(head_diameter / 2),
+        inch(head_thickness),
+        App.Vector(-inch(length) / 2 - inch(head_thickness), 0, 0),
+        App.Vector(1, 0, 0),
+    )
+    pin = shaft.fuse(head)
+    hole_x = inch(length) / 2 - inch(0.180)
+    cross = Part.makeCylinder(
+        inch(retainer_hole / 2),
+        inch(diameter * 2),
+        App.Vector(hole_x, -inch(diameter), 0),
+        App.Vector(0, 1, 0),
+    )
+    return pin.cut(cross)
+
+
+def make_bushing_shape(width):
+    outer = Part.makeCylinder(
+        inch(P["BushingOuterDiameter"] / 2),
+        inch(width),
+        App.Vector(0, 0, 0),
+        App.Vector(1, 0, 0),
+    )
+    inner = Part.makeCylinder(
+        inch(P["BushingInnerDiameter"] / 2),
+        inch(width + 0.020),
+        App.Vector(-inch(0.010), 0, 0),
+        App.Vector(1, 0, 0),
+    )
+    return outer.cut(inner)
+
+
+def make_tabernacle_side_shape(x_center):
+    x0 = x_center - P["TabSideThickness"] / 2
+    plate = Part.makeBox(
+        inch(P["TabSideThickness"]),
+        inch(P["UpperLength"]),
+        inch(P["TabSideHeight"]),
+        App.Vector(inch(x0), -inch(P["UpperLength"] / 2), 0),
+    )
+    slot_center_z = P["TabSlotLowerZ"] + P["TabSlotLength"] / 2
+    straight = P["TabSlotLength"] - P["TabSlotWidth"]
+    cutter = Part.makeBox(
+        inch(P["TabSideThickness"] + 0.200),
+        inch(P["TabSlotWidth"]),
+        inch(straight),
+        App.Vector(
+            inch(x0 - 0.100),
+            inch(P["TabSlotCenterY"] - P["TabSlotWidth"] / 2),
+            inch(slot_center_z - straight / 2),
+        ),
+    )
+    for z_center in (slot_center_z - straight / 2, slot_center_z + straight / 2):
+        cutter = cutter.fuse(
+            Part.makeCylinder(
+                inch(P["TabSlotWidth"] / 2),
+                inch(P["TabSideThickness"] + 0.200),
+                App.Vector(inch(x0 - 0.100), inch(P["TabSlotCenterY"]), inch(z_center)),
+                App.Vector(1, 0, 0),
+            )
+        )
+    return plate.cut(cutter)
+
+
+def transform_about_x(shape, angle_degrees, pivot_y, pivot_z):
+    matrix = App.Matrix()
+    matrix.move(App.Vector(0, -pivot_y, -pivot_z))
+    rotation = App.Matrix()
+    rotation.rotateX(math.radians(angle_degrees))
+    matrix = rotation.multiply(matrix)
+    translate = App.Matrix()
+    translate.move(App.Vector(0, pivot_y, pivot_z))
+    matrix = translate.multiply(matrix)
+    return shape.transformGeometry(matrix)
+
+
+def build_assembly(lower_final, upper_final):
+    name = "Assembly"
+    close_document(name)
+    doc = App.newDocument(name)
+    add_parameter_sheet(doc)
+    add_metadata(doc, "Tempest mast hinge closed assembly", "REVISION A - ENGINEERING HOLD")
+
+    closed = doc.addObject("App::DocumentObjectGroup", "Closed_Assembly")
+    closed.Label = "Closed Sailing Position"
+    motion = doc.addObject("App::DocumentObjectGroup", "Raised_90_Reference")
+    motion.Label = "90 Degree Motion Reference"
+
+    lower = doc.addObject("Part::Feature", "Lower_Hinge")
+    lower.Label = "Lower Hinge"
+    lower.Shape = lower_final.Shape.copy()
+    set_view(lower, color=(0.66, 0.69, 0.72))
+    closed.addObject(lower)
+
+    upper = doc.addObject("Part::Feature", "Upper_Hinge")
+    upper.Label = "Upper Hinge / Tabernacle Base"
+    upper.Shape = upper_final.Shape.copy()
+    set_view(upper, color=(0.82, 0.84, 0.87))
+    closed.addObject(upper)
+
+    hinge_pin = doc.addObject("Part::Feature", "Hinge_Pin")
+    hinge_pin.Label = "Removable 5/8 inch Hinge Pin"
+    hinge_pin.Shape = make_pin_shape(
+        P["HingePinDiameter"],
+        P["HingePinLength"],
+        P["HingePinHeadDiameter"],
+        P["HingePinHeadThickness"],
+        P["HingePinRetainerHole"],
+    )
+    hinge_pin.Placement.Base = App.Vector(0, inch(P["HingeAxisY"]), inch(P["HingeAxisZ"]))
+    set_view(hinge_pin, color=(0.36, 0.39, 0.42))
+    closed.addObject(hinge_pin)
+
+    lock_pin = doc.addObject("Part::Feature", "Forward_Lock_Pin")
+    lock_pin.Label = "Removable 1/2 inch Forward Lock Pin"
+    lock_pin.Shape = make_pin_shape(
+        P["LockPinDiameter"],
+        P["LockPinLength"],
+        P["LockPinHeadDiameter"],
+        P["LockPinHeadThickness"],
+        P["LockPinRetainerHole"],
+    )
+    lock_pin.Placement.Base = App.Vector(0, inch(P["LockAxisY"]), inch(P["LockAxisZ"]))
+    set_view(lock_pin, color=(0.36, 0.39, 0.42))
+    closed.addObject(lock_pin)
+
+    # Bushings occupy each alternating knuckle and separate the pin from the barrel.
+    for index in range(5):
+        bushing = doc.addObject("Part::Feature", f"Hinge_Bushing_{index + 1}")
+        bushing.Label = f"Replaceable Hinge Bushing {index + 1}"
+        bushing.Shape = make_bushing_shape(P["KnuckleWidth"])
+        x = -P["KnuckleSpan"] / 2 + index * (P["KnuckleWidth"] + P["KnuckleGap"])
+        bushing.Placement.Base = App.Vector(inch(x), inch(P["HingeAxisY"]), inch(P["HingeAxisZ"]))
+        set_view(bushing, color=(0.78, 0.70, 0.36))
+        closed.addObject(bushing)
+
+    for ix, x_sign in enumerate((-1, 1), start=1):
+        for iy, y_sign in enumerate((-1, 1), start=1):
+            dowel = doc.addObject("Part::Feature", f"Locating_Dowel_{ix}_{iy}")
+            dowel.Label = f"Vertical Locating Dowel {ix}-{iy}"
+            dowel.Shape = Part.makeCylinder(
+                inch(P["DowelDiameter"] / 2),
+                inch(P["DowelLowerEmbed"] + P["DowelUpperEmbed"]),
+                App.Vector(
+                    inch(x_sign * P["DowelX"]),
+                    inch(y_sign * P["DowelY"]),
+                    -inch(P["UpperThickness"] + P["DowelLowerEmbed"]),
+                ),
+            )
+            set_view(dowel, color=(0.42, 0.45, 0.48))
+            closed.addObject(dowel)
+
+    # The new upper plate is the replacement bottom plate of the tabernacle.
+    tab_shapes = []
+    side_center = P["TabInsideWidth"] / 2 + P["TabSideThickness"] / 2
+    for side, x_center in (("Port", -side_center), ("Starboard", side_center)):
+        side_obj = doc.addObject("Part::Feature", f"Tabernacle_Side_{side}")
+        side_obj.Label = f"New Tabernacle Side Plate - {side}"
+        side_obj.Shape = make_tabernacle_side_shape(x_center)
+        set_view(side_obj, color=(0.73, 0.56, 0.32))
+        closed.addObject(side_obj)
+        tab_shapes.append(side_obj.Shape.copy())
+
+    shoe = doc.addObject("Part::Feature", "Shoe_Reference_Envelope")
+    shoe.Label = "Existing Shoe Envelope - Reference Only"
+    shoe.Shape = Part.makeBox(
+        inch(P["ShoeEnvelopeWidth"]),
+        inch(P["ShoeEnvelopeLength"]),
+        inch(P["ShoeEnvelopeHeight"]),
+        App.Vector(-inch(P["ShoeEnvelopeWidth"] / 2), -inch(P["ShoeEnvelopeLength"] / 2), 0),
+    )
+    set_view(shoe, color=(0.46, 0.48, 0.50), transparency=72)
+    shoe.addProperty("App::PropertyString", "Status", "Engineering")
+    shoe.Status = "REFERENCE ENVELOPE ONLY - NOT A FABRICATION SOLID"
+    closed.addObject(shoe)
+
+    moving_shapes = [upper.Shape.copy(), shoe.Shape.copy()] + tab_shapes
+    raised_shape = Part.makeCompound(moving_shapes)
+    raised_shape = transform_about_x(
+        raised_shape,
+        90,
+        inch(P["HingeAxisY"]),
+        inch(P["HingeAxisZ"]),
+    )
+    raised = doc.addObject("Part::Feature", "Upper_Assembly_Raised_90")
+    raised.Label = "Upper Assembly at 90 Degrees"
+    raised.Shape = raised_shape
+    set_view(raised, color=(0.36, 0.55, 0.78), transparency=65)
+    motion.addObject(raised)
+    set_view(motion, visible=False)
+
+    doc.recompute()
+    doc.saveAs(str(CAD_DIR / "Assembly.FCStd"))
+    export_objects = [
+        lower,
+        upper,
+        hinge_pin,
+        lock_pin,
+        shoe,
+    ] + [obj for obj in closed.Group if obj.Name.startswith("Tabernacle_Side_")]
+    Part.export(export_objects, str(STEP_DIR / "Assembly_REV_A.step"))
+
+    hardware = [hinge_pin, lock_pin] + [
+        obj for obj in closed.Group if obj.Name.startswith("Hinge_Bushing_") or obj.Name.startswith("Locating_Dowel_")
+    ]
+    Part.export(hardware, str(STEP_DIR / "HingeHardware_REV_A.step"))
+    return doc
+
+
+def write_r12_dxf(path, width, length, holes, title):
+    def line(x1, y1, x2, y2):
+        return ["0", "LINE", "8", "PROFILE", "10", f"{x1:.6f}", "20", f"{y1:.6f}", "11", f"{x2:.6f}", "21", f"{y2:.6f}"]
+
+    def circle(x, y, diameter, layer):
+        return ["0", "CIRCLE", "8", layer, "10", f"{x:.6f}", "20", f"{y:.6f}", "40", f"{diameter / 2:.6f}"]
+
+    x0, x1 = -width / 2, width / 2
+    y0, y1 = -length / 2, length / 2
+    entities = []
+    entities += line(x0, y0, x1, y0)
+    entities += line(x1, y0, x1, y1)
+    entities += line(x1, y1, x0, y1)
+    entities += line(x0, y1, x0, y0)
+    for x, y, diameter, layer in holes:
+        entities += circle(x, y, diameter, layer)
+    content = [
+        "999",
+        f"{title} - REVISION A - UNITS INCH",
+        "0",
+        "SECTION",
+        "2",
+        "HEADER",
+        "9",
+        "$INSUNITS",
+        "70",
+        "1",
+        "0",
+        "ENDSEC",
+        "0",
+        "SECTION",
+        "2",
+        "ENTITIES",
+    ] + entities + ["0", "ENDSEC", "0", "EOF"]
+    path.write_text("\n".join(content) + "\n", encoding="ascii")
+
+
+def write_dxf_profiles():
+    lower_holes = []
+    for x_sign in (-1, 1):
+        for y_sign in (-1, 1):
+            lower_holes.append(
+                (
+                    x_sign * P["DeckHoleSpanX"] / 2,
+                    y_sign * P["DeckHoleSpanY"] / 2,
+                    P["DeckHoleDiameter"],
+                    "THRU_HOLES",
+                )
+            )
+    write_r12_dxf(
+        DXF_DIR / "LowerPlate_Profile_REV_A.dxf",
+        P["LowerWidth"],
+        P["LowerLength"],
+        lower_holes,
+        "LOWER PLATE LASER PROFILE",
+    )
+    upper_holes = [
+        (0, -P["ShoeHoleSpacing"] / 2, P["ShoeHoleDiameter"], "SHOE_HOLES"),
+        (0, P["ShoeHoleSpacing"] / 2, P["ShoeHoleDiameter"], "SHOE_HOLES"),
+    ]
+    for x_sign in (-1, 1):
+        for y_sign in (-1, 1):
+            upper_holes.append(
+                (
+                    x_sign * P["DowelX"],
+                    y_sign * P["DowelY"],
+                    P["DowelReceiverDiameter"],
+                    "REAM_AFTER_WELD",
+                )
+            )
+    write_r12_dxf(
+        DXF_DIR / "UpperPlate_Profile_REV_A.dxf",
+        P["UpperWidth"],
+        P["UpperLength"],
+        upper_holes,
+        "UPPER PLATE / TABERNACLE BASE LASER PROFILE",
+    )
+
+
+def write_parameter_manifest(lower_final, upper_final):
+    manifest = {
+        "revision": "A",
+        "release_status": "ENGINEERING_HOLD",
+        "units": "inch",
+        "coordinate_system": {
+            "origin": "shoe mounting-hole midpoint at shoe mounting plane",
+            "x": "port/starboard; starboard positive",
+            "y": "fore/aft; forward positive",
+            "z": "up",
+        },
+        "parameters": [
+            {
+                "name": name,
+                "value": value,
+                "kind": kind,
+                "status": status,
+                "description": description,
+            }
+            for name, value, kind, status, description in PARAMETERS
+        ],
+        "geometry": {
+            "lower_volume_in3": lower_final.Shape.Volume / MM_PER_IN**3,
+            "upper_volume_in3": upper_final.Shape.Volume / MM_PER_IN**3,
+            "mast_step_stack_height_in": P["LowerThickness"] + P["UpperThickness"],
+            "hinge_axis": [0.0, P["HingeAxisY"], P["HingeAxisZ"]],
+            "locking_axis": [0.0, P["LockAxisY"], P["LockAxisZ"]],
+        },
+        "engineering_hold_reasons": [
+            "Deck and shoe fastener diameters require direct verification.",
+            "Standing-rig geometry and pivot optimization have not been validated.",
+            "Structural design loads and final materials have not been approved.",
+            "Tabernacle slot width is a scan-derived design value.",
+        ],
+    }
+    (ROOT / "fabrication" / "REV_A_parameters.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="ascii"
+    )
+
+
+def main():
+    lower_doc, lower_final = build_lower_document()
+    upper_doc, upper_final = build_upper_document()
+    lower_doc.recompute()
+    upper_doc.recompute()
+    if lower_final.Shape.isNull() or upper_final.Shape.isNull():
+        raise RuntimeError("Generated a null hinge shape")
+    build_assembly(lower_final, upper_final)
+    write_dxf_profiles()
+    write_parameter_manifest(lower_final, upper_final)
+    print(f"Generated Revision A hinge files under {ROOT}")
+
+
+if __name__ == "__main__":
+    main()

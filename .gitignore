@@ -1,5 +1,7 @@
 __pycache__/
 *.py[cod]
+*.FCBak
+tmp/
 
 # Local image-analysis overlays; final calibrated derivatives use distinct names.
 reference/photos/processed/*_coordinates.jpg
