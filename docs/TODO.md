@@ -16,6 +16,7 @@
 - [ ] Obtain all `REQUIRED` mast-shoe measurements in `measurements.md`.
 - [ ] Build and verify `cad/Shoe.FCStd` as a parametric casting model.
 - [ ] Obtain all `REQUIRED` tabernacle measurements.
+- [ ] Obtain a two-axis calibrated side-plate profile to replace `IMG_4198`.
 - [ ] Build and verify `cad/Tabernacle.FCStd` as a fabricated assembly.
 - [ ] Obtain all `REQUIRED` deck-mount measurements.
 - [ ] Build and verify `cad/DeckMount.FCStd`.

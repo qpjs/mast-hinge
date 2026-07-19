@@ -73,7 +73,10 @@ physical dimensions.
 ## Tabernacle - fabricated welded assembly
 
 Model as three structural plates: one bottom plate and two vertical side plates.
-Cosmetic weld beads are excluded from Revision A.
+Cosmetic weld beads are excluded from Revision A. `IMG_4198.JPEG` preserves a
+side-plate tracing, but the photographed ruler supplies scale in only one axis.
+The tracing cannot be converted to a fabrication profile without a second
+perpendicular scale or a dimensionally faithful flatbed scan.
 
 | ID | Parameter | Status | Value | Uncertainty | Method / source | Notes |
 |---|---|---:|---:|---:|---|---|
@@ -91,6 +94,7 @@ Cosmetic weld beads are excluded from Revision A.
 | TB-012 | Slot center X/Y/Z, port/starboard | REQUIRED | | | Height gauge/CMM | Relative to project origin. |
 | TB-013 | Shoe mounting-hole spacing and diameters | REQUIRED | | | Caliper/pin gauges | Include X/Y location. |
 | TB-014 | Plate perpendicularity/parallelism | REQUIRED | | | Square/CMM | As-built condition. |
+| TB-015 | Side-plate tracing two-axis calibration | REQUIRED | | | Flatbed scan at stated DPI, or retrace on 5-square/in graph paper | Include the full outer profile and slot; keep the paper flat. |
 
 ## Deck mounting plate
 

@@ -157,3 +157,19 @@ plate holes; assume meters; force the results to nominal fractional-inch values.
 base-plate perimeter visually agree with the registered scan projections. The
 base-plate central-hole residual reaches 3.844 mm and remains unresolved. Direct
 physical hole spacing and overall dimensions are still required.
+
+## Decision 011 - Reject single-axis calibration of the side-plate tracing
+
+**Decision:** Preserve `IMG_4198.JPEG` as profile evidence, but do not derive the
+tabernacle side-plate outline or slot coordinates from it.
+
+**Reason:** Its ruler constrains only one image direction. Camera perspective can
+independently distort the perpendicular direction, so a one-axis pixel scale
+cannot produce a dimensionally accurate two-dimensional profile.
+
+**Alternatives considered:** Assume square camera pixels with no perspective;
+assume standard paper size; infer the missing scale from the part photographs.
+
+**Status:** Accepted. Supply a flatbed scan at a stated DPI or a new tracing on
+the identified 5-square-per-inch graph paper, plus direct thickness and slot
+width measurements.
