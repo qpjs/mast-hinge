@@ -51,9 +51,10 @@ PARAMETERS = [
     ("LowerWidth", 5.125, "length", "REPORTED", "Original base-plate width"),
     ("LowerLength", 6.125, "length", "REPORTED", "Original base-plate length"),
     ("LowerThickness", 0.250, "length", "REPORTED", "Original base-plate thickness retained"),
-    ("UpperWidth", 4.125, "length", "REPORTED", "Original tabernacle outside width"),
-    ("UpperLength", 5.500, "length", "REPORTED", "Original tabernacle length"),
-    ("UpperThickness", 0.250, "length", "REPORTED", "Original tabernacle plate thickness retained"),
+    ("UpperWidth", 4.125, "length", "DESIGN", "Upper hinge mounting-leaf width; matches existing tabernacle envelope"),
+    ("UpperLength", 5.500, "length", "DESIGN", "Upper hinge mounting-leaf length; matches existing tabernacle envelope"),
+    ("UpperThickness", 0.250, "length", "DESIGN", "Upper hinge mounting-leaf thickness beneath existing tabernacle"),
+    ("TabBaseThickness", 0.250, "length", "REPORTED", "Existing tabernacle bottom-plate thickness retained intact"),
     ("DeckHoleSpanX", 4.000, "length", "REPORTED", "Deck-hole transverse center spacing"),
     ("DeckHoleSpanY", 5.000, "length", "REPORTED", "Deck-hole fore/aft center spacing"),
     ("DeckHoleDiameter", 0.344, "length", "DESIGN", "Clearance for provisional 5/16 deck fastener"),
@@ -80,7 +81,7 @@ PARAMETERS = [
     ("HingePinRetainerHole", 0.156, "length", "DESIGN", "Hairpin/R-clip cross-hole diameter"),
     ("HingeWebOverlap", 0.500, "length", "DESIGN", "Web overlap onto plate"),
     ("HingeAxisY", -3.250, "length", "DERIVED", "-UpperLength/2 - KnuckleOuterDiameter/2"),
-    ("HingeAxisZ", 0.250, "length", "DERIVED", "-UpperThickness + KnuckleOuterDiameter/2"),
+    ("HingeAxisZ", 0.000, "length", "DERIVED", "-TabBaseThickness - UpperThickness + KnuckleOuterDiameter/2"),
     ("LockOuterDiameter", 0.875, "length", "DESIGN", "Forward locking clevis barrel outside diameter"),
     ("LockPinDiameter", 0.500, "length", "DESIGN", "Forward removable locking pin"),
     ("LockBoreDiameter", 0.515, "length", "DESIGN", "Forward locking pin running bore"),
@@ -92,7 +93,7 @@ PARAMETERS = [
     ("LockEarWidth", 0.500, "length", "DESIGN", "Each lower locking clevis ear width"),
     ("LockAxialGap", 0.020, "length", "DESIGN", "Locking clevis axial clearance each side"),
     ("LockAxisY", 3.500, "length", "DERIVED", "LowerLength/2 + LockOuterDiameter/2"),
-    ("LockAxisZ", 0.188, "length", "DERIVED", "-UpperThickness + LockOuterDiameter/2"),
+    ("LockAxisZ", -0.0625, "length", "DERIVED", "-TabBaseThickness - UpperThickness + LockOuterDiameter/2"),
     ("LockWebOverlap", 0.250, "length", "DESIGN", "Locking-lug overlap onto plate"),
     ("WingThickness", 0.250, "length", "DESIGN", "Integral formed-wing thickness; matches lower plate"),
     ("WingFlangeWidth", 1.750, "length", "DESIGN", "Straight side-flange length beyond bend tangent"),
@@ -102,7 +103,7 @@ PARAMETERS = [
     ("WingKFactor", 0.400, "scalar", "DESIGN", "Provisional neutral-axis K-factor for flat pattern"),
     ("WingBendAllowance", 0.373064, "length", "DERIVED", "45 deg x (inside radius + K x thickness)"),
     ("WingCornerRadius", 0.375, "length", "DESIGN", "Free-corner radius on each formed attachment flange"),
-    ("WingHoleDiameter", 0.625, "length", "DESIGN", "A-frame attachment hole diameter"),
+    ("WingHoleDiameter", 1.000, "length", "DESIGN", "Carabiner-friendly A-frame attachment hole diameter"),
     ("WingHoleCount", 4, "count", "DESIGN", "Attachment holes per formed side flange"),
     ("WingHolePitch", 0.875, "length", "DESIGN", "Fore/aft attachment-hole pitch"),
     ("WingHoleAcross", 0.875, "length", "DESIGN", "Hole center past straight-flange tangent"),
@@ -115,7 +116,7 @@ PARAMETERS = [
     ("TabSlotWidth", 0.438, "length", "DESIGN", "Midpoint of scan references; verify before release"),
     ("TabSlotLowerZ", 3.375, "length", "REPORTED", "Slot lower end above base top"),
     ("TabSlotCenterY", 0.375, "length", "DERIVED", "2.375 inches aft of forward edge"),
-    ("TabTopCornerRadius", 0.250, "length", "DESIGN", "Small radius on both upper corners of each side wall"),
+    ("TabTopCornerRadius", 0.250, "length", "REFERENCE", "Reference-only upper-corner approximation for retained tabernacle walls"),
     ("ShoeEnvelopeWidth", 2.750, "length", "REPORTED", "Reference-only maximum shoe width"),
     ("ShoeEnvelopeLength", 4.625, "length", "REPORTED", "Reference-only maximum shoe length"),
     ("ShoeEnvelopeHeight", 0.750, "length", "REPORTED", "Reference-only raised-wall height"),
@@ -345,7 +346,7 @@ def wing_geometry_expressions(side):
             "sin(Parameters.WingBendAngle)"
         )
         base_z = (
-            "-Parameters.UpperThickness + Parameters.WingInsideBendRadius - "
+            "-Parameters.TabBaseThickness - Parameters.UpperThickness + Parameters.WingInsideBendRadius - "
             "Parameters.WingInsideBendRadius * cos(Parameters.WingBendAngle)"
         )
     else:
@@ -356,7 +357,7 @@ def wing_geometry_expressions(side):
             "sin(Parameters.WingBendAngle)"
         )
         base_z = (
-            "-Parameters.UpperThickness + Parameters.WingInsideBendRadius - "
+            "-Parameters.TabBaseThickness - Parameters.UpperThickness + Parameters.WingInsideBendRadius - "
             "(Parameters.WingInsideBendRadius + Parameters.WingThickness) * "
             "cos(Parameters.WingBendAngle)"
         )
@@ -420,9 +421,12 @@ def add_knuckle_segment(doc, index, owner, construction):
         web_length = (
             "-Parameters.UpperLength / 2 - Parameters.HingeAxisY"
         )
-        web_z = "-Parameters.UpperThickness - Parameters.LowerThickness"
+        web_z = (
+            "-Parameters.TabBaseThickness - Parameters.UpperThickness - "
+            "Parameters.LowerThickness"
+        )
         web_height = (
-            "Parameters.HingeAxisZ + "
+            "Parameters.HingeAxisZ + Parameters.TabBaseThickness + "
             "Parameters.UpperThickness + Parameters.LowerThickness"
         )
     else:
@@ -431,9 +435,9 @@ def add_knuckle_segment(doc, index, owner, construction):
             "-Parameters.UpperLength / 2 + Parameters.HingeWebOverlap - "
             "Parameters.HingeAxisY"
         )
-        web_z = "-Parameters.UpperThickness"
+        web_z = "-Parameters.TabBaseThickness - Parameters.UpperThickness"
         web_height = (
-            "Parameters.HingeAxisZ + "
+            "Parameters.HingeAxisZ + Parameters.TabBaseThickness + "
             "Parameters.UpperThickness"
         )
     web = add_box(
@@ -467,7 +471,7 @@ def build_lower_document():
         expr("LowerThickness"),
         "-Parameters.LowerWidth / 2",
         "-Parameters.LowerLength / 2",
-        "-Parameters.UpperThickness - Parameters.LowerThickness",
+        "-Parameters.TabBaseThickness - Parameters.UpperThickness - Parameters.LowerThickness",
         construction,
     )
     solids = [plate]
@@ -501,12 +505,12 @@ def build_lower_document():
                 "(Parameters.LowerLength / 2 - Parameters.LockWebOverlap)"
             ),
             (
-                "Parameters.LockAxisZ + "
+                "Parameters.LockAxisZ + Parameters.TabBaseThickness + "
                 "Parameters.UpperThickness + Parameters.LowerThickness"
             ),
             x_start,
             "Parameters.LowerLength / 2 - Parameters.LockWebOverlap",
-            "-Parameters.UpperThickness - Parameters.LowerThickness",
+            "-Parameters.TabBaseThickness - Parameters.UpperThickness - Parameters.LowerThickness",
             construction,
         )
         solids.extend((barrel, web))
@@ -528,7 +532,8 @@ def build_lower_document():
                 "Parameters.WingForeAftLength / 2 + Parameters.CutterMargin"
             )
         bend_center_z = (
-            "-Parameters.UpperThickness + Parameters.WingInsideBendRadius"
+            "-Parameters.TabBaseThickness - Parameters.UpperThickness + "
+            "Parameters.WingInsideBendRadius"
         )
         outer_sector = add_bend_sector_cylinder(
             doc,
@@ -621,7 +626,8 @@ def build_lower_document():
 
     cutters = []
     through_z = (
-        "-Parameters.UpperThickness - Parameters.LowerThickness - Parameters.CutterMargin"
+        "-Parameters.TabBaseThickness - Parameters.UpperThickness - "
+        "Parameters.LowerThickness - Parameters.CutterMargin"
     )
     through_height = "Parameters.LowerThickness + 2 * Parameters.CutterMargin"
     for ix, x_sign in enumerate((-1, 1), start=1):
@@ -648,7 +654,8 @@ def build_lower_document():
                     "Parameters.DeckCounterboreDepth + Parameters.CutterMargin",
                     x,
                     y,
-                    "-Parameters.UpperThickness - Parameters.DeckCounterboreDepth",
+                    "-Parameters.TabBaseThickness - Parameters.UpperThickness - "
+                    "Parameters.DeckCounterboreDepth",
                     construction,
                 )
             )
@@ -662,7 +669,8 @@ def build_lower_document():
                 "Parameters.DowelLowerEmbed + Parameters.CutterMargin",
                 x_expression,
                 y_expression,
-                "-Parameters.UpperThickness - Parameters.DowelLowerEmbed",
+                "-Parameters.TabBaseThickness - Parameters.UpperThickness - "
+                "Parameters.DowelLowerEmbed",
                 construction,
             )
         )
@@ -749,7 +757,7 @@ def build_upper_document():
     close_document(name)
     doc = App.newDocument(name)
     add_parameter_sheet(doc)
-    add_metadata(doc, "Upper hinge plate and replacement tabernacle base", "REVISION A - ENGINEERING HOLD")
+    add_metadata(doc, "Upper hinge mounting leaf for the retained existing tabernacle", "REVISION A - ENGINEERING HOLD")
     construction = doc.addObject("App::DocumentObjectGroup", "Construction")
     construction.Label = "Parametric Construction"
 
@@ -761,7 +769,7 @@ def build_upper_document():
         expr("UpperThickness"),
         "-Parameters.UpperWidth / 2",
         "-Parameters.UpperLength / 2",
-        "-Parameters.UpperThickness",
+        "-Parameters.TabBaseThickness - Parameters.UpperThickness",
         construction,
     )
     solids = [plate]
@@ -787,19 +795,22 @@ def build_upper_document():
             "(Parameters.UpperLength / 2 - Parameters.LockWebOverlap)"
         ),
         (
-            "Parameters.LockAxisZ + "
+            "Parameters.LockAxisZ + Parameters.TabBaseThickness + "
             "Parameters.UpperThickness"
         ),
         "-Parameters.LockLugWidth / 2",
         "Parameters.UpperLength / 2 - Parameters.LockWebOverlap",
-        "-Parameters.UpperThickness",
+        "-Parameters.TabBaseThickness - Parameters.UpperThickness",
         construction,
     )
     solids.extend((lock_barrel, lock_web))
     fused = add_fuse(doc, "Upper_Weldment_Unmachined", solids)
 
     cutters = []
-    through_z = "-Parameters.UpperThickness - Parameters.CutterMargin"
+    through_z = (
+        "-Parameters.TabBaseThickness - Parameters.UpperThickness - "
+        "Parameters.CutterMargin"
+    )
     through_height = "Parameters.UpperThickness + 2 * Parameters.CutterMargin"
     for index, y_sign in enumerate((-1, 1), start=1):
         cutters.append(
@@ -853,11 +864,14 @@ def build_upper_document():
     )
     cutter_fuse = add_fuse(doc, "Upper_Machining_Cutters", cutters)
     final = add_cut(doc, "UpperHinge_REV_A", fused, cutter_fuse)
-    final.Label = "UPPER HINGE / TABERNACLE BASE REV A - ENGINEERING HOLD"
+    final.Label = "UPPER HINGE / TABERNACLE MOUNT REV A - ENGINEERING HOLD"
     final.addProperty("App::PropertyString", "BearingFace", "Engineering")
     final.addProperty("App::PropertyString", "Fabrication", "Engineering")
     final.BearingFace = "Machine lower face flat; it is the closed positive stop and compression bearing"
-    final.Fabrication = "Weld new tabernacle side plates to upper face after hinge machining"
+    final.Fabrication = (
+        "Machine hinge leaf, then bolt the complete existing tabernacle to its upper face "
+        "through the shared shoe/tabernacle mounting holes"
+    )
     set_view(final, color=(0.84, 0.86, 0.88))
     set_view(construction, visible=False)
     doc.recompute()
@@ -962,6 +976,34 @@ def make_tabernacle_side_shape(x_center):
             )
         )
     return plate.cut(cutter).removeSplitter()
+
+
+def make_existing_tabernacle_base_shape():
+    """Represent the intact existing bottom plate as a separate retained part."""
+    plate = Part.makeBox(
+        inch(P["UpperWidth"]),
+        inch(P["UpperLength"]),
+        inch(P["TabBaseThickness"]),
+        App.Vector(
+            -inch(P["UpperWidth"] / 2),
+            -inch(P["UpperLength"] / 2),
+            -inch(P["TabBaseThickness"]),
+        ),
+    )
+    cutters = []
+    for y_sign in (-1, 1):
+        cutters.append(
+            Part.makeCylinder(
+                inch(P["ShoeHoleDiameter"] / 2),
+                inch(P["TabBaseThickness"] + 0.200),
+                App.Vector(
+                    0,
+                    inch(y_sign * P["ShoeHoleSpacing"] / 2),
+                    -inch(P["TabBaseThickness"] + 0.100),
+                ),
+            )
+        )
+    return plate.cut(Part.makeCompound(cutters)).removeSplitter()
 
 
 def rotation_about_x_matrix(angle_degrees, pivot_y, pivot_z):
@@ -1081,7 +1123,7 @@ def build_assembly(lower_final, upper_final, shoe_mesh, shoe_metadata):
     closed.addObject(lower)
 
     upper = doc.addObject("Part::Feature", "Upper_Hinge")
-    upper.Label = "Upper Hinge / Tabernacle Base"
+    upper.Label = "Upper Hinge / Existing Tabernacle Mount"
     upper.Shape = upper_final.Shape.copy()
     set_view(upper, color=(0.82, 0.84, 0.87))
     closed.addObject(upper)
@@ -1131,19 +1173,34 @@ def build_assembly(lower_final, upper_final, shoe_mesh, shoe_metadata):
             App.Vector(
                 inch(x),
                 inch(y),
-                -inch(P["UpperThickness"] + P["DowelLowerEmbed"]),
+                -inch(
+                    P["TabBaseThickness"]
+                    + P["UpperThickness"]
+                    + P["DowelLowerEmbed"]
+                ),
             ),
         )
         set_view(dowel, color=(0.42, 0.45, 0.48))
         closed.addObject(dowel)
 
-    # The new upper plate is the replacement bottom plate of the tabernacle.
+    # The complete existing tabernacle remains intact and mounts on this leaf.
     tab_shapes = []
+    tab_base = doc.addObject("Part::Feature", "Existing_Tabernacle_Base")
+    tab_base.Label = "Existing Tabernacle Bottom Plate - Retained"
+    tab_base.Shape = make_existing_tabernacle_base_shape()
+    tab_base.addProperty("App::PropertyString", "Status", "Engineering")
+    tab_base.Status = "EXISTING PART - REPORTED-DIMENSION REFERENCE"
+    set_view(tab_base, color=(0.64, 0.47, 0.27))
+    closed.addObject(tab_base)
+    tab_shapes.append(tab_base.Shape.copy())
+
     side_center = P["TabInsideWidth"] / 2 + P["TabSideThickness"] / 2
     for side, x_center in (("Port", -side_center), ("Starboard", side_center)):
         side_obj = doc.addObject("Part::Feature", f"Tabernacle_Side_{side}")
-        side_obj.Label = f"New Tabernacle Side Plate - {side}"
+        side_obj.Label = f"Existing Tabernacle Side Plate - {side}"
         side_obj.Shape = make_tabernacle_side_shape(x_center)
+        side_obj.addProperty("App::PropertyString", "Status", "Engineering")
+        side_obj.Status = "EXISTING PART - REPORTED-DIMENSION REFERENCE"
         set_view(side_obj, color=(0.73, 0.56, 0.32))
         closed.addObject(side_obj)
         tab_shapes.append(side_obj.Shape.copy())
@@ -1191,8 +1248,17 @@ def build_assembly(lower_final, upper_final, shoe_mesh, shoe_metadata):
         upper,
         hinge_pin,
         lock_pin,
-    ] + [obj for obj in closed.Group if obj.Name.startswith("Tabernacle_Side_")]
+    ] + [
+        obj
+        for obj in closed.Group
+        if obj.Name == "Existing_Tabernacle_Base"
+        or obj.Name.startswith("Tabernacle_Side_")
+    ]
     Part.export(export_objects, str(STEP_DIR / "Assembly_REV_A.step"))
+    Mesh.export(
+        list(closed.Group),
+        str(CAD_DIR / "Assembly-Closed Sailing Position.stl"),
+    )
 
     hardware = [hinge_pin, lock_pin] + [
         obj for obj in closed.Group if obj.Name.startswith("Hinge_Bushing_") or obj.Name.startswith("Locating_Dowel_")
@@ -1369,7 +1435,11 @@ def write_parameter_manifest(lower_final, upper_final):
         "geometry": {
             "lower_volume_in3": lower_final.Shape.Volume / MM_PER_IN**3,
             "upper_volume_in3": upper_final.Shape.Volume / MM_PER_IN**3,
-            "mast_step_stack_height_in": P["LowerThickness"] + P["UpperThickness"],
+            "mast_step_stack_height_in": (
+                P["LowerThickness"]
+                + P["UpperThickness"]
+                + P["TabBaseThickness"]
+            ),
             "hinge_axis": [0.0, P["HingeAxisY"], P["HingeAxisZ"]],
             "locking_axis": [0.0, P["LockAxisY"], P["LockAxisZ"]],
         },

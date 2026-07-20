@@ -474,9 +474,8 @@ rig geometry before the optimizer can assess it.
 tabernacle; machine both plates thinner; recess the upper plate into the lower;
 use the existing corroded tabernacle base as a finished hinge leaf.
 
-**Status:** Accepted for Revision A. The original side plates are represented as
-new 0.250 in plates welded to the upper hinge plate; final fixture dimensions
-remain subject to direct inspection.
+**Status:** Superseded by Decision 035. Revision A now retains the complete
+existing tabernacle and adds a separate mounting leaf beneath it.
 
 ## Decision 028 - Use five alternating bushed hinge knuckles
 
@@ -604,3 +603,26 @@ at the hole midpoint, aligned with its open side aft, and placed on the scanned
 paper plane at Z = 0. It remains an open reference surface and is excluded from
 STEP. Hole load cases, edge-distance approval, and final corner radii remain on
 engineering hold.
+
+## Decision 035 - Retain the complete tabernacle and enlarge attachment holes
+
+**Decision:** Keep the original tabernacle bottom plate and both welded side
+walls intact. Mount the complete existing tabernacle above a separate 0.250 in
+upper hinge leaf using the shared shoe/tabernacle holes. Shift the hinge and
+locking geometry down by the retained 0.250 in base thickness. Increase all
+eight formed-wing attachment holes from 0.625 to 1.000 in diameter for direct
+carabiner compatibility.
+
+**Reason:** User direction requires a bolt-on hinge that does not cut apart or
+re-fabricate the existing tabernacle and accepts the intended carabiners. The
+separate leaf preserves the old welded assembly but increases the reported
+deck-to-shoe stack from 0.500 to 0.750 in.
+
+**Alternatives considered:** Replace the original bottom plate as in Decision
+027; weld new side walls to the hinge leaf; use adapters in the 0.625 in wing
+holes; reduce the upper and lower leaves to preserve the old stack height.
+
+**Status:** Accepted for Revision A packaging by user direction. The added
+0.250 in mast height, remaining 0.125 in minimum modeled wing-hole edge
+clearance, original-part condition, shared fasteners, and standing-rig effects
+remain on engineering hold.

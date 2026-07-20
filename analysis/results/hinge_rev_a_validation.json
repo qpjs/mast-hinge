@@ -6,16 +6,16 @@
     "lower": {
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 224342.48274712454
+      "volume_mm3": 209655.8544954265
     },
     "upper": {
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 114951.18482329667
+      "volume_mm3": 114945.0396742967
     },
     "raised_reference": {
       "valid": true,
-      "solid_count": 3
+      "solid_count": 4
     }
   },
   "closed_interference_volume_mm3": 0.0,
@@ -150,7 +150,7 @@
     "actual_coordinates_in": [
       [
         1.55,
-        1.65
+        1.6500000000000001
       ],
       [
         -1.65,
@@ -158,15 +158,15 @@
       ],
       [
         -1.55,
-        -1.65
+        -1.6500000000000001
       ],
       [
         1.65,
         -1.55
       ]
     ],
-    "position_error_in": 0.0,
-    "successive_rotation_error_in": 0.0,
+    "position_error_in": 2.220446049250313e-16,
+    "successive_rotation_error_in": 2.220446049250313e-16,
     "clearances": {
       "upper_plate_edge_min_in": 0.2865000000000001,
       "tabernacle_side_min_in": 0.03650000000000009,
@@ -178,9 +178,9 @@
     "calculated_bend_allowance_in": 0.37306412761378793,
     "bend_allowance_error_in": 1.2761378792580658e-07,
     "attachment_hole_edge_clearances_in": {
-      "bend_tangent_in": 0.5625,
-      "free_edge_in": 0.5625,
-      "fore_aft_end_in": 0.625
+      "bend_tangent_in": 0.375,
+      "free_edge_in": 0.375,
+      "fore_aft_end_in": 0.4375
     },
     "sides": {
       "port": {
@@ -233,17 +233,41 @@
       }
     }
   },
-  "tabernacle_wall_geometry": {
-    "port": {
-      "valid": true,
-      "solid_count": 1,
-      "top_corner_radius_in": 0.25
+  "retained_existing_tabernacle_geometry": {
+    "bottom_plate_valid": true,
+    "bottom_plate_solid_count": 1,
+    "bottom_plate_z_range_in": [
+      -0.25,
+      0.0
+    ],
+    "bottom_plate_thickness_in": 0.25,
+    "side_walls": {
+      "port": {
+        "valid": true,
+        "solid_count": 1,
+        "top_corner_radius_in": 0.25
+      },
+      "starboard": {
+        "valid": true,
+        "solid_count": 1,
+        "top_corner_radius_in": 0.25
+      }
     },
-    "starboard": {
-      "valid": true,
-      "solid_count": 1,
-      "top_corner_radius_in": 0.25
-    }
+    "deck_to_shoe_stack_height_in": 0.75
+  },
+  "closed_sailing_position_stl": {
+    "valid": true,
+    "facet_count": 157220,
+    "is_solid": false,
+    "bounding_box_in": [
+      -4.241878479484498,
+      4.241878479484498,
+      -3.749931515671137,
+      3.9374401062492312,
+      -0.7499999699630137,
+      8.125
+    ],
+    "includes_open_shoe_reference": true
   },
   "shoe_scan_reference": {
     "facet_count": 123980,
@@ -263,25 +287,25 @@
       "path": "fabrication\\STEP\\LowerHinge_REV_A.step",
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 224342.48274690672
+      "volume_mm3": 209655.854495202
     },
     {
       "path": "fabrication\\STEP\\UpperHinge_REV_A.step",
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 114951.18482329667
+      "volume_mm3": 114945.0396742967
     },
     {
       "path": "fabrication\\STEP\\Assembly_REV_A.step",
       "valid": true,
-      "solid_count": 6,
-      "volume_mm3": 728835.2905304334
+      "solid_count": 7,
+      "volume_mm3": 806326.3814817294
     },
     {
       "path": "fabrication\\STEP\\HingeHardware_REV_A.step",
       "valid": true,
       "solid_count": 11,
-      "volume_mm3": 47111.05130453006
+      "volume_mm3": 47111.05130948612
     }
   ],
   "lower_flat_pattern_dxf": {

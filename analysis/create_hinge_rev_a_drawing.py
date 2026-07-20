@@ -335,22 +335,22 @@ def page_one(c):
     rows = [
         ("ITEM", "DESCRIPTION", "QTY"),
         ("1", "Lower formed hinge assembly", "1"),
-        ("2", "Upper hinge / tabernacle base", "1"),
+        ("2", "Upper hinge mounting leaf", "1"),
         ("3", "5/8 removable hinge pin", "1"),
         ("4", "1/2 forward locking pin", "1"),
         ("5", "Replaceable hinge bushing", "5"),
         ("6", "1/4 vertical locating dowel", "4"),
-        ("7", "Replacement tabernacle side plate", "2"),
+        ("7", "Retained existing tabernacle assembly", "1"),
         ("8", "Registered existing-shoe scan reference", "1"),
     ]
     table(c, 6.30 * inch, 4.20 * inch, [0.45 * inch, 3.25 * inch, 0.55 * inch], rows, row_h=0.245 * inch)
     label(c, 0.35 * inch, 2.05 * inch, "DESIGN BASIS", 8, True)
     notes = [
-        "Upper hinge plate replaces the original tabernacle bottom plate. The 0.250 + 0.250 inch mast-step stack is retained.",
+        "A separate 0.250 upper hinge leaf mounts beneath the intact original tabernacle. The resulting deck-to-shoe stack is 0.750 inch.",
         "Closed compression transfers through the machined upper/lower bearing faces. Pins provide alignment, rotation, and retention.",
         "Five alternating knuckles use replaceable 0.750 OD bushings around a removable 0.625 pin.",
         "Four vertical dowels use a 90-degree clocked pattern. A separate 0.500 forward pin resists opening.",
-        "Integral port and starboard flanges have radiused free corners and four 0.625 attachment holes per side.",
+        "Integral port and starboard flanges have radiused free corners and four 1.000 carabiner-friendly holes per side.",
     ]
     yy = 1.88 * inch
     for number, note in enumerate(notes, start=1):
@@ -371,9 +371,9 @@ def page_two(c):
         ("Deck holes", "0.344 THRU", "DESIGN"),
         ("Counterbore", "0.625 DIA x 0.125 DEEP", "DESIGN"),
         ("Hinge barrel", "1.000 OD / 0.750 BORE", "DESIGN"),
-        ("Hinge axis", "Y -3.250 / Z +0.250", "DESIGN"),
+        ("Hinge axis", "Y -3.250 / Z 0.000", "DESIGN"),
         ("Formed flanges", "1.750 x 4.500; 45 DEG; R0.375", "DESIGN"),
-        ("Flange holes", "4/SIDE; 0.625 DIA; 0.875 PITCH", "DESIGN"),
+        ("Flange holes", "4/SIDE; 1.000 DIA; 0.875 PITCH", "DESIGN"),
     ]
     table(c, 6.20 * inch, 6.58 * inch, [1.25 * inch, 2.05 * inch, 0.85 * inch], rows, row_h=0.285 * inch)
     label(c, 6.20 * inch, 3.74 * inch, "FABRICATION NOTES", 8, True)
@@ -398,35 +398,36 @@ def page_two(c):
 
 
 def page_three(c):
-    sheet_header(c, "UPPER HINGE AND TABERNACLE", "Replacement bottom plate, two hinge knuckles, locking lug, dowels, and side plates")
+    sheet_header(c, "UPPER HINGE MOUNT AND RETAINED TABERNACLE", "Separate mounting leaf, two hinge knuckles, locking lug, dowels, and intact existing tabernacle")
     draw_upper_plan(c, 2.55 * inch, 3.75 * inch, 0.70 * inch)
     draw_tab_elevation(c, 4.65 * inch, 1.45 * inch, 0.52 * inch)
     label(c, 8.00 * inch, 6.72 * inch, "KEY DIMENSIONS", 8, True)
     rows = [
         ("FEATURE", "VALUE", "STATUS"),
-        ("Upper plate", "4.125 x 5.500 x 0.250", "REPORTED"),
+        ("Upper hinge leaf", "4.125 x 5.500 x 0.250", "DESIGN"),
+        ("Existing base", "4.125 x 5.500 x 0.250", "REPORTED"),
         ("Shoe holes", "0.344 / 2.000 C-C", "DESIGN"),
         ("Dowel holes", "0.252 REAM", "DESIGN"),
         ("Dowel clocking", "A 1.550 / B 1.650 / 90 DEG", "DESIGN"),
         ("Locking bore", "0.515", "DESIGN"),
-        ("Side plates", "0.250 x 8.125; TOP R0.250", "MIXED"),
+        ("Existing sides", "0.250 x 8.125; TOP R0.250 REF", "MIXED"),
         ("Side slot", "0.438 x 3.750", "HOLD"),
     ]
     table(c, 8.00 * inch, 6.55 * inch, [0.75 * inch, 1.25 * inch, 0.55 * inch], rows, row_h=0.285 * inch, font_size=5.2)
-    label(c, 8.00 * inch, 4.04 * inch, "ASSEMBLY NOTES", 8, True)
+    label(c, 8.00 * inch, 3.72 * inch, "ASSEMBLY NOTES", 8, True)
     notes = [
-        "The new upper plate replaces the original welded tabernacle bottom plate; do not stack it beneath the old base.",
-        "Fixture side plates to the reported 4.125 outside width and 5.500 fore/aft length before TIG welding.",
-        "Machine the lower bearing face after welding. It is the positive stop and primary compression surface.",
+        "Retain the original tabernacle intact. Bolt its complete bottom plate to the separate upper hinge leaf through the shared shoe mounting holes.",
+        "The added leaf raises the deck-to-shoe stack from the reported 0.500 inch baseline to 0.750 inch; standing-rig effects remain on engineering hold.",
+        "Machine the upper leaf lower face after hinge welding. It is the positive stop and primary compression surface.",
         "Ream dowel receivers after welding using the closed lower plate as a transfer fixture.",
         "The assembly contains the registered 123,980-facet shoe-only scan surface. It is reference-only, not a fabrication solid.",
         "Verify slot width, deck hole diameter, shoe hole diameter, mast rotation clearance, and all load cases before release.",
     ]
-    yy = 3.84 * inch
+    yy = 3.52 * inch
     for number, note in enumerate(notes, start=1):
         label(c, 8.04 * inch, yy, f"{number}.", 6.4, True, ACCENT)
         yy = wrapped(c, 8.26 * inch, yy, note, 2.24 * inch, 6.4, 8.0) - 2
-    title_block(c, 3, "UPPER HINGE AND TABERNACLE")
+    title_block(c, 3, "UPPER HINGE MOUNT AND RETAINED TABERNACLE")
     c.showPage()
 
 

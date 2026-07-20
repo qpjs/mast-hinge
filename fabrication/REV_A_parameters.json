@@ -34,22 +34,29 @@
       "name": "UpperWidth",
       "value": 4.125,
       "kind": "length",
-      "status": "REPORTED",
-      "description": "Original tabernacle outside width"
+      "status": "DESIGN",
+      "description": "Upper hinge mounting-leaf width; matches existing tabernacle envelope"
     },
     {
       "name": "UpperLength",
       "value": 5.5,
       "kind": "length",
-      "status": "REPORTED",
-      "description": "Original tabernacle length"
+      "status": "DESIGN",
+      "description": "Upper hinge mounting-leaf length; matches existing tabernacle envelope"
     },
     {
       "name": "UpperThickness",
       "value": 0.25,
       "kind": "length",
+      "status": "DESIGN",
+      "description": "Upper hinge mounting-leaf thickness beneath existing tabernacle"
+    },
+    {
+      "name": "TabBaseThickness",
+      "value": 0.25,
+      "kind": "length",
       "status": "REPORTED",
-      "description": "Original tabernacle plate thickness retained"
+      "description": "Existing tabernacle bottom-plate thickness retained intact"
     },
     {
       "name": "DeckHoleSpanX",
@@ -235,10 +242,10 @@
     },
     {
       "name": "HingeAxisZ",
-      "value": 0.25,
+      "value": 0.0,
       "kind": "length",
       "status": "DERIVED",
-      "description": "-UpperThickness + KnuckleOuterDiameter/2"
+      "description": "-TabBaseThickness - UpperThickness + KnuckleOuterDiameter/2"
     },
     {
       "name": "LockOuterDiameter",
@@ -319,10 +326,10 @@
     },
     {
       "name": "LockAxisZ",
-      "value": 0.188,
+      "value": -0.0625,
       "kind": "length",
       "status": "DERIVED",
-      "description": "-UpperThickness + LockOuterDiameter/2"
+      "description": "-TabBaseThickness - UpperThickness + LockOuterDiameter/2"
     },
     {
       "name": "LockWebOverlap",
@@ -389,10 +396,10 @@
     },
     {
       "name": "WingHoleDiameter",
-      "value": 0.625,
+      "value": 1.0,
       "kind": "length",
       "status": "DESIGN",
-      "description": "A-frame attachment hole diameter"
+      "description": "Carabiner-friendly A-frame attachment hole diameter"
     },
     {
       "name": "WingHoleCount",
@@ -482,8 +489,8 @@
       "name": "TabTopCornerRadius",
       "value": 0.25,
       "kind": "length",
-      "status": "DESIGN",
-      "description": "Small radius on both upper corners of each side wall"
+      "status": "REFERENCE",
+      "description": "Reference-only upper-corner approximation for retained tabernacle walls"
     },
     {
       "name": "ShoeEnvelopeWidth",
@@ -522,18 +529,18 @@
     }
   ],
   "geometry": {
-    "lower_volume_in3": 13.690218256737422,
-    "upper_volume_in3": 7.014751686043132,
-    "mast_step_stack_height_in": 0.5,
+    "lower_volume_in3": 12.793985212691329,
+    "upper_volume_in3": 7.014376686043133,
+    "mast_step_stack_height_in": 0.75,
     "hinge_axis": [
       0.0,
       -3.25,
-      0.25
+      0.0
     ],
     "locking_axis": [
       0.0,
       3.5,
-      0.188
+      -0.0625
     ]
   },
   "shoe_scan_reference": {

@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 
 import FreeCAD as App
+import Mesh
 import Part
 
 
@@ -243,11 +244,13 @@ def main():
     tab_wall_geometry = {}
     tab_wall_valid = True
     for side in ("Port", "Starboard"):
-        wall = assembly_doc.getObject(f"Tabernacle_Side_{side}").Shape
+        wall_object = assembly_doc.getObject(f"Tabernacle_Side_{side}")
+        wall = wall_object.Shape
         valid = (
             wall.isValid()
             and len(wall.Solids) == 1
             and abs(wall.BoundBox.ZMax / MM_PER_IN - parameters["TabSideHeight"]) < 1.0e-8
+            and wall_object.Status.startswith("EXISTING PART")
         )
         tab_wall_valid = tab_wall_valid and valid
         tab_wall_geometry[side.lower()] = {
@@ -255,6 +258,32 @@ def main():
             "solid_count": len(wall.Solids),
             "top_corner_radius_in": parameters["TabTopCornerRadius"],
         }
+
+    tab_base = assembly_doc.getObject("Existing_Tabernacle_Base")
+    tab_base_shape = tab_base.Shape
+    tab_base_bbox = tab_base_shape.BoundBox
+    tab_base_valid = (
+        tab_base_shape.isValid()
+        and len(tab_base_shape.Solids) == 1
+        and abs(tab_base_bbox.ZMin / MM_PER_IN + parameters["TabBaseThickness"]) < 1.0e-8
+        and abs(tab_base_bbox.ZMax / MM_PER_IN) < 1.0e-8
+        and tab_base.Status.startswith("EXISTING PART")
+    )
+    retained_tabernacle_geometry = {
+        "bottom_plate_valid": tab_base_valid,
+        "bottom_plate_solid_count": len(tab_base_shape.Solids),
+        "bottom_plate_z_range_in": [
+            tab_base_bbox.ZMin / MM_PER_IN,
+            tab_base_bbox.ZMax / MM_PER_IN,
+        ],
+        "bottom_plate_thickness_in": parameters["TabBaseThickness"],
+        "side_walls": tab_wall_geometry,
+        "deck_to_shoe_stack_height_in": (
+            parameters["LowerThickness"]
+            + parameters["UpperThickness"]
+            + parameters["TabBaseThickness"]
+        ),
+    }
 
     closed_common = lower.common(upper)
     pivot_y = parameters["HingeAxisY"] * MM_PER_IN
@@ -275,6 +304,20 @@ def main():
         )
 
     raised = assembly_doc.getObject("Upper_Assembly_Raised_90").Shape
+    assembly_stl = Mesh.Mesh(
+        str(CAD_DIR / "Assembly-Closed Sailing Position.stl")
+    )
+    assembly_stl_bbox = assembly_stl.BoundBox
+    expected_stack_height = (
+        parameters["LowerThickness"]
+        + parameters["UpperThickness"]
+        + parameters["TabBaseThickness"]
+    )
+    assembly_stl_valid = (
+        assembly_stl.CountFacets > shoe.Mesh.CountFacets
+        and abs(assembly_stl_bbox.ZMin / MM_PER_IN + expected_stack_height) < 1.0e-5
+        and abs(assembly_stl_bbox.ZMax / MM_PER_IN - parameters["TabSideHeight"]) < 1.0e-5
+    )
     step_checks = [
         import_step_shape(STEP_DIR / "LowerHinge_REV_A.step"),
         import_step_shape(STEP_DIR / "UpperHinge_REV_A.step"),
@@ -327,13 +370,17 @@ def main():
     if min(wing_hole_edge_clearances.values()) <= 0:
         errors.append("Enlarged wing attachment holes break through a flange edge")
     if not tab_wall_valid:
-        errors.append("A rounded-corner tabernacle side wall is invalid")
+        errors.append("A retained rounded-corner tabernacle side wall reference is invalid")
+    if not tab_base_valid:
+        errors.append("The retained existing tabernacle bottom plate is missing or invalid")
     if not shoe_reference_valid:
         errors.append("Registered shoe scan reference is missing, mis-scaled, or replaced by the old envelope")
     if bend_allowance_error > 1.0e-6:
         errors.append("Flat-pattern bend allowance does not match the named radius, K-factor, thickness, and angle")
     if not raised.isValid():
         errors.append("Raised assembly reference is invalid")
+    if not assembly_stl_valid:
+        errors.append("Closed sailing-position STL is missing or stale")
     if not all(item["valid"] and item["solid_count"] > 0 for item in step_checks):
         errors.append("A STEP export failed the round-trip validity check")
     if any(
@@ -385,7 +432,21 @@ def main():
             "attachment_hole_edge_clearances_in": wing_hole_edge_clearances,
             "sides": wing_geometry,
         },
-        "tabernacle_wall_geometry": tab_wall_geometry,
+        "retained_existing_tabernacle_geometry": retained_tabernacle_geometry,
+        "closed_sailing_position_stl": {
+            "valid": assembly_stl_valid,
+            "facet_count": assembly_stl.CountFacets,
+            "is_solid": assembly_stl.isSolid(),
+            "bounding_box_in": [
+                assembly_stl_bbox.XMin / MM_PER_IN,
+                assembly_stl_bbox.XMax / MM_PER_IN,
+                assembly_stl_bbox.YMin / MM_PER_IN,
+                assembly_stl_bbox.YMax / MM_PER_IN,
+                assembly_stl_bbox.ZMin / MM_PER_IN,
+                assembly_stl_bbox.ZMax / MM_PER_IN,
+            ],
+            "includes_open_shoe_reference": True,
+        },
         "shoe_scan_reference": shoe_reference,
         "step_round_trip": step_checks,
         "lower_flat_pattern_dxf": {

@@ -102,9 +102,10 @@ marked `DO NOT FABRICATE`.
 ## Revision A package
 
 - `cad/Assembly.FCStd` - closed assembly plus hidden 90-degree motion reference.
+- `cad/Assembly-Closed Sailing Position.stl` - closed-position review mesh including the open shoe-scan reference; not a watertight fabrication solid.
 - `cad/Shoe.FCStd` - registered shoe-only scan surface in project coordinates.
 - `cad/LowerHinge.FCStd` - parametric lower formed plate and welded hinge attachments.
-- `cad/UpperHinge.FCStd` - parametric upper plate and replacement tabernacle base.
+- `cad/UpperHinge.FCStd` - parametric mounting leaf beneath the intact existing tabernacle.
 - `fabrication/STEP/` - lower, upper, hardware, and assembly STEP exports.
 - `fabrication/DXF/` - inch-unit lower formed-blank and upper plate laser profiles.
 - `fabrication/Drawings/Tempest_Mast_Hinge_REV_A.pdf` - three-sheet drawing package.
