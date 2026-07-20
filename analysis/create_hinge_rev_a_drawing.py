@@ -242,6 +242,25 @@ def draw_lower_plan(c, x, y, scale):
     gap = P["KnuckleGap"] * scale
     start = x - P["KnuckleSpan"] / 2 * scale
     barrel_y = y + P["HingeAxisY"] * scale
+    support_height = P["LowerThickness"] * scale
+    c.setFillColor(colors.HexColor("#6E7A82"))
+    c.rect(
+        x - w / 2,
+        barrel_y - support_height / 2,
+        w,
+        support_height,
+        fill=1,
+    )
+    for index in (1, 3):
+        c.setFillColor(colors.white)
+        c.rect(
+            start + index * (segment + gap) - P["HingeSupportClearance"] * scale,
+            barrel_y - support_height / 2 - 1,
+            segment + 2 * P["HingeSupportClearance"] * scale,
+            support_height + 2,
+            fill=1,
+            stroke=0,
+        )
     for index in (0, 2, 4):
         c.setFillColor(colors.HexColor("#9DA7AE"))
         c.roundRect(start + index * (segment + gap), barrel_y - 0.16 * inch, segment, 0.32 * inch, 0.08 * inch, fill=1)
@@ -287,7 +306,7 @@ def draw_upper_plan(c, x, y, scale):
 
 
 def draw_tab_elevation(c, x, y, scale):
-    width = P["UpperLength"] * scale
+    width = P["TabBaseLength"] * scale
     height = P["TabSideHeight"] * scale
     c.setStrokeColor(INK)
     c.setFillColor(colors.HexColor("#C7A66B"))
@@ -346,11 +365,11 @@ def page_one(c):
     table(c, 6.30 * inch, 4.20 * inch, [0.45 * inch, 3.25 * inch, 0.55 * inch], rows, row_h=0.245 * inch)
     label(c, 0.35 * inch, 2.05 * inch, "DESIGN BASIS", 8, True)
     notes = [
-        "A separate 0.250 upper hinge leaf mounts beneath the intact original tabernacle. The resulting deck-to-shoe stack is 0.750 inch.",
+        "Matching 5.125 x 6.125 hinge leaves surround a smaller, separate 4.125 x 5.500 retained tabernacle footprint.",
         "Closed compression transfers through the machined upper/lower bearing faces. Pins provide alignment, rotation, and retention.",
-        "Five alternating knuckles use replaceable 0.750 OD bushings around a removable 0.625 pin.",
+        "The integral 90-degree aft upfold backs all three lower knuckles; two clearance windows admit the moving upper knuckles.",
         "Four vertical dowels use a 90-degree clocked pattern. A separate 0.500 forward pin resists opening.",
-        "Integral port and starboard flanges have radiused free corners and four 1.000 carabiner-friendly holes per side.",
+        "Integral port and starboard flanges each have three separated 1.000 carabiner-friendly holes on 1.250 pitch.",
     ]
     yy = 1.88 * inch
     for number, note in enumerate(notes, start=1):
@@ -361,7 +380,7 @@ def page_one(c):
 
 
 def page_two(c):
-    sheet_header(c, "LOWER FORMED HINGE ASSEMBLY", "Deck plate with integral 45-degree side flanges, hinge knuckles, and locking clevis")
+    sheet_header(c, "LOWER FORMED HINGE ASSEMBLY", "Deck plate with integral 45-degree side flanges, 90-degree aft hinge support, knuckles, and locking clevis")
     draw_lower_plan(c, 3.15 * inch, 3.75 * inch, 0.68 * inch)
     label(c, 6.20 * inch, 6.75 * inch, "KEY DIMENSIONS", 8, True)
     rows = [
@@ -371,16 +390,18 @@ def page_two(c):
         ("Deck holes", "0.344 THRU", "DESIGN"),
         ("Counterbore", "0.625 DIA x 0.125 DEEP", "DESIGN"),
         ("Hinge barrel", "1.000 OD / 0.750 BORE", "DESIGN"),
-        ("Hinge axis", "Y -3.250 / Z 0.000", "DESIGN"),
+        ("Hinge axis", "Y -3.5625 / Z 0.000", "DESIGN"),
+        ("Aft support", "90 DEG; R0.375; 0.625 STRAIGHT", "DESIGN"),
         ("Formed flanges", "1.750 x 4.500; 45 DEG; R0.375", "DESIGN"),
-        ("Flange holes", "4/SIDE; 1.000 DIA; 0.875 PITCH", "DESIGN"),
+        ("Flange holes", "3/SIDE; 1.000 DIA; 1.250 PITCH", "DESIGN"),
     ]
-    table(c, 6.20 * inch, 6.58 * inch, [1.25 * inch, 2.05 * inch, 0.85 * inch], rows, row_h=0.285 * inch)
+    table(c, 6.20 * inch, 6.58 * inch, [1.25 * inch, 2.05 * inch, 0.85 * inch], rows, row_h=0.260 * inch, font_size=6.0)
     label(c, 6.20 * inch, 3.74 * inch, "FABRICATION NOTES", 8, True)
     notes = [
-        "Laser cut the lower plate and both side tabs as one blank. Do not weld separate wing lugs to the plate.",
-        "Form both side flanges upward 45 degrees using matched tooling and a restrained, symmetric sequence.",
-        "The flat pattern uses a 0.375 inside radius, K 0.40, and 0.373 bend allowance. Shop must verify deduction, grain direction, and tooling before production.",
+        "Laser cut the lower plate, both side tabs, and aft hinge-support tab as one blank.",
+        "Form both side flanges upward 45 degrees and the aft hinge support upward 90 degrees using matched tooling and a restrained sequence.",
+        "The flat pattern uses 0.375 inside radii, K 0.40, 0.373 side bend allowance, and 0.746 aft bend allowance. Shop must verify deductions and tooling.",
+        "Machine the two upper-knuckle clearance windows through the formed aft support before final hinge line-boring.",
         "Machine barrels from tube or solid stock and laser cut the barrel and locking webs.",
         "TIG weld in a restrained fixture. Use balanced weld sequence to control plate distortion.",
         "Stress relieve as appropriate for selected material, then machine the bearing face flat.",
@@ -398,13 +419,13 @@ def page_two(c):
 
 
 def page_three(c):
-    sheet_header(c, "UPPER HINGE MOUNT AND RETAINED TABERNACLE", "Separate mounting leaf, two hinge knuckles, locking lug, dowels, and intact existing tabernacle")
+    sheet_header(c, "UPPER HINGE LEAF AND SEPARATE TABERNACLE", "Full-size hinge leaf with plate-supported knuckles and a smaller, non-intersecting retained tabernacle")
     draw_upper_plan(c, 2.55 * inch, 3.75 * inch, 0.70 * inch)
     draw_tab_elevation(c, 4.65 * inch, 1.45 * inch, 0.52 * inch)
     label(c, 8.00 * inch, 6.72 * inch, "KEY DIMENSIONS", 8, True)
     rows = [
         ("FEATURE", "VALUE", "STATUS"),
-        ("Upper hinge leaf", "4.125 x 5.500 x 0.250", "DESIGN"),
+        ("Upper hinge leaf", "5.125 x 6.125 x 0.250", "DESIGN"),
         ("Existing base", "4.125 x 5.500 x 0.250", "REPORTED"),
         ("Shoe holes", "0.344 / 2.000 C-C", "DESIGN"),
         ("Dowel holes", "0.252 REAM", "DESIGN"),
@@ -416,7 +437,8 @@ def page_three(c):
     table(c, 8.00 * inch, 6.55 * inch, [0.75 * inch, 1.25 * inch, 0.55 * inch], rows, row_h=0.285 * inch, font_size=5.2)
     label(c, 8.00 * inch, 3.72 * inch, "ASSEMBLY NOTES", 8, True)
     notes = [
-        "Retain the original tabernacle intact. Bolt its complete bottom plate to the separate upper hinge leaf through the shared shoe mounting holes.",
+        "Retain the original tabernacle intact. Bolt its complete bottom plate to the centered upper hinge leaf through the shared shoe mounting holes.",
+        "The upper knuckle webs terminate on the exposed hinge-leaf extension and have positive clearance from the existing tabernacle base.",
         "The added leaf raises the deck-to-shoe stack from the reported 0.500 inch baseline to 0.750 inch; standing-rig effects remain on engineering hold.",
         "Machine the upper leaf lower face after hinge welding. It is the positive stop and primary compression surface.",
         "Ream dowel receivers after welding using the closed lower plate as a transfer fixture.",
@@ -427,7 +449,7 @@ def page_three(c):
     for number, note in enumerate(notes, start=1):
         label(c, 8.04 * inch, yy, f"{number}.", 6.4, True, ACCENT)
         yy = wrapped(c, 8.26 * inch, yy, note, 2.24 * inch, 6.4, 8.0) - 2
-    title_block(c, 3, "UPPER HINGE MOUNT AND RETAINED TABERNACLE")
+    title_block(c, 3, "UPPER HINGE LEAF AND SEPARATE TABERNACLE")
     c.showPage()
 
 

@@ -622,7 +622,36 @@ deck-to-shoe stack from 0.500 to 0.750 in.
 027; weld new side walls to the hinge leaf; use adapters in the 0.625 in wing
 holes; reduce the upper and lower leaves to preserve the old stack height.
 
-**Status:** Accepted for Revision A packaging by user direction. The added
-0.250 in mast height, remaining 0.125 in minimum modeled wing-hole edge
-clearance, original-part condition, shared fasteners, and standing-rig effects
-remain on engineering hold.
+**Status:** Superseded by Decision 036 after user review. The four 1.000 in
+holes overlapped on 0.875 in pitch, the upper leaf did not match the lower leaf,
+and the upper knuckle webs overlapped the retained tabernacle footprint.
+
+## Decision 036 - Isolate the hinge, separate the wing holes, and add an aft upfold
+
+**Decision:** Make the upper and lower hinge leaves the same 5.125 x 6.125 x
+0.250 in envelope while keeping the existing 4.125 x 5.500 x 0.250 in
+tabernacle base as a smaller separate part. Shorten the upper knuckle-web
+overlap so it terminates 0.0625 in before the tabernacle footprint. Use three
+1.000 in holes per side wing on 1.250 in pitch. Extend the lower laser-cut blank
+aft, bend it upward 90 degrees on a 0.375 in inside radius, and carry a 0.625 in
+straight flange behind the hinge line. Machine two 1.040 in windows through the
+formed support for the moving upper knuckles; retain support behind all three
+lower knuckles.
+
+**Reason:** The hinge barrels and webs must attach only to the dedicated hinge
+leaves, not intersect the retained tabernacle. Matching leaf envelopes provide
+a clear supporting margin around that part. Three holes eliminate the 0.125 in
+diametral overlap of the prior four-hole pattern and leave 0.250 in material
+between adjacent holes. The integral aft upfold gives the lower barrels a
+formed plate load path in addition to their individual webs.
+
+**Alternatives considered:** Keep the 4.125 x 5.500 upper leaf; notch or modify
+the existing tabernacle for the hinge webs; reduce the hole diameter; keep four
+holes at a larger pitch by lengthening the wings; weld a separate vertical
+hinge backer instead of forming the lower blank.
+
+**Status:** Accepted for Revision A packaging by user direction. Native and
+STEP geometry must retain zero upper/lower interference, zero hinge/tabernacle
+common volume, positive wing-hole separation, and clearance through the two
+upper-knuckle windows. Structural sizing, bend tooling, weld design, fatigue,
+and standing-rig effects remain on engineering hold.

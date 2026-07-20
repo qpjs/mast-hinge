@@ -229,16 +229,16 @@ measurement entries above.
 | ID | Parameter | Status | Revision A value | Basis / disposition |
 |---|---|---:|---:|---|
 | HA-001 | Lower plate envelope | REPORTED BASIS | 5.125 x 6.125 x 0.250 in | Retains the reported original base-plate envelope and thickness. |
-| HA-002 | Upper hinge mounting-leaf envelope | DESIGN | 4.125 x 5.500 x 0.250 in | Separate leaf beneath the intact existing tabernacle; matches its reported envelope. |
+| HA-002 | Upper hinge leaf envelope | DESIGN | 5.125 x 6.125 x 0.250 in | Matches the lower hinge plate. The retained 4.125 x 5.500 in tabernacle is centered separately on this larger leaf. |
 | HA-003 | Deck through-hole diameter | DESIGN | 0.344 in | Provisional clearance for a 5/16 in fastener; verify DM-005. |
 | HA-004 | Deck counterbore | DESIGN | 0.625 dia x 0.125 deep | Keeps fastener heads below the positive-stop bearing interface. |
-| HA-005 | Hinge axis | DESIGN | X 0.000, Y -3.250, Z 0.000 in | Packaging selection shifted down for the retained 0.250 in tabernacle base; not rig-optimized. |
+| HA-005 | Hinge axis | DESIGN | X 0.000, Y -3.5625, Z 0.000 in | Aft of the matching 6.125 in leaves and centered through the integral lower support upfold; not rig-optimized. |
 | HA-006 | Alternating knuckles | DESIGN | 5 across 4.750 in; 0.020 in gaps | Three lower and two upper knuckles. |
 | HA-007 | Hinge barrel / bushing bore | DESIGN | 1.000 OD / 0.750 bore in | Line-bore after welding. |
 | HA-008 | Removable hinge pin | DESIGN | 0.625 dia x 5.500 in | Alignment and raising rotation; not primary sailing compression. |
 | HA-009 | Forward locking pin | DESIGN | 0.500 dia x 2.250 in | Closed-state retention; not primary sailing compression. |
 | HA-010 | Vertical locating dowels | DESIGN | Four, 0.250 dia in | Clocked 90 deg from seed (X 1.550, Y 1.650): (1.550, 1.650), (-1.650, 1.550), (-1.550, -1.650), (1.650, -1.550) in. |
-| HA-011 | Formed A-frame attachment flanges | DESIGN | Two integral 1.750 straight x 4.500 x 0.250 in flanges, bent upward 45 deg on 0.375 inside radius; 0.375 free-corner radius | Four 1.000 dia carabiner-friendly holes per side at 0.875 in pitch and 0.875 in past the straight-flange tangent. Flat pattern uses K 0.40 and 0.373 bend allowance; tooling remains a shop-verification item. |
+| HA-011 | Formed A-frame attachment flanges | DESIGN | Two integral 1.750 straight x 4.500 x 0.250 in flanges, bent upward 45 deg on 0.375 inside radius; 0.375 free-corner radius | Three 1.000 dia carabiner-friendly holes per side at 1.250 in pitch and 0.875 in past the straight-flange tangent. This leaves 0.250 in material between holes, 0.500 in at each fore/aft end, and 0.375 in at both across-flange edges. Flat pattern uses K 0.40 and 0.373 bend allowance; tooling remains a shop-verification item. |
 | HA-012 | Tabernacle slot width | HOLD | 0.438 in | Midpoint packaging value from scan references; verify TB-010. |
 | HA-013 | Tabernacle slot length / lower height | REPORTED BASIS | 3.750 / 3.375 in | Preserves corrected physical statements separately. |
 | HA-014 | Material system | HOLD | Not released | Geometry notes contain provisional candidates only. |
@@ -246,6 +246,8 @@ measurement entries above.
 | HA-016 | Tabernacle side-wall top corners | REFERENCE | 0.250 in radius | Reference-only visual approximation on the modeled existing walls; no alteration of the retained tabernacle is specified. |
 | HA-017 | Assembly shoe representation | REFERENCE | Registered 123,980-facet segmented scan | Uniformly scaled from reported 2.000 in hole spacing, centered at hole midpoint, open side aft, paper plane at Z = 0. Not a fabrication solid. |
 | HA-018 | Retained tabernacle and stack | REPORTED BASIS / HOLD | Existing 4.125 x 5.500 x 0.250 in bottom plate retained; total deck-to-shoe stack 0.750 in | Complete existing tabernacle mounts above the separate hinge leaf. The added 0.250 in stack and its standing-rig effect require validation before release. |
+| HA-019 | Integral lower hinge support | DESIGN | Full-width aft tab folded upward 90 deg on 0.375 inside radius; 0.625 in straight height; 0.746 in bend allowance at K 0.40 | Backs all three lower knuckles. Two 1.040 dia post-form clearance windows admit the upper knuckles. Tooling, local stresses, weld sequence, and final window machining remain on engineering hold. |
+| HA-020 | Hinge-to-tabernacle isolation | DESIGN / VALIDATED GEOMETRY | 0.0625 in minimum plan clearance from upper knuckle webs to retained tabernacle base; zero modeled common volume | The hinge knuckles and webs terminate on the 5.125 x 6.125 upper leaf, not in the existing tabernacle solid. |
 
 ## Rig geometry - deferred until Phase 2
 

@@ -19,6 +19,12 @@ parametric production parts are `cad/LowerHinge.FCStd` and
 `cad/UpperHinge.FCStd`. Their named `Parameters` spreadsheets use explicit
 inch units and drive all Part primitives and Boolean features.
 
+Both hinge leaves now use the reported 5.125 x 6.125 in lower-plate envelope.
+The retained 4.125 x 5.500 in tabernacle remains a separate assembly centered
+on the upper leaf, with zero modeled solid overlap into the hinge knuckle webs.
+The lower leaf includes an integral 90-degree aft upfold behind its three
+knuckles, and each 45-degree side wing carries three separated 1.000 in holes.
+
 The current source package includes photographs, graph-paper tracings, and scene
 scans of the mast shoe, base plate, and fabricated tabernacle. All three scanned
 parts have been separated from their capture backgrounds as raw-coordinate,
@@ -105,7 +111,7 @@ marked `DO NOT FABRICATE`.
 - `cad/Assembly-Closed Sailing Position.stl` - closed-position review mesh including the open shoe-scan reference; not a watertight fabrication solid.
 - `cad/Shoe.FCStd` - registered shoe-only scan surface in project coordinates.
 - `cad/LowerHinge.FCStd` - parametric lower formed plate and welded hinge attachments.
-- `cad/UpperHinge.FCStd` - parametric mounting leaf beneath the intact existing tabernacle.
+- `cad/UpperHinge.FCStd` - full-size parametric leaf beneath, but geometrically separate from, the intact existing tabernacle.
 - `fabrication/STEP/` - lower, upper, hardware, and assembly STEP exports.
 - `fabrication/DXF/` - inch-unit lower formed-blank and upper plate laser profiles.
 - `fabrication/Drawings/Tempest_Mast_Hinge_REV_A.pdf` - three-sheet drawing package.

@@ -32,17 +32,17 @@
     },
     {
       "name": "UpperWidth",
-      "value": 4.125,
+      "value": 5.125,
       "kind": "length",
       "status": "DESIGN",
-      "description": "Upper hinge mounting-leaf width; matches existing tabernacle envelope"
+      "description": "Upper hinge leaf width; matches lower hinge plate"
     },
     {
       "name": "UpperLength",
-      "value": 5.5,
+      "value": 6.125,
       "kind": "length",
       "status": "DESIGN",
-      "description": "Upper hinge mounting-leaf length; matches existing tabernacle envelope"
+      "description": "Upper hinge leaf length; matches lower hinge plate"
     },
     {
       "name": "UpperThickness",
@@ -50,6 +50,20 @@
       "kind": "length",
       "status": "DESIGN",
       "description": "Upper hinge mounting-leaf thickness beneath existing tabernacle"
+    },
+    {
+      "name": "TabBaseWidth",
+      "value": 4.125,
+      "kind": "length",
+      "status": "REPORTED",
+      "description": "Existing tabernacle bottom-plate width retained intact"
+    },
+    {
+      "name": "TabBaseLength",
+      "value": 5.5,
+      "kind": "length",
+      "status": "REPORTED",
+      "description": "Existing tabernacle bottom-plate length retained intact"
     },
     {
       "name": "TabBaseThickness",
@@ -228,17 +242,17 @@
     },
     {
       "name": "HingeWebOverlap",
-      "value": 0.5,
+      "value": 0.25,
       "kind": "length",
       "status": "DESIGN",
-      "description": "Web overlap onto plate"
+      "description": "Upper knuckle-web overlap onto the upper plate extension only"
     },
     {
       "name": "HingeAxisY",
-      "value": -3.25,
+      "value": -3.5625,
       "kind": "length",
       "status": "DERIVED",
-      "description": "-UpperLength/2 - KnuckleOuterDiameter/2"
+      "description": "-UpperLength/2 - HingeSupportInsideBendRadius - LowerThickness/2"
     },
     {
       "name": "HingeAxisZ",
@@ -246,6 +260,41 @@
       "kind": "length",
       "status": "DERIVED",
       "description": "-TabBaseThickness - UpperThickness + KnuckleOuterDiameter/2"
+    },
+    {
+      "name": "HingeSupportBendAngle",
+      "value": 90.0,
+      "kind": "angle",
+      "status": "DESIGN",
+      "description": "Integral lower aft-edge upfold angle"
+    },
+    {
+      "name": "HingeSupportInsideBendRadius",
+      "value": 0.375,
+      "kind": "length",
+      "status": "DESIGN",
+      "description": "Inside radius of integral lower hinge-support upfold"
+    },
+    {
+      "name": "HingeSupportFlangeHeight",
+      "value": 0.625,
+      "kind": "length",
+      "status": "DESIGN",
+      "description": "Straight height above aft-bend tangent to hinge barrel crown"
+    },
+    {
+      "name": "HingeSupportClearance",
+      "value": 0.02,
+      "kind": "length",
+      "status": "DESIGN",
+      "description": "Radial and axial clearance around upper knuckles through lower upfold"
+    },
+    {
+      "name": "HingeSupportBendAllowance",
+      "value": 0.746128,
+      "kind": "length",
+      "status": "DERIVED",
+      "description": "90 deg x (inside radius + K x lower thickness)"
     },
     {
       "name": "LockOuterDiameter",
@@ -403,17 +452,17 @@
     },
     {
       "name": "WingHoleCount",
-      "value": 4,
+      "value": 3,
       "kind": "count",
       "status": "DESIGN",
-      "description": "Attachment holes per formed side flange"
+      "description": "Separated attachment holes per formed side flange"
     },
     {
       "name": "WingHolePitch",
-      "value": 0.875,
+      "value": 1.25,
       "kind": "length",
       "status": "DESIGN",
-      "description": "Fore/aft attachment-hole pitch"
+      "description": "Fore/aft attachment-hole pitch; leaves 0.250 inch web between holes"
     },
     {
       "name": "WingHoleAcross",
@@ -455,7 +504,7 @@
       "value": 3.625,
       "kind": "length",
       "status": "DERIVED",
-      "description": "UpperWidth - 2 TabSideThickness"
+      "description": "TabBaseWidth - 2 TabSideThickness"
     },
     {
       "name": "TabSlotLength",
@@ -529,12 +578,12 @@
     }
   ],
   "geometry": {
-    "lower_volume_in3": 12.793985212691329,
-    "upper_volume_in3": 7.014376686043133,
+    "lower_volume_in3": 13.162883537238923,
+    "upper_volume_in3": 8.843987653537166,
     "mast_step_stack_height_in": 0.75,
     "hinge_axis": [
       0.0,
-      -3.25,
+      -3.5625,
       0.0
     ],
     "locking_axis": [

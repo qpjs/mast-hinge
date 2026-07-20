@@ -51,9 +51,11 @@ PARAMETERS = [
     ("LowerWidth", 5.125, "length", "REPORTED", "Original base-plate width"),
     ("LowerLength", 6.125, "length", "REPORTED", "Original base-plate length"),
     ("LowerThickness", 0.250, "length", "REPORTED", "Original base-plate thickness retained"),
-    ("UpperWidth", 4.125, "length", "DESIGN", "Upper hinge mounting-leaf width; matches existing tabernacle envelope"),
-    ("UpperLength", 5.500, "length", "DESIGN", "Upper hinge mounting-leaf length; matches existing tabernacle envelope"),
+    ("UpperWidth", 5.125, "length", "DESIGN", "Upper hinge leaf width; matches lower hinge plate"),
+    ("UpperLength", 6.125, "length", "DESIGN", "Upper hinge leaf length; matches lower hinge plate"),
     ("UpperThickness", 0.250, "length", "DESIGN", "Upper hinge mounting-leaf thickness beneath existing tabernacle"),
+    ("TabBaseWidth", 4.125, "length", "REPORTED", "Existing tabernacle bottom-plate width retained intact"),
+    ("TabBaseLength", 5.500, "length", "REPORTED", "Existing tabernacle bottom-plate length retained intact"),
     ("TabBaseThickness", 0.250, "length", "REPORTED", "Existing tabernacle bottom-plate thickness retained intact"),
     ("DeckHoleSpanX", 4.000, "length", "REPORTED", "Deck-hole transverse center spacing"),
     ("DeckHoleSpanY", 5.000, "length", "REPORTED", "Deck-hole fore/aft center spacing"),
@@ -79,9 +81,14 @@ PARAMETERS = [
     ("HingePinHeadDiameter", 0.875, "length", "DESIGN", "Integral pin head diameter"),
     ("HingePinHeadThickness", 0.125, "length", "DESIGN", "Integral pin head thickness"),
     ("HingePinRetainerHole", 0.156, "length", "DESIGN", "Hairpin/R-clip cross-hole diameter"),
-    ("HingeWebOverlap", 0.500, "length", "DESIGN", "Web overlap onto plate"),
-    ("HingeAxisY", -3.250, "length", "DERIVED", "-UpperLength/2 - KnuckleOuterDiameter/2"),
+    ("HingeWebOverlap", 0.250, "length", "DESIGN", "Upper knuckle-web overlap onto the upper plate extension only"),
+    ("HingeAxisY", -3.5625, "length", "DERIVED", "-UpperLength/2 - HingeSupportInsideBendRadius - LowerThickness/2"),
     ("HingeAxisZ", 0.000, "length", "DERIVED", "-TabBaseThickness - UpperThickness + KnuckleOuterDiameter/2"),
+    ("HingeSupportBendAngle", 90.000, "angle", "DESIGN", "Integral lower aft-edge upfold angle"),
+    ("HingeSupportInsideBendRadius", 0.375, "length", "DESIGN", "Inside radius of integral lower hinge-support upfold"),
+    ("HingeSupportFlangeHeight", 0.625, "length", "DESIGN", "Straight height above aft-bend tangent to hinge barrel crown"),
+    ("HingeSupportClearance", 0.020, "length", "DESIGN", "Radial and axial clearance around upper knuckles through lower upfold"),
+    ("HingeSupportBendAllowance", 0.746128, "length", "DERIVED", "90 deg x (inside radius + K x lower thickness)"),
     ("LockOuterDiameter", 0.875, "length", "DESIGN", "Forward locking clevis barrel outside diameter"),
     ("LockPinDiameter", 0.500, "length", "DESIGN", "Forward removable locking pin"),
     ("LockBoreDiameter", 0.515, "length", "DESIGN", "Forward locking pin running bore"),
@@ -104,14 +111,14 @@ PARAMETERS = [
     ("WingBendAllowance", 0.373064, "length", "DERIVED", "45 deg x (inside radius + K x thickness)"),
     ("WingCornerRadius", 0.375, "length", "DESIGN", "Free-corner radius on each formed attachment flange"),
     ("WingHoleDiameter", 1.000, "length", "DESIGN", "Carabiner-friendly A-frame attachment hole diameter"),
-    ("WingHoleCount", 4, "count", "DESIGN", "Attachment holes per formed side flange"),
-    ("WingHolePitch", 0.875, "length", "DESIGN", "Fore/aft attachment-hole pitch"),
+    ("WingHoleCount", 3, "count", "DESIGN", "Separated attachment holes per formed side flange"),
+    ("WingHolePitch", 1.250, "length", "DESIGN", "Fore/aft attachment-hole pitch; leaves 0.250 inch web between holes"),
     ("WingHoleAcross", 0.875, "length", "DESIGN", "Hole center past straight-flange tangent"),
     ("BushingOuterDiameter", 0.750, "length", "DESIGN", "Replaceable hinge bushing outside diameter"),
     ("BushingInnerDiameter", 0.635, "length", "DESIGN", "Hinge bushing inside diameter"),
     ("TabSideThickness", 0.250, "length", "REPORTED", "Original fabricated side-plate thickness"),
     ("TabSideHeight", 8.125, "length", "REPORTED", "Side height above tabernacle base top"),
-    ("TabInsideWidth", 3.625, "length", "DERIVED", "UpperWidth - 2 TabSideThickness"),
+    ("TabInsideWidth", 3.625, "length", "DERIVED", "TabBaseWidth - 2 TabSideThickness"),
     ("TabSlotLength", 3.750, "length", "REPORTED", "Corrected slot length"),
     ("TabSlotWidth", 0.438, "length", "DESIGN", "Midpoint of scan references; verify before release"),
     ("TabSlotLowerZ", 3.375, "length", "REPORTED", "Slot lower end above base top"),
@@ -337,6 +344,34 @@ def add_bend_sector_cylinder(doc, name, radius, height, x, y, z, side, group=Non
     return obj
 
 
+def aft_sector_rotation():
+    """Map a partial Z-axis cylinder to the lower plate's aft X-axis bend."""
+    matrix = App.Matrix()
+    rows = ((0, 0, 1), (-1, 0, 0), (0, -1, 0))
+    matrix.A11, matrix.A12, matrix.A13 = rows[0]
+    matrix.A21, matrix.A22, matrix.A23 = rows[1]
+    matrix.A31, matrix.A32, matrix.A33 = rows[2]
+    return App.Rotation(matrix)
+
+
+def add_aft_bend_sector_cylinder(doc, name, radius, height, x, y, z, group=None):
+    obj = doc.addObject("Part::Cylinder", name)
+    obj.Label = name.replace("_", " ")
+    obj.Radius = 1
+    obj.Height = 1
+    obj.Angle = 1
+    obj.Placement.Rotation = aft_sector_rotation()
+    set_expression(obj, "Radius", radius)
+    set_expression(obj, "Height", height)
+    set_expression(obj, "Angle", expr("HingeSupportBendAngle"))
+    set_expression(obj, "Placement.Base.x", x)
+    set_expression(obj, "Placement.Base.y", y)
+    set_expression(obj, "Placement.Base.z", z)
+    if group:
+        group.addObject(obj)
+    return obj
+
+
 def wing_geometry_expressions(side):
     """Return the rotation and tangent base of a straight formed flange."""
     if side == "Port":
@@ -436,10 +471,7 @@ def add_knuckle_segment(doc, index, owner, construction):
             "Parameters.HingeAxisY"
         )
         web_z = "-Parameters.TabBaseThickness - Parameters.UpperThickness"
-        web_height = (
-            "Parameters.HingeAxisZ + Parameters.TabBaseThickness + "
-            "Parameters.UpperThickness"
-        )
+        web_height = "Parameters.UpperThickness"
     web = add_box(
         doc,
         f"{prefix}_Web",
@@ -501,15 +533,14 @@ def build_lower_document():
             f"Lower_Lock_{side}_Web",
             expr("LockEarWidth"),
             (
-                "Parameters.LockAxisY - "
-                "(Parameters.LowerLength / 2 - Parameters.LockWebOverlap)"
+                "Parameters.LockAxisY - Parameters.LowerLength / 2"
             ),
             (
                 "Parameters.LockAxisZ + Parameters.TabBaseThickness + "
                 "Parameters.UpperThickness + Parameters.LowerThickness"
             ),
             x_start,
-            "Parameters.LowerLength / 2 - Parameters.LockWebOverlap",
+            "Parameters.LowerLength / 2",
             "-Parameters.TabBaseThickness - Parameters.UpperThickness - Parameters.LowerThickness",
             construction,
         )
@@ -622,6 +653,55 @@ def build_lower_document():
         wing = add_fuse(doc, f"Formed_Wing_{side}", wing_pieces)
         solids.append(wing)
 
+    # The aft edge is part of the lower laser-cut blank and folds upward 90
+    # degrees. Circular windows clear the two moving upper knuckles, while the
+    # three remaining segments back and support the lower barrels.
+    hinge_support_center_z = (
+        "-Parameters.TabBaseThickness - Parameters.UpperThickness + "
+        "Parameters.HingeSupportInsideBendRadius"
+    )
+    hinge_support_bend_outer = add_aft_bend_sector_cylinder(
+        doc,
+        "Formed_Bend_Aft_Outer",
+        "Parameters.HingeSupportInsideBendRadius + Parameters.LowerThickness",
+        expr("LowerWidth"),
+        "-Parameters.LowerWidth / 2",
+        "-Parameters.LowerLength / 2",
+        hinge_support_center_z,
+        construction,
+    )
+    hinge_support_bend_inner = add_aft_bend_sector_cylinder(
+        doc,
+        "Formed_Bend_Aft_Inner_Cutter",
+        expr("HingeSupportInsideBendRadius"),
+        "Parameters.LowerWidth + 2 * Parameters.CutterMargin",
+        "-Parameters.LowerWidth / 2 - Parameters.CutterMargin",
+        "-Parameters.LowerLength / 2",
+        hinge_support_center_z,
+        construction,
+    )
+    hinge_support_bend = add_cut(
+        doc,
+        "Formed_Bend_Aft",
+        hinge_support_bend_outer,
+        hinge_support_bend_inner,
+    )
+    hinge_support_flange = add_box(
+        doc,
+        "Formed_Hinge_Support_Flange",
+        expr("LowerWidth"),
+        expr("LowerThickness"),
+        expr("HingeSupportFlangeHeight"),
+        "-Parameters.LowerWidth / 2",
+        (
+            "-Parameters.LowerLength / 2 - "
+            "Parameters.HingeSupportInsideBendRadius - Parameters.LowerThickness"
+        ),
+        hinge_support_center_z,
+        construction,
+    )
+    solids.extend((hinge_support_bend, hinge_support_flange))
+
     fused = add_fuse(doc, "Lower_Weldment_Unmachined", solids)
 
     cutters = []
@@ -687,6 +767,27 @@ def build_lower_document():
             construction,
         )
     )
+    for index in (1, 3):
+        x_start = (
+            f"-Parameters.KnuckleSpan / 2 + {index} * "
+            "(Parameters.KnuckleWidth + Parameters.KnuckleGap) - "
+            "Parameters.HingeSupportClearance"
+        )
+        cutters.append(
+            add_cylinder_x(
+                doc,
+                f"Hinge_Support_Upper_Knuckle_Clearance_{index + 1}",
+                (
+                    "Parameters.KnuckleOuterDiameter + "
+                    "2 * Parameters.HingeSupportClearance"
+                ),
+                "Parameters.KnuckleWidth + 2 * Parameters.HingeSupportClearance",
+                x_start,
+                expr("HingeAxisY"),
+                expr("HingeAxisZ"),
+                construction,
+            )
+        )
     cutters.append(
         add_cylinder_x(
             doc,
@@ -717,7 +818,7 @@ def build_lower_document():
             f"cos({angle}) * Parameters.CutterMargin"
         )
         for hole_index in range(int(P["WingHoleCount"])):
-            pitch_factor = hole_index - 1.5
+            pitch_factor = hole_index - (P["WingHoleCount"] - 1) / 2
             cutters.append(
                 add_cylinder_rotated_y(
                 doc,
@@ -725,7 +826,7 @@ def build_lower_document():
                 expr("WingHoleDiameter"),
                 "Parameters.WingThickness + 2 * Parameters.CutterMargin",
                 cutter_x,
-                f"{pitch_factor:.1f} * Parameters.WingHolePitch",
+                f"{pitch_factor:.6f} * Parameters.WingHolePitch",
                 cutter_z,
                 angle,
                 construction,
@@ -739,8 +840,9 @@ def build_lower_document():
     final.addProperty("App::PropertyString", "Fabrication", "Engineering")
     final.BearingFace = "Machine upper face flat; it is the primary compression stop"
     final.Fabrication = (
-        "Laser-cut lower blank with integral 45-degree formed side flanges; "
-        "TIG-weld barrels/webs; machine bearing face and line-bore after welding"
+        "Laser-cut lower blank with integral 45-degree side flanges and 90-degree "
+        "aft hinge-support upfold; TIG-weld barrels/webs to the upfold; machine "
+        "bearing face and line-bore after welding"
     )
     set_view(final, color=(0.69, 0.72, 0.75))
     set_view(construction, visible=False)
@@ -757,7 +859,7 @@ def build_upper_document():
     close_document(name)
     doc = App.newDocument(name)
     add_parameter_sheet(doc)
-    add_metadata(doc, "Upper hinge mounting leaf for the retained existing tabernacle", "REVISION A - ENGINEERING HOLD")
+    add_metadata(doc, "Full-size upper hinge leaf with tabernacle-isolated knuckle webs", "REVISION A - ENGINEERING HOLD")
     construction = doc.addObject("App::DocumentObjectGroup", "Construction")
     construction.Label = "Parametric Construction"
 
@@ -864,13 +966,13 @@ def build_upper_document():
     )
     cutter_fuse = add_fuse(doc, "Upper_Machining_Cutters", cutters)
     final = add_cut(doc, "UpperHinge_REV_A", fused, cutter_fuse)
-    final.Label = "UPPER HINGE / TABERNACLE MOUNT REV A - ENGINEERING HOLD"
+    final.Label = "UPPER HINGE LEAF REV A - ENGINEERING HOLD"
     final.addProperty("App::PropertyString", "BearingFace", "Engineering")
     final.addProperty("App::PropertyString", "Fabrication", "Engineering")
     final.BearingFace = "Machine lower face flat; it is the closed positive stop and compression bearing"
     final.Fabrication = (
-        "Machine hinge leaf, then bolt the complete existing tabernacle to its upper face "
-        "through the shared shoe/tabernacle mounting holes"
+        "Machine the hinge leaf with knuckle webs confined to its exposed aft extension; "
+        "retain positive clearance from the centered existing tabernacle footprint"
     )
     set_view(final, color=(0.84, 0.86, 0.88))
     set_view(construction, visible=False)
@@ -922,25 +1024,25 @@ def make_tabernacle_side_shape(x_center):
     radius = P["TabTopCornerRadius"]
     plate = Part.makeBox(
         inch(P["TabSideThickness"]),
-        inch(P["UpperLength"]),
+        inch(P["TabBaseLength"]),
         inch(P["TabSideHeight"] - radius),
-        App.Vector(inch(x0), -inch(P["UpperLength"] / 2), 0),
+        App.Vector(inch(x0), -inch(P["TabBaseLength"] / 2), 0),
     )
     plate = plate.fuse(
         Part.makeBox(
             inch(P["TabSideThickness"]),
-            inch(P["UpperLength"] - 2 * radius),
+            inch(P["TabBaseLength"] - 2 * radius),
             inch(radius),
             App.Vector(
                 inch(x0),
-                -inch(P["UpperLength"] / 2 - radius),
+                -inch(P["TabBaseLength"] / 2 - radius),
                 inch(P["TabSideHeight"] - radius),
             ),
         )
     )
     for y_center in (
-        -P["UpperLength"] / 2 + radius,
-        P["UpperLength"] / 2 - radius,
+        -P["TabBaseLength"] / 2 + radius,
+        P["TabBaseLength"] / 2 - radius,
     ):
         plate = plate.fuse(
             Part.makeCylinder(
@@ -981,12 +1083,12 @@ def make_tabernacle_side_shape(x_center):
 def make_existing_tabernacle_base_shape():
     """Represent the intact existing bottom plate as a separate retained part."""
     plate = Part.makeBox(
-        inch(P["UpperWidth"]),
-        inch(P["UpperLength"]),
+        inch(P["TabBaseWidth"]),
+        inch(P["TabBaseLength"]),
         inch(P["TabBaseThickness"]),
         App.Vector(
-            -inch(P["UpperWidth"] / 2),
-            -inch(P["UpperLength"] / 2),
+            -inch(P["TabBaseWidth"] / 2),
+            -inch(P["TabBaseLength"] / 2),
             -inch(P["TabBaseThickness"]),
         ),
     )
@@ -1123,7 +1225,7 @@ def build_assembly(lower_final, upper_final, shoe_mesh, shoe_metadata):
     closed.addObject(lower)
 
     upper = doc.addObject("Part::Feature", "Upper_Hinge")
-    upper.Label = "Upper Hinge / Existing Tabernacle Mount"
+    upper.Label = "Upper Hinge Leaf"
     upper.Shape = upper_final.Shape.copy()
     set_view(upper, color=(0.82, 0.84, 0.87))
     closed.addObject(upper)
@@ -1353,12 +1455,17 @@ def write_dxf_profiles():
             lower_holes.append((wing_x, wing_y, P["WingHoleDiameter"], "FORMED_WING_HOLES"))
     plate_x = P["LowerWidth"] / 2
     plate_y = P["LowerLength"] / 2
+    hinge_support_y = (
+        plate_y
+        + P["HingeSupportBendAllowance"]
+        + P["HingeSupportFlangeHeight"]
+    )
     wing_x = plate_x + P["WingBendAllowance"] + P["WingFlangeWidth"]
     wing_y = P["WingForeAftLength"] / 2
     corner_radius = P["WingCornerRadius"]
     lower_profile_entities = (
-        ("LINE", -plate_x, -plate_y, plate_x, -plate_y),
-        ("LINE", plate_x, -plate_y, plate_x, -wing_y),
+        ("LINE", -plate_x, -hinge_support_y, plate_x, -hinge_support_y),
+        ("LINE", plate_x, -hinge_support_y, plate_x, -wing_y),
         ("LINE", plate_x, -wing_y, wing_x - corner_radius, -wing_y),
         ("ARC", wing_x - corner_radius, -wing_y + corner_radius, corner_radius, 270, 360),
         ("LINE", wing_x, -wing_y + corner_radius, wing_x, wing_y - corner_radius),
@@ -1372,13 +1479,18 @@ def write_dxf_profiles():
         ("LINE", -wing_x, wing_y - corner_radius, -wing_x, -wing_y + corner_radius),
         ("ARC", -wing_x + corner_radius, -wing_y + corner_radius, corner_radius, 180, 270),
         ("LINE", -wing_x + corner_radius, -wing_y, -plate_x, -wing_y),
-        ("LINE", -plate_x, -wing_y, -plate_x, -plate_y),
+        ("LINE", -plate_x, -wing_y, -plate_x, -hinge_support_y),
     )
     lower_bend_lines = (
         ((-plate_x, -wing_y), (-plate_x, wing_y)),
         ((plate_x, -wing_y), (plate_x, wing_y)),
         ((-plate_x - P["WingBendAllowance"], -wing_y), (-plate_x - P["WingBendAllowance"], wing_y)),
         ((plate_x + P["WingBendAllowance"], -wing_y), (plate_x + P["WingBendAllowance"], wing_y)),
+        ((-plate_x, -plate_y), (plate_x, -plate_y)),
+        (
+            (-plate_x, -plate_y - P["HingeSupportBendAllowance"]),
+            (plate_x, -plate_y - P["HingeSupportBendAllowance"]),
+        ),
     )
     write_r12_dxf(
         DXF_DIR / "LowerPlate_Profile_REV_A.dxf",
@@ -1407,7 +1519,7 @@ def write_dxf_profiles():
         P["UpperWidth"],
         P["UpperLength"],
         upper_holes,
-        "UPPER PLATE / TABERNACLE BASE LASER PROFILE",
+        "UPPER HINGE LEAF LASER PROFILE",
     )
 
 

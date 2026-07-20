@@ -6,12 +6,12 @@
     "lower": {
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 209655.8544954265
+      "volume_mm3": 215701.01494928054
     },
     "upper": {
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 114945.0396742967
+      "volume_mm3": 144926.9916937233
     },
     "raised_reference": {
       "valid": true,
@@ -123,7 +123,7 @@
     }
   ],
   "parameterization": {
-    "lower_primitive_count": 45,
+    "lower_primitive_count": 48,
     "upper_primitive_count": 15,
     "lower_missing_expressions": [],
     "upper_missing_expressions": []
@@ -168,7 +168,7 @@
     "position_error_in": 2.220446049250313e-16,
     "successive_rotation_error_in": 2.220446049250313e-16,
     "clearances": {
-      "upper_plate_edge_min_in": 0.2865000000000001,
+      "upper_plate_edge_min_in": 0.7865000000000001,
       "tabernacle_side_min_in": 0.03650000000000009,
       "shoe_envelope_min_in": 0.04899999999999993
     }
@@ -178,9 +178,10 @@
     "calculated_bend_allowance_in": 0.37306412761378793,
     "bend_allowance_error_in": 1.2761378792580658e-07,
     "attachment_hole_edge_clearances_in": {
+      "between_holes_in": 0.25,
       "bend_tangent_in": 0.375,
       "free_edge_in": 0.375,
-      "fore_aft_end_in": 0.4375
+      "fore_aft_end_in": 0.5
     },
     "sides": {
       "port": {
@@ -197,12 +198,11 @@
           0.37499999999999994,
           0.37499999999999994
         ],
-        "attachment_hole_count": 4,
+        "attachment_hole_count": 3,
         "attachment_hole_y_coordinates_in": [
-          -1.3125,
-          -0.4375,
-          0.4375,
-          1.3125
+          -1.25,
+          2.2770322859430154e-17,
+          1.25
         ],
         "max_hole_axis_orthogonality_error": 0.0,
         "valid": true
@@ -221,17 +221,39 @@
           0.37499999999999994,
           0.37499999999999994
         ],
-        "attachment_hole_count": 4,
+        "attachment_hole_count": 3,
         "attachment_hole_y_coordinates_in": [
-          -1.3125,
-          -0.4375,
-          0.4375,
-          1.3125
+          -1.25,
+          1.74953923245541e-17,
+          1.25
         ],
         "max_hole_axis_orthogonality_error": 0.0,
         "valid": true
       }
     }
+  },
+  "integral_lower_hinge_support": {
+    "valid": true,
+    "bend_angle_deg": 90.0,
+    "inside_bend_radius_in": 0.37499999999999994,
+    "radial_bend_thickness_in": 0.25,
+    "straight_flange_height_in": 0.625,
+    "flange_center_y_in": -3.5625,
+    "lower_barrel_contact_volumes_mm3": [
+      2371.3669561104734,
+      2371.3669561104734,
+      2371.366956110474
+    ],
+    "upper_knuckle_clearance_window_count": 2,
+    "bend_allowance_in": 0.746128,
+    "calculated_bend_allowance_in": 0.7461282552275759,
+    "bend_allowance_error_in": 2.5522757585161315e-07
+  },
+  "hinge_to_tabernacle_isolation": {
+    "upper_and_lower_leaf_envelope_match_error_in": 0.0,
+    "tabernacle_to_upper_knuckle_web_clearance_in": 0.0625,
+    "upper_hinge_to_existing_tabernacle_common_volume_mm3": 0.0,
+    "valid": true
   },
   "retained_existing_tabernacle_geometry": {
     "bottom_plate_valid": true,
@@ -257,12 +279,12 @@
   },
   "closed_sailing_position_stl": {
     "valid": true,
-    "facet_count": 157220,
+    "facet_count": 157572,
     "is_solid": false,
     "bounding_box_in": [
       -4.241878479484498,
       4.241878479484498,
-      -3.749931515671137,
+      -4.062366635780635,
       3.9374401062492312,
       -0.7499999699630137,
       8.125
@@ -287,44 +309,46 @@
       "path": "fabrication\\STEP\\LowerHinge_REV_A.step",
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 209655.854495202
+      "volume_mm3": 215701.0149491143
     },
     {
       "path": "fabrication\\STEP\\UpperHinge_REV_A.step",
       "valid": true,
       "solid_count": 1,
-      "volume_mm3": 114945.0396742967
+      "volume_mm3": 144926.9916937275
     },
     {
       "path": "fabrication\\STEP\\Assembly_REV_A.step",
       "valid": true,
       "solid_count": 7,
-      "volume_mm3": 806326.3814817294
+      "volume_mm3": 842353.4950090164
     },
     {
       "path": "fabrication\\STEP\\HingeHardware_REV_A.step",
       "valid": true,
       "solid_count": 11,
-      "volume_mm3": 47111.05130948612
+      "volume_mm3": 47111.05130948592
     }
   ],
   "lower_flat_pattern_dxf": {
     "layer_entity_counts": {
       "LINE:PROFILE": 12,
       "ARC:PROFILE": 4,
-      "LINE:BEND_LINE": 4,
+      "LINE:BEND_LINE": 6,
       "CIRCLE:THRU_HOLES": 4,
-      "CIRCLE:FORMED_WING_HOLES": 8
+      "CIRCLE:FORMED_WING_HOLES": 6
     },
     "expected_layer_entity_counts": {
       "LINE:PROFILE": 12,
       "ARC:PROFILE": 4,
-      "LINE:BEND_LINE": 4,
+      "LINE:BEND_LINE": 6,
       "CIRCLE:THRU_HOLES": 4,
-      "CIRCLE:FORMED_WING_HOLES": 8
+      "CIRCLE:FORMED_WING_HOLES": 6
     },
     "expected_half_width_in": 4.685563999999999,
-    "profile_half_width_error_in": 8.881784197001252e-16
+    "profile_half_width_error_in": 8.881784197001252e-16,
+    "expected_aft_extent_in": 4.433628000000001,
+    "profile_aft_extent_error_in": 8.881784197001252e-16
   },
   "engineering_hold_remains": [
     "Deck and shoe fastener diameters require direct verification.",

@@ -128,6 +128,7 @@ def main():
     )
     wing_hole_radius = parameters["WingHoleDiameter"] / 2
     wing_hole_edge_clearances = {
+        "between_holes_in": parameters["WingHolePitch"] - parameters["WingHoleDiameter"],
         "bend_tangent_in": parameters["WingHoleAcross"] - wing_hole_radius,
         "free_edge_in": (
             parameters["WingFlangeWidth"]
@@ -146,6 +147,16 @@ def main():
     )
     bend_allowance_error = abs(
         parameters["WingBendAllowance"] - expected_bend_allowance
+    )
+    expected_support_bend_allowance = math.radians(
+        parameters["HingeSupportBendAngle"]
+    ) * (
+        parameters["HingeSupportInsideBendRadius"]
+        + parameters["WingKFactor"] * parameters["LowerThickness"]
+    )
+    support_bend_allowance_error = abs(
+        parameters["HingeSupportBendAllowance"]
+        - expected_support_bend_allowance
     )
     wing_geometry_valid = True
     for side, expected_x_sign in (("Port", -1), ("Starboard", 1)):
@@ -206,6 +217,57 @@ def main():
             "valid": side_valid,
         }
 
+    support_outer = lower_doc.getObject("Formed_Bend_Aft_Outer")
+    support_inner = lower_doc.getObject("Formed_Bend_Aft_Inner_Cutter")
+    support_bend = lower_doc.getObject("Formed_Bend_Aft")
+    support_flange = lower_doc.getObject("Formed_Hinge_Support_Flange")
+    support_clearance_cutters = [
+        lower_doc.getObject(f"Hinge_Support_Upper_Knuckle_Clearance_{index}")
+        for index in (2, 4)
+    ]
+    support_flange_bbox = support_flange.Shape.BoundBox
+    support_barrel_contact_volumes = [
+        lower_doc.getObject(f"Lower_Knuckle_{index}_Barrel")
+        .Shape.common(support_flange.Shape).Volume
+        for index in (1, 3, 5)
+    ]
+    support_geometry_valid = (
+        support_bend.Shape.isValid()
+        and abs(support_outer.Angle.Value - parameters["HingeSupportBendAngle"]) < 1.0e-8
+        and abs(support_inner.Angle.Value - parameters["HingeSupportBendAngle"]) < 1.0e-8
+        and abs(
+            (support_outer.Radius.Value - support_inner.Radius.Value) / MM_PER_IN
+            - parameters["LowerThickness"]
+        ) < 1.0e-8
+        and abs(
+            (support_flange_bbox.YMin + support_flange_bbox.YMax) / (2 * MM_PER_IN)
+            - parameters["HingeAxisY"]
+        ) < 1.0e-8
+        and abs(
+            support_flange_bbox.ZMax / MM_PER_IN
+            - (parameters["HingeAxisZ"] + parameters["KnuckleOuterDiameter"] / 2)
+        ) < 1.0e-8
+        and len(support_clearance_cutters) == 2
+        and min(support_barrel_contact_volumes) > 0
+    )
+    hinge_support_geometry = {
+        "valid": support_geometry_valid,
+        "bend_angle_deg": support_outer.Angle.Value,
+        "inside_bend_radius_in": support_inner.Radius.Value / MM_PER_IN,
+        "radial_bend_thickness_in": (
+            support_outer.Radius.Value - support_inner.Radius.Value
+        ) / MM_PER_IN,
+        "straight_flange_height_in": support_flange.Shape.BoundBox.ZLength / MM_PER_IN,
+        "flange_center_y_in": (
+            support_flange_bbox.YMin + support_flange_bbox.YMax
+        ) / (2 * MM_PER_IN),
+        "lower_barrel_contact_volumes_mm3": support_barrel_contact_volumes,
+        "upper_knuckle_clearance_window_count": len(support_clearance_cutters),
+        "bend_allowance_in": parameters["HingeSupportBendAllowance"],
+        "calculated_bend_allowance_in": expected_support_bend_allowance,
+        "bend_allowance_error_in": support_bend_allowance_error,
+    }
+
     lower_primitives, lower_missing = expression_coverage(lower_doc)
     upper_primitives, upper_missing = expression_coverage(upper_doc)
 
@@ -265,6 +327,8 @@ def main():
     tab_base_valid = (
         tab_base_shape.isValid()
         and len(tab_base_shape.Solids) == 1
+        and abs(tab_base_bbox.XLength / MM_PER_IN - parameters["TabBaseWidth"]) < 1.0e-8
+        and abs(tab_base_bbox.YLength / MM_PER_IN - parameters["TabBaseLength"]) < 1.0e-8
         and abs(tab_base_bbox.ZMin / MM_PER_IN + parameters["TabBaseThickness"]) < 1.0e-8
         and abs(tab_base_bbox.ZMax / MM_PER_IN) < 1.0e-8
         and tab_base.Status.startswith("EXISTING PART")
@@ -282,6 +346,25 @@ def main():
             parameters["LowerThickness"]
             + parameters["UpperThickness"]
             + parameters["TabBaseThickness"]
+        ),
+    }
+    hinge_leaf_match_error = max(
+        abs(parameters["UpperWidth"] - parameters["LowerWidth"]),
+        abs(parameters["UpperLength"] - parameters["LowerLength"]),
+    )
+    tabernacle_to_hinge_web_clearance = (
+        (parameters["UpperLength"] - parameters["TabBaseLength"]) / 2
+        - parameters["HingeWebOverlap"]
+    )
+    tabernacle_hinge_common_volume = upper.common(tab_base_shape).Volume
+    hinge_to_tabernacle_isolation = {
+        "upper_and_lower_leaf_envelope_match_error_in": hinge_leaf_match_error,
+        "tabernacle_to_upper_knuckle_web_clearance_in": tabernacle_to_hinge_web_clearance,
+        "upper_hinge_to_existing_tabernacle_common_volume_mm3": tabernacle_hinge_common_volume,
+        "valid": (
+            hinge_leaf_match_error < 1.0e-9
+            and tabernacle_to_hinge_web_clearance > 0
+            and tabernacle_hinge_common_volume < 1.0e-6
         ),
     }
 
@@ -329,11 +412,13 @@ def main():
     )
     lower_dxf_layer_counts = {}
     profile_x_coordinates = []
+    profile_y_coordinates = []
     for entity in lower_dxf_entities:
         key = f"{entity['type']}:{entity.get('8', '')}"
         lower_dxf_layer_counts[key] = lower_dxf_layer_counts.get(key, 0) + 1
         if entity["type"] == "LINE" and entity.get("8") == "PROFILE":
             profile_x_coordinates.extend((float(entity["10"]), float(entity["11"])))
+            profile_y_coordinates.extend((float(entity["20"]), float(entity["21"])))
     expected_flat_half_width = (
         parameters["LowerWidth"] / 2
         + parameters["WingBendAllowance"]
@@ -342,10 +427,18 @@ def main():
     lower_dxf_width_error = abs(
         max(abs(value) for value in profile_x_coordinates) - expected_flat_half_width
     )
+    expected_flat_aft_extent = (
+        parameters["LowerLength"] / 2
+        + parameters["HingeSupportBendAllowance"]
+        + parameters["HingeSupportFlangeHeight"]
+    )
+    lower_dxf_aft_extent_error = abs(
+        min(profile_y_coordinates) + expected_flat_aft_extent
+    )
     lower_dxf_expected_counts = {
         "LINE:PROFILE": 12,
         "ARC:PROFILE": 4,
-        "LINE:BEND_LINE": 4,
+        "LINE:BEND_LINE": 6,
         "CIRCLE:THRU_HOLES": 4,
         "CIRCLE:FORMED_WING_HOLES": 2 * expected_hole_count,
     }
@@ -368,11 +461,15 @@ def main():
     if not wing_geometry_valid:
         errors.append("Formed side flange angle, direction, or attachment-hole geometry is invalid")
     if min(wing_hole_edge_clearances.values()) <= 0:
-        errors.append("Enlarged wing attachment holes break through a flange edge")
+        errors.append("Wing attachment holes overlap or break through a flange edge")
+    if not support_geometry_valid or support_bend_allowance_error > 1.0e-6:
+        errors.append("Integral 90-degree lower hinge-support upfold is invalid")
     if not tab_wall_valid:
         errors.append("A retained rounded-corner tabernacle side wall reference is invalid")
     if not tab_base_valid:
         errors.append("The retained existing tabernacle bottom plate is missing or invalid")
+    if not hinge_to_tabernacle_isolation["valid"]:
+        errors.append("Hinge geometry intersects the existing tabernacle or the leaf envelopes differ")
     if not shoe_reference_valid:
         errors.append("Registered shoe scan reference is missing, mis-scaled, or replaced by the old envelope")
     if bend_allowance_error > 1.0e-6:
@@ -386,7 +483,7 @@ def main():
     if any(
         lower_dxf_layer_counts.get(key, 0) != count
         for key, count in lower_dxf_expected_counts.items()
-    ) or lower_dxf_width_error > 1.0e-6:
+    ) or lower_dxf_width_error > 1.0e-6 or lower_dxf_aft_extent_error > 1.0e-6:
         errors.append("Lower formed-plate DXF profile, bend lines, or hole pattern is invalid")
 
     report = {
@@ -432,6 +529,8 @@ def main():
             "attachment_hole_edge_clearances_in": wing_hole_edge_clearances,
             "sides": wing_geometry,
         },
+        "integral_lower_hinge_support": hinge_support_geometry,
+        "hinge_to_tabernacle_isolation": hinge_to_tabernacle_isolation,
         "retained_existing_tabernacle_geometry": retained_tabernacle_geometry,
         "closed_sailing_position_stl": {
             "valid": assembly_stl_valid,
@@ -454,6 +553,8 @@ def main():
             "expected_layer_entity_counts": lower_dxf_expected_counts,
             "expected_half_width_in": expected_flat_half_width,
             "profile_half_width_error_in": lower_dxf_width_error,
+            "expected_aft_extent_in": expected_flat_aft_extent,
+            "profile_aft_extent_error_in": lower_dxf_aft_extent_error,
         },
         "engineering_hold_remains": manifest["engineering_hold_reasons"],
     }
